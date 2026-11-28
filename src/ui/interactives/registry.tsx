@@ -3,6 +3,7 @@ import { ConversionExplorer } from './ConversionExplorer';
 import { EnergyMeterLab, ForceLab, MotionLab, ProportionLab, VectorLab } from './MechanicsLabs';
 import { CircuitLab, OhmLab, ProtectionLab, SineRmsLab } from './ElectricLabs';
 import { AccumulationLab, TangentLab } from './CalculusLabs';
+import { MeterLoadingLab } from './InstrumentLabs';
 
 /**
  * Interactive registry: content refers to interactives by id. The validator
@@ -22,4 +23,5 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'protection-lab': ProtectionLab,
   'tangent-lab': TangentLab,
   'accumulation-lab': AccumulationLab,
+  'meter-loading-lab': MeterLoadingLab,
 };

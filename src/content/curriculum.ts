@@ -135,8 +135,6 @@ export const PLANNED: PlannedNode[] = [
   P('el-conductors-insulators', 'el', 'el-m1', 'Conductors, insulators and temperature effects', 'Resistivity of materials, why copper, how resistance changes with temperature, insulation as a material property.', ['el-ohms-law-power']),
   P('el-conductor-resistance', 'el', 'el-m1', 'Conductor resistance and illustrative voltage drop', 'R = ρL/A, cross-sectional area in mm², illustrative voltage-drop arithmetic — explicitly NOT a cable-selection procedure.', ['el-conductors-insulators', 'math-geometry']),
   P('el-kirchhoff', 'el', 'el-m2', 'Kirchhoff’s laws', 'Junction and loop rules at an appropriate level; solving a two-loop network.', ['el-series-parallel'], ['math-simultaneous']),
-  P('el-instruments', 'el', 'el-m2', 'Measuring instruments (simulated)', 'How ammeters, voltmeters and ohmmeters work; meter loading; reading a simulated multimeter. No live measurements.', ['el-series-parallel']),
-  P('el-circuit-diagrams', 'el', 'el-m2', 'Reading circuit diagrams', 'IEC/European symbols, alternative (US) notation, and simple schematics.', ['el-series-parallel']),
   P('el-power-efficiency', 'el', 'el-m2', 'Power, efficiency and heating', 'Joule heating, efficiency of devices, energy costs.', ['el-ohms-law-power']),
   P('el-capacitance', 'el', 'el-m3', 'Capacitance', 'Storing charge and energy; capacitor safety (stored energy).', ['el-series-parallel'], ['math-exp-log']),
   P('el-magnetism-induction', 'el', 'el-m3', 'Magnetism and induction for electricians', 'Fields of currents, electromagnets, Faraday’s law qualitatively.', ['el-ohms-law-power']),

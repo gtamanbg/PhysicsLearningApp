@@ -5,10 +5,12 @@ import { hsForces, hsWorkEnergyPower } from './hs-mechanics';
 import { hsElectricalQuantities, elOhmsLaw } from './electric-basics';
 import { elSeriesParallel, elAcRms, elProtection } from './electric-trade';
 import { colCalculusMotion, colVariableForceWork } from './college';
+import { elCircuitDiagrams } from './el-diagrams';
+import { elInstruments } from './el-instruments';
 
 /** Delivered physics lessons, in curriculum order. */
 export const LESSONS: Lesson[] = [
   hsMeasurement, hsSpeedGraphs, hsAcceleration, hsForces, hsWorkEnergyPower, hsElectricalQuantities,
-  elOhmsLaw, elSeriesParallel, elAcRms, elProtection,
+  elOhmsLaw, elSeriesParallel, elCircuitDiagrams, elInstruments, elAcRms, elProtection,
   colCalculusMotion, colVariableForceWork,
 ];

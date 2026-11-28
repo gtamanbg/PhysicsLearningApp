@@ -61,6 +61,18 @@ export const SOURCES: Source[] = [
     accessed: 'not consulted (paid standard)', license: 'Copyrighted standard — not reproduced.', verification: 'Referred to only for the general concepts “basic protection”, “fault protection”, “automatic disconnection of supply” and “additional protection by RCD”. National adoption in Bulgaria (БДС) and its exact requirements were NOT verified.',
   },
   {
+    id: 'iec-60617', title: 'IEC 60617: Graphical symbols for diagrams', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
+    accessed: 'not consulted (paid database standard)', license: 'Copyrighted — not reproduced; the app draws its own symbols in the common IEC style.', verification: 'Named only. Symbol shapes follow general European teaching practice and were not checked against the standard.',
+  },
+  {
+    id: 'en-60445', title: 'EN 60445 (IEC 60445): Identification of equipment terminals, conductor terminations and conductors', author: 'CENELEC / IEC; adopted in Bulgaria as a БДС EN standard', url: 'https://webstore.iec.ch',
+    accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only. The colours used (L brown/black/grey, N blue, PE green-and-yellow) are the widely published harmonised convention, not checked against the text.',
+  },
+  {
+    id: 'iec-61010-1', title: 'IEC 61010-1: Safety requirements for electrical equipment for measurement, control and laboratory use', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
+    accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only, as the origin of measurement categories CAT II–IV. Category descriptions are the widely published summary.',
+  },
+  {
     id: 'iec-60479-1', title: 'IEC 60479-1 (IEC TS 60479-1): Effects of current on human beings and livestock', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
     accessed: 'not consulted (paid standard)', license: 'Copyrighted.', verification: 'Mentioned only as the reference where body-impedance and current-effect data are defined. The app gives qualitative statements and deliberately avoids quoting threshold tables.',
   },

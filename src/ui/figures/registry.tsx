@@ -3,6 +3,8 @@ import { AreaScale, PowersScale, PrefixLadder, RulerReading } from './measuremen
 import { BalanceFig, FractionBars, GeometryShapes, NumberLine, ProportionGraphs, RiemannFig, RightTriangle, SecantTangent, SineAnnotated, SlopeTriangle, UnitCircle, VectorComponentsFig } from './math';
 import { EnergyTransfer, FbdCrate, IvCurves, KinematicsStack, ProtectionDiagram, SpringWork, VtArea, XtWalk } from './physics';
 import { CircuitLegend, SimpleCircuit, TwoResistors } from './circuits';
+import { ClampMeter, MeterInternals } from './instruments';
+import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet } from './diagrams';
 
 /**
  * Figure registry: content refers to figures by id. The validator reads the
@@ -37,4 +39,11 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'circuit-legend': CircuitLegend,
   'simple-circuit': SimpleCircuit,
   'two-resistors': TwoResistors,
+  'symbol-sheet': SymbolSheet,
+  'symbol-card': SymbolCard,
+  'diagram-types': DiagramTypes,
+  'conductor-colours': ConductorColours,
+  'node-circuit': NodeCircuit,
+  'meter-internals': MeterInternals,
+  'clamp-meter': ClampMeter,
 };
