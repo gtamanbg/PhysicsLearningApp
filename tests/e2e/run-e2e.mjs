@@ -352,6 +352,18 @@ await test('spaced review: an imported due item can be reviewed and rescheduled'
   assert(new Date(rv.due) > new Date(), 'review not rescheduled into the future');
 });
 
+console.log('Syllabus');
+await test('general electrician syllabus (ДОС 071302) is mapped and can be copied into my syllabus', async () => {
+  await go(page, 'syllabus');
+  assert(await page.getByText('Наредба № 82 от 3.12.2025').first().isVisible(), 'standard not cited');
+  assert(await page.getByText(/49 outcomes/).isVisible(), 'level III outcome count missing');
+  await page.getByRole('button', { name: 'Level II (ЕРУ 1–11)' }).click();
+  assert(await page.getByText(/40 outcomes/).isVisible(), 'level II outcome count missing');
+  await page.getByRole('button', { name: /Use as my syllabus|Copy again/ }).click();
+  const n = await page.evaluate(() => JSON.parse(localStorage.getItem('pla.data.v1')).syllabus.filter((s) => s.code.startsWith('РУ ')).length);
+  assert(n === 49, `copied ${n}`);
+  await page.screenshot({ path: SHOTS + 'syllabus.png' });
+});
 console.log('Diagnostic');
 await test('diagnostic accepts “I do not know” and separates maths from physics', async () => {
   await go(page, 'diagnostic');

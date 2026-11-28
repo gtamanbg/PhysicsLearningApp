@@ -5,7 +5,7 @@ A private, interactive learning site for one adult learner: three connected phys
 - **Hosted (private):** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 — a claude.ai Artifact that only its owner can open (requires signing in to claude.ai). Nobody else can open it unless the owner shares it from the page’s Share menu.
 - **Local:** see below. Works offline except for the optional Google Fonts (system fonts are used instead).
 
-First release: 12 learner-ready physics lessons, 13 maths units, 12 interactive simulators, the full curriculum map (87 further items planned and clearly marked), a bilingual EN/BG glossary of 123 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
+First release: 12 learner-ready physics lessons, 13 maths units, 12 interactive simulators, the full curriculum map (91 further items planned and clearly marked), the national electrician standard (ДОС 071302) mapped as a general syllabus, a bilingual EN/BG glossary of 123 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
 
 ## Run locally
 

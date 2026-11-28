@@ -2,9 +2,9 @@
 
 ## 1. What exists
 
-- **Hosted, private:** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 (Version 1). Private by default; only the owner of this claude.ai account can open it after signing in. Nobody else can see it unless you share it from the page’s Share menu.
+- **Hosted, private:** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 (Version 2). Private by default; only the owner of this claude.ai account can open it after signing in. Nobody else can see it unless you share it from the page’s Share menu.
 - **Source:** this repository, branch `claude/laughing-brown-14q2z1`.
-- **Content:** 12 learner-ready physics lessons (6 Track A, 4 Track B, 2 Track C), 13 maths units, 12 interactive simulators, a 112-item curriculum map (25 written, 87 planned), a 123-term EN/BG glossary, 33 formulas with validity conditions, a 15-item diagnostic, and a source registry.
+- **Content:** 12 learner-ready physics lessons (6 Track A, 4 Track B, 2 Track C), 13 maths units, 12 interactive simulators, a 116-item curriculum map (25 written, 91 planned), a general electrician syllabus mapping (ДОС 071302), a 123-term EN/BG glossary, 33 formulas with validity conditions, a 15-item diagnostic, and a source registry.
 - **Learner features:** dashboard with rule-based recommendations and their reasons, three routes, prerequisite warnings (never locks), return-to-lesson after maths detours (survives reloads), learning vs assessment modes, four-level hints with support recorded as independent / hinted / revealed, confidence ratings, readiness checks, spaced review (Leitner boxes 1–3–7–16–35–80 days) with mixed retrieval, notes, bookmarks, difficulties notebook (manual and automatic), syllabus mapping for Track B, preferences (theme, text size, reduced motion, decimal display), export/import/reset with backups, and a “Copy question & context” button in place of an AI tutor.
 
 ## 2. Architecture
@@ -40,9 +40,9 @@ See CURRICULUM.md and `docs/curriculum-map.generated.md`. Planned (not written) 
 
 ## 5. Unresolved issues and known limitations
 
-1. **Sources not verified online.** The network blocked openstax.org, phet.colorado.edu, mon.bg and navet.government.bg. Locators were recorded from knowledge and are marked unverified.
-2. **Account storage untested.** The `db` code path has not run in a real signed-in viewer. Check the header pill after your first visit.
-3. **Cross-device sync untested and not claimed.** A reset on one device can be partially undone by an older copy on another device being merged back in. Reset each device, or import a clean export everywhere.
+1. **Sources** verified 2026-11-28 except: PhET licence (unconfirmed), mon.bg (refuses automated access, so Track A alignment is still provisional), IEC standards and BIPM (not consulted).
+2. **Account storage / cross-device sync** reported working by the learner (not an automated test).
+3. **Resets across devices:** a reset on one device can be partially undone by an older copy on another device being merged back in. Reset each device, or import a clean export everywhere.
 4. **No human expert review** of physics or electrical-safety content.
 5. **IEC trip characteristics** are commonly published summaries, unverified against the standards.
 6. **Bulgarian glossary** translations are not reviewed by a native-speaking subject specialist.
@@ -52,10 +52,10 @@ See CURRICULUM.md and `docs/curriculum-map.generated.md`. Planned (not written) 
 
 ## 6. Next steps (suggested order)
 
-1. Open the hosted link, check the header says “Saved to account”, answer one exercise, then open it in a second browser or device to see whether progress appears. Tell me the result so the test report can be updated.
-2. Approve network access for openstax.org, phet.colorado.edu, www.mon.bg and navet.government.bg in this environment’s settings so a session can verify the source registry and, if possible, inspect the Bulgarian curricula. Change requests like this need your approval.
-3. When you have your electrician-course syllabus, enter it on *Syllabus mapping* (or send it to me) so Track B can be aligned and `el-regulations-bg` built from it.
-4. Write the next Track B lessons (conductor resistance and illustrative voltage drop, Kirchhoff networks, instruments, capacitance/inductance, impedance and power factor) and the maths units they need (simultaneous equations, exponentials).
+1. Done: cross-device progress confirmed by you; network access approved (new personal environment “PhysicsLearningApp”); sources verified; general syllabus = ДОС 071302.
+2. Write the Track B lessons the general syllabus marks as planned, in this order: circuit diagrams and symbols (РУ 3.2, 5.1, 10.x), instruments (3.3, 9.1), Kirchhoff networks (3.1), conductor resistance and illustrative voltage drop + load estimation (12.1), fault finding (9.2, 13.1), the power system (ЕРУ 4), then capacitance/inductance, impedance and power factor; plus maths units for simultaneous equations and exponentials.
+3. When you choose a course, add its topics under *Your syllabus*.
+4. To inspect the MON school curricula, download the PDFs yourself and give them to a session (the site blocks automated access).
 5. Have a qualified physics teacher and a qualified electrician review the delivered lessons; record reviews in the content status.
 6. Optional later: a live AI tutor, only after checking integration, cost, privacy and limits, and with your explicit approval.
 

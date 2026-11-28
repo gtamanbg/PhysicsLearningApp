@@ -30,7 +30,7 @@ function Brand() {
         <rect x="1" y="1" width="28" height="28" rx="6" style={{ fill: 'var(--accent)' }} />
         <path d="M5 15 C 8 6, 11 6, 15 15 S 22 24, 25 15" style={{ fill: 'none', stroke: 'var(--accent-ink)', strokeWidth: 2.4, strokeLinecap: 'round' }} />
       </svg>
-      <span>Physics Workbench<small>Fizika · Физика — private study site</small></span>
+      <span>Physics Workbench<small>Физика — private study site</small></span>
     </a>
   );
 }

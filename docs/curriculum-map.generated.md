@@ -1,4 +1,4 @@
-Written: 12 physics lessons, 13 mathematics units. Planned: 87 items.
+Written: 12 physics lessons, 13 mathematics units. Planned: 91 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -138,6 +138,7 @@ Written: 12 physics lessons, 13 mathematics units. Planned: 87 items.
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
+| `el-energy-system` | The electric power system (conceptual) | planned | hs-work-energy-power, el-ac-rms | — |
 | `el-single-phase` | Single-phase supply (conceptual) | planned | el-ac-rms | — |
 | `el-three-phase` | Three-phase systems (conceptual) | planned | el-single-phase, math-sine | — |
 | `el-transformers` | Transformers (conceptual) | planned | el-magnetism-induction, el-ac-rms | — |
@@ -152,6 +153,14 @@ Written: 12 physics lessons, 13 mathematics units. Planned: 87 items.
 | `el-nameplates` | Device nameplates and ratings | planned | el-ohms-law-power, el-ac-rms | — |
 | `el-fault-finding` | Simulated fault scenarios | planned | el-protection, el-series-parallel | — |
 | `el-regulations-bg` | Bulgarian rules and your course syllabus | planned | el-protection | — |
+
+**Loads, control and modern installations (conceptual)** `el-m7`
+
+| id | title | status | required prerequisites | optional |
+|---|---|---|---|---|
+| `el-load-estimation` | Loads and load estimation (illustrative) | planned | el-series-parallel, el-power-efficiency | — |
+| `el-automation-basics` | Relays, contactors and control circuits | planned | el-magnetism-induction | — |
+| `el-ev-storage-res` | EV charging, batteries and small renewable systems | planned | el-power-efficiency, el-capacitance | — |
 
 ### Track C: First-Year College Physics (Физика за първи курс във висше училище)
 

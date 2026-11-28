@@ -297,3 +297,6 @@ svg.plot, .lab svg, .figure-body svg, .example svg { max-width: 100%; height: au
 .lab-wide .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px 18px; align-items: start; }
 /* KaTeX draws radicals and some delimiters with internal SVGs that must keep KaTeX's own sizing */
 .lab .katex svg, .figure-body .katex svg, .example .katex svg { max-width: none; height: inherit; }
+
+.chip[data-status="outside"] { border-color: var(--muted); color: var(--muted); background: var(--surface-2); }
+details > summary { cursor: pointer; }

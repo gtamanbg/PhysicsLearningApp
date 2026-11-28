@@ -122,7 +122,7 @@ export function SourcesPage() {
   return (
     <div class="page" style={{ maxWidth: '60rem' }}>
       <header class="page-head"><span class="eyebrow">Source registry</span><h1>Sources and their status</h1>
-        <div class="notice warn small"><strong>Verification status</strong><span>The build environment could not reach openstax.org, phet.colorado.edu, mon.bg or navet.government.bg (blocked by its network policy on 2026-11-28). Chapter and section locators were recorded from knowledge of the published editions and are marked unverified. All explanations, examples and exercises in this app are original writing; no text, figures or problems were copied from these sources.</span></div>
+        <div class="notice small"><strong>Verification status (2026-11-28)</strong><span>OpenStax chapter and section locators and licences were checked against OpenStax’s own catalogue and tables of contents. Note that most OpenStax books cited here are CC BY-NC-SA, not CC BY. PhET simulation links work, but PhET’s licence page could not be read. mon.bg refused automated access, so no school-curriculum alignment is claimed. The national electrician standard (ДОС 071302) was read and is mapped on the Syllabus page. All explanations, examples and exercises in this app are original; nothing was copied from these sources.</span></div>
       </header>
       <div class="table-wrap">
         <table class="data">

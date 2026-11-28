@@ -12,6 +12,7 @@ import { parseUnit, sameDims } from '../src/grading/units';
 import { texError } from '../src/lib/texcheck';
 import { drawParams } from '../src/lib/rng';
 import { DIAGNOSTIC } from '../src/content/diagnostic';
+import { DOS_071302 } from '../src/content/syllabus-dos-071302';
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -240,6 +241,13 @@ for (const n of NODES) {
 }
 for (const f of FORMULAS) { checkTex(`formula ${f.id}`, f.tex); f.symbols.forEach((s) => { checkTex(`formula ${f.id}`, s.s); if (s.unit !== '1') checkTex(`formula ${f.id}`, s.unit); }); f.where.forEach((x) => { if (!NODE_MAP.has(x)) err(`formula ${f.id}`, `unknown node ${x}`); }); if (!f.validity) err(`formula ${f.id}`, 'no validity statement'); }
 for (const g of GLOSSARY_MAP.values()) { (g.where ?? []).forEach((x) => { if (!NODE_MAP.has(x)) err(`glossary ${g.id}`, `unknown node ${x}`); }); if (!g.bg) err(`glossary ${g.id}`, 'no Bulgarian term'); }
+const seenCodes = new Set<string>();
+for (const u of DOS_071302.units) for (const o of u.outcomes) {
+  if (seenCodes.has(o.code)) err('syllabus', `duplicate outcome ${o.code}`); seenCodes.add(o.code);
+  for (const l of o.links) if (!NODE_MAP.has(l)) err('syllabus', `${o.code} links to unknown node ${l}`);
+  if (o.coverage === 'covered' && !o.links.some((l) => NODE_MAP.get(l)?.kind === 'lesson')) err('syllabus', `${o.code} marked covered without a written lesson`);
+  if (o.coverage === 'planned' && !o.links.some((l) => NODE_MAP.get(l)?.kind === 'planned')) err('syllabus', `${o.code} marked planned without a planned item`);
+}
 for (const d of DIAGNOSTIC) { if (!NODE_MAP.has(d.target)) err(`diagnostic ${d.ex.id}`, `unknown target ${d.target}`); checkExercise('diagnostic', d.ex, { needHints: false, needExplain: false }); }
 
 const planned = NODES.filter((n) => n.kind === 'planned').length;

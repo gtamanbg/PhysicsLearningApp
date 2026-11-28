@@ -24,7 +24,7 @@ Interactive simulators (12): unit-conversion explorer; motion lab (velocity / ac
 - **source-checked**: passes the structural validator (`npm run validate`), its numbers are checked by independent unit-test fixtures, and it was written against the cited references.
 - **learner-ready**: source-checked, and its visuals and interactives render and pass the end-to-end tests.
 
-None of these states means review by a qualified human educator or electrician; that has not happened. Note also that the cited references could not be opened from the build environment (see CONTENT_SOURCES.md), so “written against the cited references” means written from knowledge of those editions, not checked line by line against them in this session.
+None of these states means review by a qualified human educator or electrician; that has not happened. Cited OpenStax locators were confirmed against the books’ tables of contents on 2026-11-28 (see CONTENT_SOURCES.md); the lesson text itself was written from knowledge of those editions, not compared line by line.
 
 ## Prerequisite graph
 
@@ -43,7 +43,7 @@ Each lesson lists foundation / application / extension / parallel links (e.g. `h
 ## Alignment statements
 
 - **Track A** is “broadly high-school level”. Bulgarian curriculum alignment is **provisional**: the Ministry of Education and Science (МОН) documents could not be inspected from the build environment, so no grade assignments, official outcomes, examination coverage or compliance are claimed.
-- **Track B** is **preparatory**, not matched to any qualification. The *Syllabus mapping* page lets you enter your actual course topics and link them to lessons; the planned `el-regulations-bg` item is reserved for jurisdiction-specific material built only from documents you provide or that are verified.
+- **Track B** is **preparatory**. Its general syllabus is the national standard for profession **071302 „Електрически инсталации“** (Наредба № 82 от 3.12.2025 г., ДВ бр. 105/2025; levels II and III). The *Syllabus mapping* page lists all 14 units / 49 learning outcomes with the app’s coverage of each: level III has 1 covered, 12 partly covered (physics only), 11 planned and 25 for the training provider only (level II: 1, 8, 9 and 22 of 40). Coverage rates only the physics; practical skills, safety qualification and assessment belong to a licensed provider. When you choose a course you can add its own topics. The planned `el-regulations-bg` item is reserved for jurisdiction-specific material built only from verified documents.
 - **Track C** represents a typical introductory university sequence, not any particular university’s first year. Modern physics is an optional extension module. Complex-number phasors are optional in Track B and come after `math-complex` in Track C.
 
 ## Full map (generated from the content data)

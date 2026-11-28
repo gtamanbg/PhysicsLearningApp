@@ -8,6 +8,7 @@ import { mulberry32 } from '../../lib/rng';
 import { ExerciseCard, type ExerciseResult } from '../components/Exercise';
 import { NodeRow, TrackBadge } from '../components/NodeParts';
 import { NodeLink } from '../components/Markup';
+import { GeneralSyllabus } from '../components/GeneralSyllabus';
 
 // ---------------------------------------------------------------- review
 
@@ -168,12 +169,14 @@ export function SyllabusPage() {
   const data = useData();
   const [code, setCode] = useState('');
   const [title, setTitle] = useState('');
-  const elNodes = NODES.filter((n) => nodeTrack(n) === 'el' || n.id === 'hs-electrical-quantities' || n.id === 'hs-measurement');
+  const elNodes = NODES.filter((n) => nodeTrack(n) === 'el' || ['hs-electrical-quantities', 'hs-measurement', 'hs-work-energy-power'].includes(n.id));
   const update = (id: string, patch: Partial<(typeof data.syllabus)[number]>) => actions.setSyllabus(data.syllabus.map((s) => (s.id === id ? { ...s, ...patch } : s)));
   return (
     <div class="page" style={{ maxWidth: '56rem' }}>
       <header class="page-head"><span class="row"><TrackBadge track="el" /><span class="eyebrow">Track B</span></span><h1>Map your electrician-course syllabus</h1>
-        <p class="small">Track B is preparatory and is not matched to any particular qualification. When you receive your course syllabus, enter its topics here and link each to the app’s lessons. The mapping is saved with your progress and included in exports. It records your own judgement of correspondence; the app does not claim coverage of any official requirement.</p></header>
+        <p class="small">Track B is preparatory. Below is the general national standard for the profession, mapped to this app. When you choose a course, add its own topics in “Your syllabus” and link them to lessons. Your syllabus is saved with your progress and included in exports.</p></header>
+      <GeneralSyllabus />
+      <h2 style={{ fontSize: 'var(--step-1)' }}>Your syllabus</h2>
       <form class="card stack" onSubmit={(e) => { e.preventDefault(); if (title.trim()) { actions.setSyllabus([...data.syllabus, { id: uid('s-'), code: code.trim(), title: title.trim(), notes: '', links: [] }]); setCode(''); setTitle(''); } }}>
         <div class="row">
           <div class="control"><label for="sc">Code (optional)</label><input id="sc" type="text" value={code} onInput={(e) => setCode((e.target as HTMLInputElement).value)} style={{ padding: '6px 8px', border: '1px solid var(--line)', borderRadius: '6px', background: 'var(--bg)' }} /></div>

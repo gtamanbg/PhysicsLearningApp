@@ -7,9 +7,9 @@ Date: 2026-11-28. Environment: Linux container, Node 22, Chromium via the pre-in
 | Check | Command | Result |
 |---|---|---|
 | TypeScript typecheck | `npm run typecheck` | **passed** (0 errors) |
-| Content validator | `npm run validate` | **passed**: 25 written items (12 lessons, 13 maths units), 87 planned; 0 errors, 0 warnings |
+| Content validator | `npm run validate` | **passed**: 25 written items (12 lessons, 13 maths units), 87 planned; 0 errors, 0 warnings (now 91 planned; also checks the ДОС 071302 syllabus mapping links) |
 | Unit tests (Vitest) | `npm test` | **72 / 72 passed** |
-| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **38 / 38 passed** |
+| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **39 / 39 passed** |
 | Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot |
 | Artifact fragment smoke test | wrapped `dist-artifact/physics-workbench.html` loaded in Chromium | **passed** (renders, 53 KaTeX formulas on the AC lesson, no errors) |
 | Hosted privacy: unauthenticated request | `curl https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2` | HTTP 200 with a 41 KB generic “Claude Artifact” shell containing **none** of the app’s content (no lesson text, no inlined fonts, no app code). Consistent with sign-in being required; see “not tested” for the remaining gap. |
@@ -72,6 +72,7 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] invalid import is rejected without changing progress
 - [x] reset needs typed confirmation, then import restores the data
 - [x] spaced review: an imported due item can be reviewed and rescheduled
+- [x] general electrician syllabus (ДОС 071302) is mapped and can be copied into my syllabus
 - [x] diagnostic accepts “I do not know” and separates maths from physics
 - [x] mobile: no horizontal scrolling on key pages; menu button works
 - [x] dark colour scheme renders lesson and figures with theme tokens
@@ -85,11 +86,10 @@ A global regex in the inline-markup renderer was reset by recursive calls (infin
 
 ## Not run / not verified (do not read these as passed)
 
-- **Account storage (claude.ai db) end to end**: the code path that saves to and loads from the per-user store could not be exercised, because the page’s database calls only work in a signed-in claude.ai viewer, which this environment cannot open. Until you open the site and see “Saved to account” in the header pill, treat progress as browser-only.
-- **Cross-device synchronisation**: not tested (no second signed-in browser or device). Not claimed.
+- **Account storage and cross-device synchronisation**: not testable from this environment, but **reported working by the learner on 2026-11-28**: progress appears across devices when the site is opened in the claude.ai Artifacts app. This is a user observation, not an automated test; concurrent editing on two devices at once has not been tried.
 - **Signed-out browser visit to the hosted URL**: not run; only the raw HTTP check above.
 - **Downloads capability** (export as a file inside claude.ai): not testable here; the export text area and copy button are the tested fallback. Locally, the browser download path was not asserted (headless).
 - **Other browsers** (Firefox, Safari/iOS WebKit) and **tablet** layouts: not run (Chromium desktop + iPhone 13 emulation only).
 - **Screen readers**: not tested. Keyboard operation, focus order of the skip link, labelled controls and figure text descriptions were tested or inspected.
-- **Source verification**: no external source could be opened (network blocked).
+- **Source verification**: done on 2026-11-28 after network access was approved: OpenStax locators and licences confirmed (licences corrected to CC BY-NC-SA for six of seven books); PhET URLs confirmed, licence unconfirmed; mon.bg refused access (HTTP 403); НАПОО standard read.
 - **Review by a qualified physics educator or electrician**: not done.
