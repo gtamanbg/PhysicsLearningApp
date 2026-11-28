@@ -1,0 +1,406 @@
+/**
+ * End-to-end acceptance tests against the production build (vite preview).
+ * Uses the pre-installed Playwright Chromium. Run: npm run build && npm run e2e
+ * Results: tests/e2e/results.json (+ screenshots in tests/e2e/screenshots/).
+ * Google Fonts are blocked in tests (the sandbox has no access); the app falls
+ * back to system fonts, which is also what happens offline.
+ */
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { writeFileSync, mkdirSync } from 'node:fs';
+const require = createRequire(import.meta.url);
+const { chromium, devices } = require('playwright');
+
+const PORT = 4180;
+const BASE = `http://localhost:${PORT}/`;
+const SHOTS = new URL('./screenshots/', import.meta.url).pathname;
+mkdirSync(SHOTS, { recursive: true });
+const results = [];
+const consoleErrors = [];
+
+async function test(name, fn) {
+  const t0 = Date.now();
+  try { await fn(); results.push({ name, status: 'passed', ms: Date.now() - t0 }); console.log(`  ✓ ${name}`); }
+  catch (e) { results.push({ name, status: 'failed', error: String(e?.message ?? e).slice(0, 400), ms: Date.now() - t0 }); console.log(`  ✗ ${name}\n      ${String(e?.message ?? e).split('\n')[0]}`); }
+}
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 2500));
+
+const browser = await chromium.launch();
+async function newPage(opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...opts });
+  const page = await ctx.newPage();
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED|net::/.test(m.text())) consoleErrors.push(`console: ${m.text()}`); });
+  return { ctx, page };
+}
+const go = async (page, hash) => { await page.goto(BASE + '#' + hash); await page.waitForTimeout(300); };
+const attempts = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('pla.data.v1') ?? '{"attempts":[]}').attempts);
+
+const { ctx, page } = await newPage();
+
+console.log('Navigation and content');
+await test('dashboard loads with recommendation and honest storage notice', async () => {
+  await go(page, 'dashboard');
+  assert(await page.getByRole('heading', { name: 'Recommended next' }).isVisible(), 'no recommendation panel');
+  assert(await page.getByText('Progress is stored in this browser only').isVisible(), 'no local-storage notice');
+});
+for (const t of ['hs', 'el', 'col', 'math']) {
+  await test(`track overview opens: track-${t}`, async () => {
+    await go(page, `track-${t}`);
+    assert((await page.locator('.map-module').count()) >= 3, 'modules missing');
+    assert((await page.locator('.chip[data-status="planned"]').count()) > 0 || t === 'math', 'no planned items shown');
+  });
+}
+await test('every delivered lesson and maths unit renders without TeX errors', async () => {
+  const ids = await page.evaluate(() => []);
+  void ids;
+  const list = ['hs-measurement', 'hs-speed-graphs', 'hs-acceleration', 'hs-forces', 'hs-work-energy-power', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-series-parallel', 'el-ac-rms', 'el-protection', 'col-calculus-motion', 'col-variable-force-work', 'math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'math-proportionality', 'math-rearranging', 'math-graphs-slope', 'math-geometry', 'math-trig', 'math-vectors', 'math-sine', 'math-derivatives', 'math-integrals'];
+  for (const id of list) {
+    await go(page, id);
+    assert((await page.locator('.katex-error').count()) === 0, `${id}: KaTeX error`);
+    assert((await page.locator('article.exercise').count()) >= 4, `${id}: missing exercises`);
+    assert((await page.locator('.figure, .lab').count()) >= 1, `${id}: no visual`);
+  }
+});
+await test('planned content is labelled and has no exercises', async () => {
+  await go(page, 'hs-density');
+  assert(await page.getByText('This lesson is planned, not written.').isVisible(), 'planned notice missing');
+  assert((await page.locator('article.exercise').count()) === 0, 'planned page has exercises');
+});
+await test('curriculum map distinguishes written and planned items', async () => {
+  await go(page, 'map');
+  const txt = await page.locator('.mode-switch').innerText();
+  assert(/Written \(25\)/.test(txt), `unexpected written count: ${txt}`);
+});
+await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
+  await go(page, 'search');
+  await page.fill('#q', 'напрежение');
+  await page.waitForTimeout(200);
+  assert(await page.getByText('voltage (potential difference) — напрежение (потенциална разлика)').isVisible(), 'Cyrillic search failed');
+});
+await test('browser back navigation returns to the previous page', async () => {
+  await go(page, 'dashboard');
+  await page.click('a[href="#glossary"] >> nth=0');
+  await page.waitForTimeout(300);
+  assert(page.url().endsWith('#glossary'), 'did not navigate');
+  await page.goBack(); await page.waitForTimeout(300);
+  assert(page.url().endsWith('#dashboard'), `back went to ${page.url()}`);
+});
+
+console.log('Prerequisites and return navigation');
+await test('prerequisite warning shown; follow maths link; return to the same lesson section', async () => {
+  await go(page, 'hs-speed-graphs');
+  assert(await page.getByText('Prerequisites without evidence yet').isVisible(), 'no prerequisite warning');
+  await page.locator('#math-prep a', { hasText: 'Coordinates, graphs, functions and slope' }).click();
+  await page.waitForTimeout(400);
+  assert(page.url().endsWith('#math-graphs-slope'), 'math link did not open unit');
+  assert(await page.locator('.return-banner').isVisible(), 'no return banner');
+  await page.reload(); await page.waitForTimeout(400); // return point survives reload
+  assert(await page.locator('.return-banner').isVisible(), 'return banner lost after reload');
+  await page.getByRole('button', { name: 'Return to the lesson' }).click();
+  await page.waitForTimeout(700);
+  assert(page.url().endsWith('#hs-speed-graphs'), 'did not return to lesson');
+  const top = await page.locator('#math-prep').evaluate((el) => el.getBoundingClientRect().top);
+  assert(top >= 0 && top < 200, `math-prep section not in view (top=${top})`);
+});
+await test('“Continue anyway” dismisses the warning without locking', async () => {
+  await page.getByRole('button', { name: 'Continue with this lesson anyway' }).click();
+  await page.waitForTimeout(200);
+  assert((await page.getByText('Prerequisites without evidence yet').count()) === 0, 'warning still shown');
+});
+
+console.log('Exercises and grading');
+await test('correct, incorrect (diagnosed) and decimal-comma answers', async () => {
+  await go(page, 'hs-measurement');
+  const ex = page.locator('article.exercise').first();
+  await ex.locator('input[type=text]').fill('259,2 m/s');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  assert(await ex.getByText('Likely cause:').isVisible(), 'no specific diagnosis');
+  assert(await ex.getByText('comma = decimal separator').isVisible(), 'no comma interpretation echo');
+  await ex.locator('input[type=text]').fill('20 m/s');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  assert(await ex.locator('.feedback[data-status="correct"]').isVisible(), 'correct answer not accepted');
+});
+await test('equivalent units accepted (21,6 MJ for 6 kWh); missing unit is a format request', async () => {
+  await go(page, 'hs-work-energy-power');
+  const ex = page.locator('article.exercise').nth(2);
+  await ex.locator('input[type=text]').fill('6');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  assert(await ex.locator('.feedback[data-status="invalid"]').isVisible(), 'missing unit not flagged');
+  await ex.locator('input[type=text]').fill('21,6 MJ');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  assert(await ex.locator('.feedback[data-status="correct"]').isVisible(), 'equivalent unit not accepted');
+});
+await test('incompatible unit is marked wrong with explanation', async () => {
+  await go(page, 'el-ohms-law-power');
+  const ex = page.locator('article.exercise').first();
+  await ex.locator('input[type=text]').fill('19 mW');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  assert(await ex.getByText(/measures power/).isVisible(), 'no dimension message');
+  await ex.locator('input[type=text]').fill('19,1 mA');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  assert(await ex.locator('.feedback[data-status="correct"]').isVisible(), 'mA answer not accepted');
+});
+await test('progressive hints are recorded as hinted support', async () => {
+  await go(page, 'math-powers');
+  const ex = page.locator('article.exercise').first();
+  await ex.getByRole('button', { name: 'Show hint 1 of 4' }).click();
+  assert(await ex.getByText('Hint 1: Conceptual cue').isVisible(), 'hint 1 not shown');
+  await ex.getByRole('button', { name: 'Show hint 2 of 4' }).click();
+  await ex.locator('input[type=text]').fill('0,01');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  const a = (await attempts(page)).filter((x) => x.ex === 'pow-p1');
+  assert(a.length && a[a.length - 1].support === 'hinted' && a[a.length - 1].hintLevel === 2, `support=${JSON.stringify(a.at(-1))}`);
+});
+await test('revealing the solution shows the full solution and marks support as revealed', async () => {
+  const ex = page.locator('article.exercise').nth(1);
+  for (let i = 1; i <= 3; i++) await ex.getByRole('button', { name: `Show hint ${i} of 4` }).click();
+  await ex.getByRole('button', { name: 'Reveal full solution' }).click();
+  assert(await ex.getByText('Hint 4: Full solution').isVisible(), 'solution not shown');
+  await ex.locator('input[type=text]').fill('1e-3');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  const a = (await attempts(page)).filter((x) => x.ex === 'pow-p2');
+  assert(a.at(-1)?.support === 'revealed', 'not recorded as revealed');
+});
+await test('multi-step item locates the first differing step', async () => {
+  await go(page, 'hs-acceleration');
+  const ex = page.locator('article.exercise').filter({ hasText: 'A train leaves a station' });
+  const inputs = ex.locator('input[type=text]');
+  await inputs.nth(0).fill('20 m/s'); await inputs.nth(1).fill('1,8 m/s^2'); await inputs.nth(2).fill('400 m');
+  await ex.getByRole('button', { name: 'Check all steps' }).click();
+  assert(await ex.getByText(/The first step that differs is “Find the acceleration.”/).isVisible(), 'step diagnosis missing');
+});
+await test('assessment mode hides feedback until the set is finished', async () => {
+  await go(page, 'math-units');
+  await page.getByRole('button', { name: 'Assessment mode' }).first().click();
+  const ex = page.locator('#practice article.exercise').first();
+  assert((await ex.getByRole('button', { name: /Show hint/ }).count()) === 0, 'hints visible in assessment');
+  await ex.locator('input[type=text]').fill('3500 m');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  assert(await ex.getByText('Answer recorded').isVisible(), 'feedback not withheld');
+  await page.getByRole('button', { name: 'Finish and show results' }).click();
+  assert(await ex.locator('.feedback[data-status="correct"]').isVisible(), 'feedback not revealed after finishing');
+  await page.getByRole('button', { name: 'Learning mode' }).first().click();
+});
+await test('readiness check records a pass and the unit shows as provisionally mastered', async () => {
+  await go(page, 'math-arithmetic');
+  const items = page.locator('#readiness article.exercise');
+  const answers = ['-12', '4', '-2', '-3'];
+  for (let i = 0; i < 4; i++) { await items.nth(i).locator('input[type=text]').fill(answers[i]); await items.nth(i).getByRole('button', { name: 'Check' }).click(); }
+  await page.getByRole('button', { name: 'Finish readiness check' }).click();
+  assert(await page.getByText(/Passed: 4 of 4 correct/).isVisible(), 'readiness pass not shown');
+  assert(await page.locator('.chip[data-progress="mastered"]').first().isVisible(), 'not shown as mastered');
+});
+await test('parameterised “New numbers” keeps earlier attempts', async () => {
+  await go(page, 'math-rearranging');
+  const ex = page.locator('article.exercise').filter({ hasText: 'Rearrange $V = IR$' }).first();
+  const before = (await attempts(page)).length;
+  const p1 = await page.locator('article.exercise').nth(4).locator('.exercise-prompt').innerText();
+  await page.locator('article.exercise').nth(4).locator('input[type=text]').fill('1 Ω');
+  await page.locator('article.exercise').nth(4).getByRole('button', { name: 'Check' }).click();
+  await page.locator('article.exercise').nth(4).getByRole('button', { name: 'New numbers' }).click();
+  await page.waitForTimeout(150);
+  const p2 = await page.locator('article.exercise').nth(4).locator('.exercise-prompt').innerText();
+  assert(p1 !== p2, 'numbers did not change');
+  assert((await attempts(page)).length === before + 1, 'attempt lost or not recorded');
+  void ex;
+});
+
+console.log('Simulations');
+await test('Ohm lab: changing V updates current, power and the graph label together', async () => {
+  await go(page, 'el-ohms-law-power');
+  const lab = page.locator('section.lab').first();
+  await lab.locator('#ol-v').fill('24');
+  await page.waitForTimeout(100);
+  const txt = await lab.locator('.readout').innerText();
+  assert(/4 A/.test(txt) && /96 W/.test(txt), `readout not updated: ${txt}`);
+});
+await test('Circuit lab: open R2 in series → full source voltage across R2', async () => {
+  await go(page, 'el-series-parallel');
+  const lab = page.locator('section.lab').first();
+  await lab.locator('#cl-f-R2').selectOption('open');
+  await page.waitForTimeout(100);
+  const row = await lab.locator('table.data tr', { hasText: 'R2 (open)' }).innerText();
+  assert(/12 V/.test(row) && /0 A/.test(row), `unexpected row: ${row}`);
+});
+await test('Prediction must be locked in before the explanation appears', async () => {
+  const lab = page.locator('section.lab').first();
+  await lab.getByRole('radio', { name: 'The full source voltage' }).check();
+  await lab.getByRole('button', { name: 'Lock in prediction and show' }).click();
+  assert(await lab.getByText('Your prediction matches.').isVisible(), 'no prediction feedback');
+});
+await test('Sine/RMS lab: formula and numerical RMS agree after changing amplitude', async () => {
+  await go(page, 'el-ac-rms');
+  const lab = page.locator('section.lab').first();
+  await lab.locator('#sr-a').fill('100');
+  await page.waitForTimeout(150);
+  const txt = await lab.locator('.readout').innerText();
+  assert((txt.match(/70\.7 V/g) ?? []).length >= 2, `RMS mismatch: ${txt}`);
+});
+await test('Protection lab: L–N contact through a person does not trip the RCD', async () => {
+  await go(page, 'el-protection');
+  const lab = page.locator('section.lab').first();
+  await lab.locator('#pl-s').selectOption('l-n-body');
+  await lab.getByRole('radio', { name: 'No' }).check();
+  await lab.getByRole('button', { name: 'Lock in prediction and show' }).click();
+  assert(await lab.getByText(/RCD: does not trip/).isVisible(), 'wrong outcome');
+});
+await test('Motion lab: Play/Pause present, time slider moves the object; reduced motion hides Play', async () => {
+  await go(page, 'hs-acceleration');
+  const lab = page.locator('section.lab').first();
+  assert(await lab.getByRole('button', { name: 'Play' }).isVisible(), 'no Play');
+  await lab.locator('#ml-t').fill('4');
+  await page.waitForTimeout(100);
+  assert(/8 m/.test(await lab.locator('.readout').innerText()), 'x(4 s) should be 8 m with a = 1 m/s²');
+  await go(page, 'preferences');
+  await page.selectOption('#pf-motion', 'on');
+  await go(page, 'hs-acceleration');
+  assert((await page.locator('section.lab').first().getByRole('button', { name: 'Play' }).count()) === 0, 'Play shown with reduced motion');
+  await go(page, 'preferences'); await page.selectOption('#pf-motion', 'system');
+});
+await test('Keyboard: slider responds to arrow keys; Enter submits an answer', async () => {
+  await go(page, 'el-ohms-law-power');
+  const slider = page.locator('#ol-v');
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  assert((await slider.inputValue()) === '12.5', `slider value ${await slider.inputValue()}`);
+  const ex = page.locator('article.exercise').first();
+  await ex.locator('input[type=text]').focus();
+  await page.keyboard.type('0,0191 A');
+  await page.keyboard.press('Enter');
+  assert(await ex.locator('.feedback').isVisible(), 'Enter did not submit');
+});
+await test('Keyboard: skip link moves focus to the main content', async () => {
+  await go(page, 'dashboard');
+  await page.reload(); await page.waitForTimeout(300); // fresh document: focus starts at the top
+  await page.keyboard.press('Tab');
+  assert((await page.evaluate(() => document.activeElement?.textContent)) === 'Skip to content', 'skip link not first');
+  await page.keyboard.press('Enter');
+  assert((await page.evaluate(() => document.activeElement?.id)) === 'main', 'focus not on main');
+});
+
+console.log('Persistence, export and import');
+await test('progress, notes and bookmarks survive a reload', async () => {
+  await go(page, 'hs-forces');
+  await page.getByRole('button', { name: '☆ Bookmark' }).click();
+  await page.fill('#note-hs-forces', 'Weight is a force; mass is not.');
+  await page.getByRole('button', { name: 'Save note' }).click();
+  const n = (await attempts(page)).length;
+  await page.reload(); await page.waitForTimeout(400);
+  assert(await page.getByRole('button', { name: '★ Bookmarked' }).isVisible(), 'bookmark lost');
+  assert((await page.inputValue('#note-hs-forces')).includes('Weight is a force'), 'note lost');
+  assert((await attempts(page)).length === n, 'attempts lost');
+});
+let exported = '';
+await test('export produces a versioned JSON file', async () => {
+  await go(page, 'my-data');
+  await page.getByRole('button', { name: 'Export progress (JSON)' }).click();
+  await page.waitForTimeout(400);
+  exported = await page.inputValue('#exp');
+  const j = JSON.parse(exported);
+  assert(j.kind === 'physics-learning-app/export' && j.exportVersion === 1 && j.data.attempts.length > 0, 'bad export');
+});
+await test('invalid import is rejected without changing progress', async () => {
+  const n = (await attempts(page)).length;
+  await page.fill('#imp-text', '{"kind":"something-else"}');
+  await page.waitForTimeout(150);
+  assert(await page.getByText('This file cannot be imported').isVisible(), 'invalid file not rejected');
+  assert((await attempts(page)).length === n, 'progress changed');
+});
+await test('reset needs typed confirmation, then import restores the data', async () => {
+  const n = (await attempts(page)).length;
+  assert(await page.getByRole('button', { name: 'Reset everything' }).isDisabled(), 'reset not guarded');
+  await page.fill('#rs', 'RESET');
+  await page.getByRole('button', { name: 'Reset everything' }).click();
+  await page.waitForTimeout(200);
+  assert((await attempts(page)).length === 0, 'reset did not clear');
+  assert((await page.locator('text=before reset').count()) > 0, 'no automatic backup listed');
+  await page.fill('#imp-text', exported);
+  await page.waitForTimeout(200);
+  await page.getByRole('button', { name: 'Merge with my current progress' }).click();
+  await page.waitForTimeout(200);
+  assert((await attempts(page)).length === n, `restored ${(await attempts(page)).length} of ${n}`);
+});
+await test('spaced review: an imported due item can be reviewed and rescheduled', async () => {
+  const data = JSON.parse(exported).data;
+  data.reviews = { 'math-powers': { box: 2, due: '2026-01-01T00:00:00.000Z', history: [] } };
+  const now = new Date().toISOString();
+  const lesson = 'math-powers';
+  data.attempts.push(...['pow-p1', 'pow-p2', 'pow-p3', 'pow-p4', 'pow-p5', 'pow-p6'].map((ex, i) => ({ id: `seed-${i}`, ts: now, node: lesson, ex, cv: 1, mode: 'learn', correct: true, support: 'independent', hintLevel: 0, response: '' })));
+  data.updatedAt = now;
+  await page.fill('#imp-text', JSON.stringify({ kind: 'physics-learning-app/export', exportVersion: 1, exportedAt: now, data }));
+  await page.waitForTimeout(200);
+  await page.fill('#rc', 'REPLACE');
+  await page.getByRole('button', { name: 'Replace my progress' }).click();
+  await go(page, 'review');
+  assert(await page.getByText(/1 item due/).isVisible(), 'due item not listed');
+  const items = page.locator('article.exercise');
+  const k = await items.count();
+  for (let i = 0; i < k; i++) {
+    const prompt = await items.nth(i).locator('.exercise-prompt').innerText();
+    const ans = /10\^?\s*−?-?2|10−2/.test(prompt) && /decimal/.test(prompt) ? '0,01' : /10\^?4.*10\^?−?-?7|104×10−7/.test(prompt) ? '0,001' : /0\.000\s*47|0,000 47|0\.00047/.test(prompt) ? '-4' : /2\.0×10−3|2,0×10/.test(prompt) ? '1200' : /2\.25/.test(prompt) ? '1,5 m' : null;
+    if (ans) { await items.nth(i).locator('input[type=text]').fill(ans); await items.nth(i).getByRole('button', { name: 'Check' }).click(); }
+    else if (await items.nth(i).getByRole('radio').count()) { await items.nth(i).getByRole('radio', { name: '7 and 8' }).check(); await items.nth(i).getByRole('button', { name: 'Check' }).click(); }
+  }
+  await page.getByRole('button', { name: 'Finish review' }).click();
+  assert(await page.getByText('Review recorded').isVisible(), 'review not recorded');
+  const rv = await page.evaluate(() => JSON.parse(localStorage.getItem('pla.data.v1')).reviews['math-powers']);
+  assert(new Date(rv.due) > new Date(), 'review not rescheduled into the future');
+});
+
+console.log('Diagnostic');
+await test('diagnostic accepts “I do not know” and separates maths from physics', async () => {
+  await go(page, 'diagnostic');
+  const items = page.locator('article.exercise');
+  await items.nth(0).getByRole('button', { name: 'I do not know' }).click();
+  await items.nth(1).locator('input[type=text]').fill('340');
+  await items.nth(1).getByRole('button', { name: 'Check' }).click();
+  await page.getByRole('button', { name: 'See my results' }).click();
+  assert(await page.getByRole('heading', { name: 'Mathematics to refresh' }).isVisible(), 'no maths section');
+  assert(await page.getByRole('heading', { name: 'Physics ideas to revisit' }).isVisible(), 'no physics section');
+  assert(await page.getByText('you said you did not know').isVisible(), 'dont-know not reported');
+});
+
+await ctx.close();
+
+console.log('Mobile layout');
+const mobile = await newPage({ ...devices['iPhone 13'] });
+await test('mobile: no horizontal scrolling on key pages; menu button works', async () => {
+  for (const id of ['dashboard', 'hs-measurement', 'el-series-parallel', 'el-protection', 'math-sine', 'glossary', 'my-data', 'map']) {
+    await go(mobile.page, id);
+    const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert(over <= 1, `${id}: overflows by ${over}px`);
+  }
+  await go(mobile.page, 'dashboard');
+  await mobile.page.getByRole('button', { name: 'Menu' }).click();
+  assert(await mobile.page.locator('#topnav.open').isVisible(), 'menu did not open');
+  await mobile.page.screenshot({ path: SHOTS + 'mobile-dashboard-menu.png' });
+  await go(mobile.page, 'el-series-parallel');
+  await mobile.page.locator('section.lab').first().screenshot({ path: SHOTS + 'mobile-circuit-lab.png' });
+});
+await mobile.ctx.close();
+
+console.log('Dark theme');
+const dark = await newPage({ colorScheme: 'dark' });
+await test('dark colour scheme renders lesson and figures with theme tokens', async () => {
+  await go(dark.page, 'hs-acceleration');
+  const bg = await dark.page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  assert(bg === 'rgb(14, 22, 27)', `body background ${bg}`);
+  await dark.page.locator('figure.figure').first().screenshot({ path: SHOTS + 'dark-figure.png' });
+});
+await dark.ctx.close();
+
+await test('no unexpected console errors during the whole run', async () => {
+  assert(consoleErrors.length === 0, consoleErrors.slice(0, 5).join(' | '));
+});
+
+await browser.close();
+server.kill();
+const passed = results.filter((r) => r.status === 'passed').length;
+writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify({ when: new Date().toISOString(), passed, failed: results.length - passed, results, consoleErrors }, null, 2));
+console.log(`\n${passed}/${results.length} end-to-end tests passed.`);
+process.exit(passed === results.length ? 0 : 1);

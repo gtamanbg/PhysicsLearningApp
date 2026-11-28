@@ -1,0 +1,198 @@
+{
+  "when": "2026-11-28T17:21:15.090Z",
+  "passed": 38,
+  "failed": 0,
+  "results": [
+    {
+      "name": "dashboard loads with recommendation and honest storage notice",
+      "status": "passed",
+      "ms": 489
+    },
+    {
+      "name": "track overview opens: track-hs",
+      "status": "passed",
+      "ms": 315
+    },
+    {
+      "name": "track overview opens: track-el",
+      "status": "passed",
+      "ms": 311
+    },
+    {
+      "name": "track overview opens: track-col",
+      "status": "passed",
+      "ms": 311
+    },
+    {
+      "name": "track overview opens: track-math",
+      "status": "passed",
+      "ms": 308
+    },
+    {
+      "name": "every delivered lesson and maths unit renders without TeX errors",
+      "status": "passed",
+      "ms": 7905
+    },
+    {
+      "name": "planned content is labelled and has no exercises",
+      "status": "passed",
+      "ms": 310
+    },
+    {
+      "name": "curriculum map distinguishes written and planned items",
+      "status": "passed",
+      "ms": 309
+    },
+    {
+      "name": "search finds Bulgarian glossary terms (Cyrillic)",
+      "status": "passed",
+      "ms": 524
+    },
+    {
+      "name": "browser back navigation returns to the previous page",
+      "status": "passed",
+      "ms": 931
+    },
+    {
+      "name": "prerequisite warning shown; follow maths link; return to the same lesson section",
+      "status": "passed",
+      "ms": 2350
+    },
+    {
+      "name": "“Continue anyway” dismisses the warning without locking",
+      "status": "passed",
+      "ms": 251
+    },
+    {
+      "name": "correct, incorrect (diagnosed) and decimal-comma answers",
+      "status": "passed",
+      "ms": 492
+    },
+    {
+      "name": "equivalent units accepted (21,6 MJ for 6 kWh); missing unit is a format request",
+      "status": "passed",
+      "ms": 468
+    },
+    {
+      "name": "incompatible unit is marked wrong with explanation",
+      "status": "passed",
+      "ms": 487
+    },
+    {
+      "name": "progressive hints are recorded as hinted support",
+      "status": "passed",
+      "ms": 514
+    },
+    {
+      "name": "revealing the solution shows the full solution and marks support as revealed",
+      "status": "passed",
+      "ms": 301
+    },
+    {
+      "name": "multi-step item locates the first differing step",
+      "status": "passed",
+      "ms": 448
+    },
+    {
+      "name": "assessment mode hides feedback until the set is finished",
+      "status": "passed",
+      "ms": 607
+    },
+    {
+      "name": "readiness check records a pass and the unit shows as provisionally mastered",
+      "status": "passed",
+      "ms": 651
+    },
+    {
+      "name": "parameterised “New numbers” keeps earlier attempts",
+      "status": "passed",
+      "ms": 605
+    },
+    {
+      "name": "Ohm lab: changing V updates current, power and the graph label together",
+      "status": "passed",
+      "ms": 423
+    },
+    {
+      "name": "Circuit lab: open R2 in series → full source voltage across R2",
+      "status": "passed",
+      "ms": 427
+    },
+    {
+      "name": "Prediction must be locked in before the explanation appears",
+      "status": "passed",
+      "ms": 118
+    },
+    {
+      "name": "Sine/RMS lab: formula and numerical RMS agree after changing amplitude",
+      "status": "passed",
+      "ms": 474
+    },
+    {
+      "name": "Protection lab: L–N contact through a person does not trip the RCD",
+      "status": "passed",
+      "ms": 415
+    },
+    {
+      "name": "Motion lab: Play/Pause present, time slider moves the object; reduced motion hides Play",
+      "status": "passed",
+      "ms": 1360
+    },
+    {
+      "name": "Keyboard: slider responds to arrow keys; Enter submits an answer",
+      "status": "passed",
+      "ms": 389
+    },
+    {
+      "name": "Keyboard: skip link moves focus to the main content",
+      "status": "passed",
+      "ms": 737
+    },
+    {
+      "name": "progress, notes and bookmarks survive a reload",
+      "status": "passed",
+      "ms": 1181
+    },
+    {
+      "name": "export produces a versioned JSON file",
+      "status": "passed",
+      "ms": 738
+    },
+    {
+      "name": "invalid import is rejected without changing progress",
+      "status": "passed",
+      "ms": 183
+    },
+    {
+      "name": "reset needs typed confirmation, then import restores the data",
+      "status": "passed",
+      "ms": 1449
+    },
+    {
+      "name": "spaced review: an imported due item can be reviewed and rescheduled",
+      "status": "passed",
+      "ms": 698
+    },
+    {
+      "name": "diagnostic accepts “I do not know” and separates maths from physics",
+      "status": "passed",
+      "ms": 436
+    },
+    {
+      "name": "mobile: no horizontal scrolling on key pages; menu button works",
+      "status": "passed",
+      "ms": 3649
+    },
+    {
+      "name": "dark colour scheme renders lesson and figures with theme tokens",
+      "status": "passed",
+      "ms": 743
+    },
+    {
+      "name": "no unexpected console errors during the whole run",
+      "status": "passed",
+      "ms": 0
+    }
+  ],
+  "consoleErrors": []
+}

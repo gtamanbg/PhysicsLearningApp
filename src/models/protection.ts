@@ -54,7 +54,7 @@ export const PARAMS = {
   loopLPE: 0.8, // Ω, illustrative line–PE fault loop impedance
   rBody: 1500, // Ω, illustrative body + contact + floor resistance (varies widely)
   normalLoad: 10, // A
-  overloadLoad: 22, // A
+  overloadLoad: 25, // A — about 1.56 × In, above the 1.45 × In conventional tripping current
   leakage: 0.005, // A, small insulation leakage
 };
 

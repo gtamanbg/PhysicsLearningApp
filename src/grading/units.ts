@@ -174,13 +174,14 @@ class Parser {
     }
     // power
     const rest = this.s.slice(this.i);
-    const p1 = /^\^\s*\(?\s*([+-]?\d+)\s*\)?/.exec(rest);
+    const p1 = /^\^\s*(?:\(\s*([+-]?\d+)\s*\)|([+-]?\d+))/.exec(rest);
     const p2 = /^([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/.exec(rest);
     const p3 = /^(-?\d+)/.exec(rest);
     const pm = p1 ?? p2 ?? p3;
     if (pm) {
       this.i += pm[0].length;
-      const n = parseInt([...pm[1]].map((ch) => SUP[ch] ?? ch).join(''), 10);
+      const digits = pm[1] ?? pm[2];
+      const n = parseInt([...digits].map((ch) => SUP[ch] ?? ch).join(''), 10);
       base = pow(base, n);
     }
     return base;
