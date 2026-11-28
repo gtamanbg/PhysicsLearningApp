@@ -1,9 +1,12 @@
 import type { ComponentType } from 'preact';
 import { AreaScale, PowersScale, PrefixLadder, RulerReading } from './measurement';
+import { BalanceFig, FractionBars, GeometryShapes, NumberLine, ProportionGraphs, RiemannFig, RightTriangle, SecantTangent, SineAnnotated, SlopeTriangle, UnitCircle, VectorComponentsFig } from './math';
+import { EnergyTransfer, FbdCrate, IvCurves, KinematicsStack, ProtectionDiagram, SpringWork, VtArea, XtWalk } from './physics';
+import { CircuitLegend, SimpleCircuit, TwoResistors } from './circuits';
 
 /**
- * Figure registry: content refers to figures by id. The validator checks
- * that every referenced id exists here.
+ * Figure registry: content refers to figures by id. The validator reads the
+ * quoted keys below to check that every referenced id exists.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const FIGURES: Record<string, ComponentType<any>> = {
@@ -11,4 +14,27 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'ruler-reading': RulerReading,
   'powers-scale': PowersScale,
   'area-scale': AreaScale,
+  'number-line': NumberLine,
+  'fraction-bars': FractionBars,
+  'balance': BalanceFig,
+  'slope-triangle': SlopeTriangle,
+  'geometry-shapes': GeometryShapes,
+  'right-triangle': RightTriangle,
+  'unit-circle': UnitCircle,
+  'vector-components': VectorComponentsFig,
+  'sine-annotated': SineAnnotated,
+  'secant-tangent': SecantTangent,
+  'riemann': RiemannFig,
+  'proportion-graphs': ProportionGraphs,
+  'xt-walk': XtWalk,
+  'vt-area': VtArea,
+  'fbd-crate': FbdCrate,
+  'energy-transfer': EnergyTransfer,
+  'iv-curves': IvCurves,
+  'kinematics-stack': KinematicsStack,
+  'spring-work': SpringWork,
+  'protection-diagram': ProtectionDiagram,
+  'circuit-legend': CircuitLegend,
+  'simple-circuit': SimpleCircuit,
+  'two-resistors': TwoResistors,
 };

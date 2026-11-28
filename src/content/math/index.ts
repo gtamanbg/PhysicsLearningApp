@@ -1,6 +1,14 @@
 import type { MathUnit } from '../types';
+import { mathArithmetic, mathFractions } from './math-numbers';
 import { mathPowers } from './math-powers';
 import { mathUnits } from './math-units';
+import { mathProportionality, mathRearranging } from './math-relations';
+import { mathGraphs, mathGeometry } from './math-graphs';
+import { mathTrig, mathVectors, mathSine } from './math-angles';
+import { mathDerivatives, mathIntegrals } from './math-calculus';
 
 /** Delivered Mathematics Workshop units, in workshop order. */
-export const MATH_UNITS: MathUnit[] = [mathPowers, mathUnits];
+export const MATH_UNITS: MathUnit[] = [
+  mathArithmetic, mathFractions, mathPowers, mathUnits, mathProportionality, mathRearranging,
+  mathGraphs, mathGeometry, mathTrig, mathVectors, mathSine, mathDerivatives, mathIntegrals,
+];

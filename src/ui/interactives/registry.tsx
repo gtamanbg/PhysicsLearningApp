@@ -1,8 +1,25 @@
 import type { ComponentType } from 'preact';
 import { ConversionExplorer } from './ConversionExplorer';
+import { EnergyMeterLab, ForceLab, MotionLab, ProportionLab, VectorLab } from './MechanicsLabs';
+import { CircuitLab, OhmLab, ProtectionLab, SineRmsLab } from './ElectricLabs';
+import { AccumulationLab, TangentLab } from './CalculusLabs';
 
-/** Interactive registry: content refers to interactives by id. */
+/**
+ * Interactive registry: content refers to interactives by id. The validator
+ * reads the quoted keys below to check that every referenced id exists.
+ */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'conversion-explorer': ConversionExplorer,
+  'motion-lab': MotionLab,
+  'force-lab': ForceLab,
+  'vector-lab': VectorLab,
+  'proportion-lab': ProportionLab,
+  'energy-meter': EnergyMeterLab,
+  'ohm-lab': OhmLab,
+  'circuit-lab': CircuitLab,
+  'sine-rms-lab': SineRmsLab,
+  'protection-lab': ProtectionLab,
+  'tangent-lab': TangentLab,
+  'accumulation-lab': AccumulationLab,
 };
