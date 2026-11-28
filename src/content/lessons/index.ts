@@ -1,5 +1,14 @@
 import type { Lesson } from '../types';
 import { hsMeasurement } from './hs-measurement';
+import { hsSpeedGraphs, hsAcceleration } from './hs-motion';
+import { hsForces, hsWorkEnergyPower } from './hs-mechanics';
+import { hsElectricalQuantities, elOhmsLaw } from './electric-basics';
+import { elSeriesParallel, elAcRms, elProtection } from './electric-trade';
+import { colCalculusMotion, colVariableForceWork } from './college';
 
 /** Delivered physics lessons, in curriculum order. */
-export const LESSONS: Lesson[] = [hsMeasurement];
+export const LESSONS: Lesson[] = [
+  hsMeasurement, hsSpeedGraphs, hsAcceleration, hsForces, hsWorkEnergyPower, hsElectricalQuantities,
+  elOhmsLaw, elSeriesParallel, elAcRms, elProtection,
+  colCalculusMotion, colVariableForceWork,
+];
