@@ -329,3 +329,46 @@ describe('magnetism, induction and control logic (hand-calculated fixtures)', ()
     expect(c.coilCurrent(24, 480)).toEqual({ I: 0.05, P: 1.2 });
   });
 });
+
+describe('inductance, transformers and the power system (hand-calculated fixtures)', () => {
+  it('inductance, RL transient, stored energy', async () => {
+    const m = await import('../../src/models/inductance');
+    expect(m.solenoidInductance(500, 2e-4, 0.05)).toBeCloseTo(1.25664e-3, 8); // 4π×10⁻⁷ × 1000
+    expect(m.selfInducedEmf(2, 0.5, 0.01)).toBeCloseTo(100, 10);
+    expect(m.selfInducedEmf(0.5, 0.24, 1e-5)).toBeCloseTo(12000, 6);
+    expect(m.inductorEnergy(0.5, 0.24)).toBeCloseTo(0.0144, 12);
+    expect(m.inductorEnergy(0.3, 2)).toBeCloseTo(0.6, 12);
+    expect(m.timeConstant(0.8, 40)).toBeCloseTo(0.02, 12);
+    expect(m.rlRise(24, 100, 0.5, 0.005)).toBeCloseTo(0.151708, 5); // 0.24 (1 − e⁻¹)
+    expect(m.rlRise(12, 60, 0.3, 0.005)).toBeCloseTo(0.126424, 5);
+    expect(m.rlDecay(0.24, 100, 0.5, 0.005)).toBeCloseTo(0.088292, 5); // 0.24 e⁻¹
+  });
+  it('transformer and transmission', async () => {
+    const m = await import('../../src/models/inductance');
+    const t = m.idealTransformer(230, 1150, 60, 4.8);
+    expect([t.Vs, t.Is, t.S].map((x) => Number(x.toFixed(10)))).toEqual([12, 2.5, 30]);
+    expect(t.Ip).toBeCloseTo(0.130435, 5);
+    expect(m.ratedCurrent(100, 24)).toBeCloseTo(4.16667, 4);
+    expect(m.transformerEfficiency(1000, 1, 1, 5).eta).toBeCloseTo(0.994036, 5);
+    expect(m.transformerEfficiency(1000, 0.5, 1, 5).eta).toBeCloseTo(0.995520, 5); // 500 / 502.25
+    const a = m.transmissionLoss(10e6, 20e3, 5), b = m.transmissionLoss(10e6, 110e3, 5);
+    expect([a.I, a.loss, a.fraction]).toEqual([500, 1.25e6, 0.125]);
+    expect(b.loss).toBeCloseTo(41322.3, 1);
+    expect(a.loss / b.loss).toBeCloseTo(30.25, 6);
+    expect(m.capacityFactor(13000, 10)).toBeCloseTo(0.148402, 5);
+  });
+  it('grid balance behaves as described', async () => {
+    const g = await import('../../src/models/grid');
+    const base = g.gridDay({ nuclearGW: 2, windGW: 0.4, solarGW: 0, storageGWh: 0, storagePowerGW: 0 });
+    // peak demand sampled at 19.375 h / 19.625 h: 3.5 + 1.5 e^{-(0.125/2.2)²} ≈ 4.99517 GW, minus 2.4 GW
+    expect(base.peakDispatchable).toBeCloseTo(2.59517, 3);
+    expect(base.surplusGWh).toBe(0);
+    const sunny = g.gridDay({ nuclearGW: 2, windGW: 0.4, solarGW: 5, storageGWh: 0, storagePowerGW: 0 });
+    expect(sunny.surplusGWh).toBeGreaterThan(5);
+    expect(base.peakDispatchable - sunny.peakDispatchable).toBeLessThan(0.05 * base.peakDispatchable); // evening peak falls by under 5 % (0.11 of 2.6 GW)
+    const stored = g.gridDay({ nuclearGW: 2, windGW: 0.4, solarGW: 5, storageGWh: 4, storagePowerGW: 1 });
+    expect(stored.surplusGWh).toBeCloseTo(sunny.surplusGWh - 4, 6); // 4 GWh absorbed
+    expect(stored.peakDispatchable).toBeLessThan(sunny.peakDispatchable - 0.5);
+    expect(stored.discharge.reduce((s, x) => s + x * g.STEP_H, 0)).toBeCloseTo(3.2, 3); // 80 % of 4 GWh
+  });
+});

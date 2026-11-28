@@ -1,17 +1,17 @@
 {
-  "when": "2026-11-28T22:27:07.337Z",
-  "passed": 47,
+  "when": "2026-11-28T22:44:04.532Z",
+  "passed": 50,
   "failed": 0,
   "results": [
     {
       "name": "dashboard loads with recommendation and honest storage notice",
       "status": "passed",
-      "ms": 509
+      "ms": 488
     },
     {
       "name": "track overview opens: track-hs",
       "status": "passed",
-      "ms": 312
+      "ms": 317
     },
     {
       "name": "track overview opens: track-el",
@@ -21,67 +21,67 @@
     {
       "name": "track overview opens: track-col",
       "status": "passed",
-      "ms": 310
+      "ms": 309
     },
     {
       "name": "track overview opens: track-math",
       "status": "passed",
-      "ms": 310
+      "ms": 308
     },
     {
       "name": "every delivered lesson and maths unit renders without TeX errors",
       "status": "passed",
-      "ms": 7898
+      "ms": 7882
     },
     {
       "name": "planned content is labelled and has no exercises",
       "status": "passed",
-      "ms": 309
+      "ms": 314
     },
     {
       "name": "curriculum map distinguishes written and planned items",
       "status": "passed",
-      "ms": 308
+      "ms": 310
     },
     {
       "name": "search finds Bulgarian glossary terms (Cyrillic)",
       "status": "passed",
-      "ms": 522
+      "ms": 529
     },
     {
       "name": "browser back navigation returns to the previous page",
       "status": "passed",
-      "ms": 943
+      "ms": 938
     },
     {
       "name": "prerequisite warning shown; follow maths link; return to the same lesson section",
       "status": "passed",
-      "ms": 2279
+      "ms": 2254
     },
     {
       "name": "“Continue anyway” dismisses the warning without locking",
       "status": "passed",
-      "ms": 265
+      "ms": 268
     },
     {
       "name": "correct, incorrect (diagnosed) and decimal-comma answers",
       "status": "passed",
-      "ms": 481
+      "ms": 469
     },
     {
       "name": "equivalent units accepted (21,6 MJ for 6 kWh); missing unit is a format request",
       "status": "passed",
-      "ms": 446
+      "ms": 407
     },
     {
       "name": "incompatible unit is marked wrong with explanation",
       "status": "passed",
-      "ms": 475
+      "ms": 476
     },
     {
       "name": "progressive hints are recorded as hinted support",
       "status": "passed",
-      "ms": 462
+      "ms": 491
     },
     {
       "name": "revealing the solution shows the full solution and marks support as revealed",
@@ -91,17 +91,17 @@
     {
       "name": "multi-step item locates the first differing step",
       "status": "passed",
-      "ms": 420
+      "ms": 436
     },
     {
       "name": "assessment mode hides feedback until the set is finished",
       "status": "passed",
-      "ms": 596
+      "ms": 574
     },
     {
       "name": "readiness check records a pass and the unit shows as provisionally mastered",
       "status": "passed",
-      "ms": 642
+      "ms": 649
     },
     {
       "name": "parameterised “New numbers” keeps earlier attempts",
@@ -111,107 +111,122 @@
     {
       "name": "Ohm lab: changing V updates current, power and the graph label together",
       "status": "passed",
-      "ms": 418
+      "ms": 421
     },
     {
       "name": "Circuit lab: open R2 in series → full source voltage across R2",
       "status": "passed",
-      "ms": 421
+      "ms": 420
     },
     {
       "name": "Prediction must be locked in before the explanation appears",
       "status": "passed",
-      "ms": 105
+      "ms": 89
     },
     {
       "name": "Sine/RMS lab: formula and numerical RMS agree after changing amplitude",
       "status": "passed",
-      "ms": 473
+      "ms": 475
     },
     {
       "name": "Protection lab: L–N contact through a person does not trip the RCD",
       "status": "passed",
-      "ms": 400
+      "ms": 416
     },
     {
       "name": "Motion lab: Play/Pause present, time slider moves the object; reduced motion hides Play",
       "status": "passed",
-      "ms": 1357
+      "ms": 1361
     },
     {
       "name": "Keyboard: slider responds to arrow keys; Enter submits an answer",
       "status": "passed",
-      "ms": 403
+      "ms": 391
     },
     {
       "name": "Keyboard: skip link moves focus to the main content",
       "status": "passed",
-      "ms": 759
+      "ms": 732
     },
     {
       "name": "Meter-loading lab: 10 MΩ meter on a 1 MΩ + 1 MΩ divider reads 5.714 V",
       "status": "passed",
-      "ms": 446
+      "ms": 452
     },
     {
       "name": "Kirchhoff lab: default network gives V_A = 8 V and source 2 absorbing; E₂ = 9 V gives I₂ = 0",
       "status": "passed",
-      "ms": 434
+      "ms": 432
     },
     {
       "name": "Voltage-drop lab: 16 A, 25 m, 2,5 mm² Cu → 5.5 V; doubling length doubles the drop",
       "status": "passed",
-      "ms": 424
+      "ms": 426
     },
     {
       "name": "Fault finder: probes give readings, a wrong diagnosis is rejected and the right one accepted",
       "status": "passed",
-      "ms": 920
+      "ms": 889
     },
     {
       "name": "Energy-chain lab: three stages at 90 % give 72.9 % overall",
       "status": "passed",
-      "ms": 443
+      "ms": 451
     },
     {
       "name": "Load-profile lab: moving the water heater to 23:00 lowers the peak, not the energy",
       "status": "passed",
-      "ms": 591
+      "ms": 555
     },
     {
       "name": "Field lab: 16 A at 5 cm gives 64 µT; the return conductor cuts it to about 12 %",
       "status": "passed",
-      "ms": 560
+      "ms": 565
     },
     {
       "name": "Latching lab: self-holding keeps the motor running; no restart after a supply cut",
       "status": "passed",
-      "ms": 627
+      "ms": 652
+    },
+    {
+      "name": "RL lab: 24 V, 100 Ω, 0.5 H → 240 mA, τ = 5 ms; no diode gives a large switch-off voltage",
+      "status": "passed",
+      "ms": 467
+    },
+    {
+      "name": "Transformer lab: 1150/60 turns on 230 V → 12 V; 110 kV cuts losses ~30× vs 20 kV",
+      "status": "passed",
+      "ms": 651
+    },
+    {
+      "name": "Grid lab: more solar creates surplus; storage absorbs some and lowers the dispatchable peak",
+      "status": "passed",
+      "ms": 549
     },
     {
       "name": "progress, notes and bookmarks survive a reload",
       "status": "passed",
-      "ms": 1067
+      "ms": 1060
     },
     {
       "name": "export produces a versioned JSON file",
       "status": "passed",
-      "ms": 747
+      "ms": 750
     },
     {
       "name": "invalid import is rejected without changing progress",
       "status": "passed",
-      "ms": 178
+      "ms": 177
     },
     {
       "name": "reset needs typed confirmation, then import restores the data",
       "status": "passed",
-      "ms": 1429
+      "ms": 1512
     },
     {
       "name": "spaced review: an imported due item can be reviewed and rescheduled",
       "status": "passed",
-      "ms": 678
+      "ms": 682
     },
     {
       "name": "general electrician syllabus (ДОС 071302) is mapped and can be copied into my syllabus",
@@ -221,17 +236,17 @@
     {
       "name": "diagnostic accepts “I do not know” and separates maths from physics",
       "status": "passed",
-      "ms": 433
+      "ms": 451
     },
     {
       "name": "mobile: no horizontal scrolling on key pages (390 and 360 px); menu button works",
       "status": "passed",
-      "ms": 6079
+      "ms": 7048
     },
     {
       "name": "dark colour scheme renders lesson and figures with theme tokens",
       "status": "passed",
-      "ms": 694
+      "ms": 721
     },
     {
       "name": "no unexpected console errors during the whole run",

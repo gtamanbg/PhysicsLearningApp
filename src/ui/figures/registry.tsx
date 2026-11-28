@@ -8,6 +8,7 @@ import { ResistivityScale, WireGeometry } from './conductors';
 import { FaultBoard } from './faults';
 import { HeatingCurve, LoadProfileChart, Sankey } from './energy';
 import { LatchingCircuit, RelayAnatomy, WireField } from './magnetism';
+import { InductorSwitch, PowerSystemChain, TransformerDiagram } from './transformers';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -59,6 +60,9 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'wire-field': WireField,
   'relay-anatomy': RelayAnatomy,
   'latching-circuit': LatchingCircuit,
+  'inductor-switch': InductorSwitch,
+  'transformer-diagram': TransformerDiagram,
+  'power-system-chain': PowerSystemChain,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

@@ -7,10 +7,10 @@ Date: 2026-11-28. Environment: Linux container, Node 22, Chromium via the pre-in
 | Check | Command | Result |
 |---|---|---|
 | TypeScript typecheck | `npm run typecheck` | **passed** (0 errors) |
-| Content validator | `npm run validate` | **passed**: 36 written items (22 lessons, 14 maths units), 80 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
-| Unit tests (Vitest) | `npm test` | **83 / 83 passed** |
-| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **47 / 47 passed** |
-| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px. Third pass: the power/efficiency and load-estimation figures and labs screenshotted at 1280 px; both pages included in the 360 px overflow test. Fourth pass: magnetism and relay figures and labs screenshotted at 1280 px (two label overlaps fixed); both pages in the 360 px test |
+| Content validator | `npm run validate` | **passed**: 39 written items (25 lessons, 14 maths units), 77 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
+| Unit tests (Vitest) | `npm test` | **86 / 86 passed** |
+| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **50 / 50 passed** |
+| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px. Third pass: the power/efficiency and load-estimation figures and labs screenshotted at 1280 px; both pages included in the 360 px overflow test. Fourth pass: magnetism and relay figures and labs screenshotted at 1280 px (two label overlaps fixed); both pages in the 360 px test. Fifth pass: inductance, transformer and power-system figures and labs screenshotted (two clipped labels and a colour clash fixed); all three pages in the 360 px test |
 | Artifact fragment smoke test | wrapped `dist-artifact/physics-workbench.html` loaded in Chromium | **passed** (renders, 53 KaTeX formulas on the AC lesson, no errors) |
 | Hosted privacy: unauthenticated request | `curl https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2` | HTTP 200 with a 41 KB generic “Claude Artifact” shell containing **none** of the app’s content (no lesson text, no inlined fonts, no app code). Consistent with sign-in being required; see “not tested” for the remaining gap. |
 
@@ -40,9 +40,12 @@ Expected values are literals computed by hand, not by the code under test:
 - Loads: 2200 + 1200 + 900 W at 230 V → 18.70 A. Default household profile → peak 5030 W (18:00–19:00), 12.67 kWh, average 527.9 W, connected 8030 W; moving the water heater to 23:00 (wrapping past midnight) → peak 3030 W, energy unchanged.
 - Magnetism: 16 A at 5 cm → 64 µT; 25 A at 2 cm → 250 µT; go-and-return pair 6 mm apart at 5 cm → 7.708 µT (12 % of one conductor); solenoid 1000 turns/0.10 m at 0.20 A → 2.513 mT; 0.5 T × 10 A × 0.2 m → 1.0 N (0 N along the field); 200 turns × 2 × 10⁻⁴ Wb in 0.02 s → 2.0 V; 50 turns × 1.6 × 10⁻³ Wb in 0.05 s → 1.6 V.
 - Control logic: Start, release, supply lost, supply back, Stop → on, on, off, off, off; overload trip then reset stays off until Start; Start + Stop together → off (Stop wins); 24 V/480 Ω coil → 50 mA, 1.2 W.
+- Inductance: 500 turns, 2 cm², 5 cm air core → 1.2566 mH; 2 H, 0.5 A in 10 ms → 100 V; 0.5 H, 0.24 A in 10 µs → 12 000 V; ½LI² = 14.4 mJ and 0.6 J; τ = 0.8 H/40 Ω = 20 ms; I(τ) = 0.24 (1 − e⁻¹) = 0.1517 A; decay to 0.0883 A after τ.
+- Transformers: 1150/60 turns on 230 V → 12 V, 2.5 A into 4.8 Ω, 0.1304 A primary, 30 W; 100 VA at 24 V → 4.167 A; η = 1000/1006 = 99.40 % full load, 500/502.25 = 99.55 % half load; 10 MW over 5 Ω: 500 A and 1.25 MW (12.5 %) at 20 kV, 41.32 kW at 110 kV (ratio 30.25); capacity factor 13 000 MWh / (10 MW × 8760 h) = 14.84 %.
+- Grid balance (illustrative model): peak dispatchable 2.595 GW with 2 GW nuclear + 0.4 GW wind and no solar; 5 GW solar lowers it by under 5 % but creates > 5 GWh surplus; 4 GWh storage absorbs exactly 4 GWh and returns 3.2 GWh.
 - Content self-consistency: every numerical answer key (and 4 seeds of every parameterised item) is accepted by the grader with both a decimal point and a decimal comma.
 
-**Bugs found by these tests and fixed:** (3) In this session, writing the Kirchhoff lab test exposed an error in the lesson: it claimed that raising E₂ to 8 V (the node voltage) would stop the current through source 2, but the node voltage rises with E₂; the current is zero only at E₂ = 9 V. The worked-example check, a practice item and the lab explanation were corrected. (4) The lab displayed floating-point residue (−5.92×10⁻¹⁶ A) instead of 0 A. (5) At 375 px width the storage badge widened the page; fixed, and a 360 px check was added. Earlier: (1) the overload scenario used 22 A on a 16 A breaker — inside the 1.13–1.45 × In band where tripping is not guaranteed — while the text claimed a thermal trip; changed to 25 A. (2) The unit parser swallowed the space after an exponent (“m^2/(s^2 K)”).
+**Bugs found by these tests and fixed:** (6) The grid model kept counting storage charging after the store was full, so it under-reported surplus; the unit test caught it and the model now tracks the state of charge. (3) In this session, writing the Kirchhoff lab test exposed an error in the lesson: it claimed that raising E₂ to 8 V (the node voltage) would stop the current through source 2, but the node voltage rises with E₂; the current is zero only at E₂ = 9 V. The worked-example check, a practice item and the lab explanation were corrected. (4) The lab displayed floating-point residue (−5.92×10⁻¹⁶ A) instead of 0 A. (5) At 375 px width the storage badge widened the page; fixed, and a 360 px check was added. Earlier: (1) the overload scenario used 22 A on a 16 A breaker — inside the 1.13–1.45 × In band where tripping is not guaranteed — while the text claimed a thermal trip; changed to 25 A. (2) The unit parser swallowed the space after an exponent (“m^2/(s^2 K)”).
 
 ## End-to-end tests
 
@@ -83,6 +86,9 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] Load-profile lab: moving the water heater to 23:00 lowers the peak, not the energy
 - [x] Field lab: 16 A at 5 cm gives 64 µT; the return conductor cuts it to about 12 %
 - [x] Latching lab: self-holding keeps the motor running; no restart after a supply cut
+- [x] RL lab: 24 V, 100 Ω, 0.5 H → 240 mA, τ = 5 ms; no diode gives a large switch-off voltage
+- [x] Transformer lab: 1150/60 turns on 230 V → 12 V; 110 kV cuts losses ~30× vs 20 kV
+- [x] Grid lab: more solar creates surplus; storage absorbs some and lowers the dispatchable peak
 - [x] progress, notes and bookmarks survive a reload
 - [x] export produces a versioned JSON file
 - [x] invalid import is rejected without changing progress

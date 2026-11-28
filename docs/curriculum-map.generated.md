@@ -1,4 +1,4 @@
-Written: 22 physics lessons, 14 mathematics units. Planned: 80 items.
+Written: 25 physics lessons, 14 mathematics units. Planned: 77 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -123,7 +123,7 @@ Written: 22 physics lessons, 14 mathematics units. Planned: 80 items.
 |---|---|---|---|---|
 | `el-capacitance` | Capacitance | planned | el-series-parallel | math-exp-log |
 | `el-magnetism-induction` | Magnetism and induction for electricians | learner-ready | el-ohms-law-power | math-powers, math-proportionality, el-instruments |
-| `el-inductance` | Inductance | planned | el-magnetism-induction | — |
+| `el-inductance` | Inductance: coils that resist change | learner-ready | el-magnetism-induction | el-automation-basics, math-graphs-slope |
 
 **Alternating current** `el-m4`
 
@@ -138,10 +138,10 @@ Written: 22 physics lessons, 14 mathematics units. Planned: 80 items.
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `el-energy-system` | The electric power system (conceptual) | planned | hs-work-energy-power, el-ac-rms | — |
+| `el-energy-system` | The electric power system (conceptual) | learner-ready | hs-work-energy-power, el-ac-rms | el-transformers, el-power-efficiency, el-load-estimation |
 | `el-single-phase` | Single-phase supply (conceptual) | planned | el-ac-rms | — |
 | `el-three-phase` | Three-phase systems (conceptual) | planned | el-single-phase, math-sine | — |
-| `el-transformers` | Transformers (conceptual) | planned | el-magnetism-induction, el-ac-rms | — |
+| `el-transformers` | Transformers: changing AC voltage | learner-ready | el-magnetism-induction, el-ac-rms | el-inductance, el-power-efficiency |
 | `el-generators-motors` | Generators and motors (conceptual) | planned | el-magnetism-induction, el-three-phase | — |
 
 **Protection principles and fault scenarios** `el-m6`
@@ -313,5 +313,5 @@ Written: 22 physics lessons, 14 mathematics units. Planned: 80 items.
 ### Recommended routes
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
-- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-automation-basics → el-fault-finding
+- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-automation-basics → el-transformers → el-energy-system → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work

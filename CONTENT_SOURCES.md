@@ -115,9 +115,25 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `osx-up2` — Chapter 12 “Sources of Magnetic Fields”, sections 12.2 “Magnetic Field Due to a Thin Straight Wire” and 12.6 “Solenoids and Toroids”; Chapter 13 “Electromagnetic Induction”, sections 13.1 “Faraday’s Law” and 13.2 “Lenz's Law”. *Used for:* Derivations and conditions of the field formulas; sign convention of Faraday’s law.
 - `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1) and ЕРУ 13 (РУ 13.2). *Used for:* Scope: basic electrical laws; physics behind control devices.
 
+### Inductance: coils that resist change (`el-inductance`)
+- `osx-cp2e` — Chapter 23, sections 23.9 “Inductance”, 23.10 “RL Circuits” and 23.11 “Reactance, Inductive and Capacitive”. *Used for:* Self-inductance, energy in an inductor, RL time constant, inductive reactance.
+- `osx-up2` — Chapter 14 “Inductance”, sections 14.2 “Self-Inductance and Inductors”, 14.3 “Energy in a Magnetic Field”, 14.4 “RL Circuits”. *Used for:* Solenoid inductance and the exponential solutions.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1) and ЕРУ 13 (РУ 13.2). *Used for:* Scope: basic electrical laws; behaviour of coils in control devices.
+
 ### Alternating current: frequency, amplitude, phase and RMS (`el-ac-rms`)
 - `osx-cp2e` — Chapter 20, section 20.5 “Alternating Current versus Direct Current” (RMS values, average power). *Used for:* RMS definition and AC power for resistive loads.
 - `osx-up2` — Chapter 15 “Alternating-Current Circuits”, sections 15.1 “AC Sources” and 15.4 “Power in an AC Circuit”. *Used for:* Phase relationships; power with RMS values.
+
+### Transformers: changing AC voltage (`el-transformers`)
+- `osx-cp2e` — Chapter 23, sections 23.4 “Eddy Currents and Magnetic Damping” and 23.7 “Transformers”. *Used for:* Turns ratio, current ratio, power conservation, transmission at high voltage, eddy currents in cores.
+- `osx-up2` — Chapter 14, section 14.1 “Mutual Inductance”; Chapter 15, section 15.6 “Transformers”. *Used for:* Mutual induction and the ideal transformer.
+- `osx-physics` — Chapter 20 “Magnetism”, section 20.2 “Motors, Generators, and Transformers”. *Used for:* School-level framing.
+- `bg-dos-071302` — Section 3.2, ЕРУ 4 (РУ 4.2). *Used for:* Scope: components of the power system.
+
+### The electric power system (conceptual) (`el-energy-system`)
+- `osx-cp2e` — Chapter 7, section 7.9 “World Energy Use”; Chapter 23, sections 23.5 “Electric Generators” and 23.7 “Transformers”. *Used for:* Energy sources, generators, transmission at high voltage.
+- `osx-physics` — Chapter 20 “Magnetism”, section 20.2 “Motors, Generators, and Transformers”. *Used for:* School-level framing of generation and transmission.
+- `bg-dos-071302` — Section 3.2, ЕРУ 4 (РУ 4.1, 4.2, 4.3, 4.5, 4.6). *Used for:* Scope: energy system structure, power-system components, sources, energy transition, digitalisation and smart grids.
 
 ### Protective principles: earthing, bonding, overcurrent and residual-current protection (`el-protection`)
 - `osx-cp2e` — Chapter 20, section 20.6 “Electric Hazards and the Human Body”; Chapter 23, section 23.8 “Electrical Safety: Systems and Devices”. *Used for:* Thermal and shock hazards; grounding, GFI/RCD principle; order-of-magnitude body-current effects.

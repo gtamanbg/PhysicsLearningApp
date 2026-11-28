@@ -1,0 +1,175 @@
+import type { Lesson } from '../types';
+
+const r = String.raw;
+
+export const elEnergySystem: Lesson = {
+  kind: 'lesson',
+  id: 'el-energy-system',
+  version: 1,
+  track: 'el',
+  module: 'el-m5',
+  title: 'The electric power system (conceptual)',
+  bgTitle: 'Електроенергийната система (концептуално)',
+  status: 'learner-ready',
+  summary: 'How electricity gets from power stations to sockets: generation, transmission and distribution at different voltage levels; how the main kinds of power station convert energy and what that means for their role; why supply and demand must balance every second and what frequency tells you; and what the energy transition, storage, prosumers and smart grids change.',
+  minutes: 60,
+  objectives: [
+    'Describe the chain generation → transmission (HV) → distribution (MV) → low voltage (230/400 V), and the role of transformers and substations.',
+    'Explain the energy conversion and typical role (baseload, flexible, variable) of thermal, nuclear, hydro and pumped-storage, wind and solar plants; calculate plant output from efficiency and annual energy from capacity factor.',
+    'Explain why generation must match demand at every instant, how system frequency shows the balance, and how storage and flexible plants help.',
+    'Describe the main changes of the energy transition: variable renewables, distributed generation and prosumers, two-way power flows, electrification, smart meters and smart grids.',
+  ],
+  prerequisites: { required: ['hs-work-energy-power', 'el-ac-rms'], optional: ['el-transformers', 'el-power-efficiency', 'el-load-estimation'] },
+  math: [
+    { skill: 'Percentages and efficiency', why: 'Fuel energy to electrical energy; capacity factor.', unit: 'math-fractions-ratios' },
+    { skill: 'Units of energy and power', why: 'MW, GW, MWh, GWh; hours in a year.', unit: 'math-units' },
+    { skill: 'Reading graphs over a day', why: 'Demand and generation profiles.', unit: 'math-graphs-slope' },
+  ],
+  opening: {
+    question: 'At 19:30 on a winter evening millions of lights, cookers and heaters switch on. Where does the extra power come from — within seconds — and what happens if it doesn’t arrive?',
+    body: [
+      r`Electricity is hardly stored in the network itself: every watt used somewhere must be generated, at that moment, somewhere else. The power system is the machine that makes this happen — power stations, transformers, lines, substations and control centres operating as one synchronised whole across countries.`,
+      r`The electrician standard has a whole unit on the foundations of power engineering (ДОС 071302, ЕРУ 4): the structure of the energy and power systems, the sources of electricity, the energy transition and smart grids. This lesson covers them conceptually; {l:el-load-estimation|load profiles} and {l:el-transformers|transformers} have their own lessons.`,
+    ],
+  },
+  sections: [
+    {
+      id: 'structure',
+      title: 'From power station to socket',
+      blocks: [
+        { t: 'figure', figure: { fig: 'power-system-chain', caption: 'The chain from generation to consumers, with typical voltage levels.', alt: 'Diagram: power station (generator at tens of kV) → step-up transformer → transmission network at 400, 220 and 110 kV → substation (HV to MV) → distribution network, typically 20 kV → transformer station (MV to LV) → low-voltage network 230/400 V and consumers. Dashed arrows show rooftop solar and batteries feeding in at low and medium voltage.' } },
+        { t: 'p', text: r`Generators produce three-phase AC at tens of kilovolts. **Step-up transformers** raise it to transmission voltage, because {l:el-transformers|losses fall with the square of the voltage}. The **transmission network** (in Bulgaria 400, 220 and 110 kV, operated by the transmission system operator ЕСО) carries bulk power across the country and links it to neighbouring systems. **Substations** step it down to **medium voltage** (mostly 20 kV) for regional **distribution networks**, and local **transformer stations** step it down to **low voltage**: 400 V between phases and 230 V between phase and neutral, at 50 Hz. Bulgaria is part of the synchronous Continental European system, so its generators turn in step with those across much of Europe.` },
+        { t: 'callout', kind: 'note', title: 'Where electricians work', body: [r`Installation electricians work almost entirely on the low-voltage side: from the supply point (meter and main protection) into buildings. Medium- and high-voltage work requires separate qualifications and authorisations. Knowing the whole chain explains where your supply’s voltage, its earthing arrangement and its fault levels come from.`] },
+      ],
+    },
+    {
+      id: 'generation',
+      title: 'Sources of electricity',
+      blocks: [
+        { t: 'table', head: ['Plant', 'Energy conversion', 'Typical role', 'In Bulgaria (illustrative)'], rows: [
+          ['Thermal (coal/lignite, gas)', 'fuel → heat → steam or gas turbine → generator', 'lignite: steady output; gas: flexible, fast', 'lignite plants of the Maritsa East complex; gas units'],
+          ['Nuclear', 'fission heat → steam turbine → generator', 'steady baseload, high capacity factor', 'Kozloduy NPP, two units of about 1000 MW'],
+          ['Hydro and pumped storage', 'potential energy of water → turbine → generator; pumping stores energy', 'flexible, fast; pumped storage shifts energy in time', 'cascades in the mountains; pumped-storage plants such as Chaira'],
+          ['Wind', 'kinetic energy of air → turbine → generator', 'variable, weather-dependent', 'smaller share'],
+          ['Solar photovoltaic', 'light → DC in semiconductor cells → inverter → AC', 'variable: daytime only, zero at night', 'rapidly growing, many large parks and rooftop systems'],
+        ], caption: 'Roles are general. The Bulgarian column names well-known examples only; the generation mix changes year by year — check current figures from the system operator.' },
+        { t: 'p', text: r`Thermal plants convert heat to work with a limited efficiency set by physics (a heat engine must reject heat): typical figures are roughly 33–40 % for steam plants and up to about 60 % for modern combined-cycle gas plants. The rest is released as heat to cooling water or the air. Wind and solar have no fuel but produce only when the wind blows or the sun shines; their **capacity factor** — actual annual energy divided by what the rated power would give running all year — is much lower than that of a nuclear plant.` },
+        { t: 'eq', tex: r`P_\text{el} = \eta\,P_\text{fuel}, \qquad \text{CF} = \frac{E_\text{year}}{P_\text{rated} \times 8760\ \mathrm{h}}`, kind: 'definition', formula: 'f-capacity-factor', conditions: 'η = overall plant efficiency; CF over one year (8760 h, or 8784 h in a leap year).' },
+        {
+          t: 'example', example: {
+            title: 'Worked example 1 — a thermal power plant',
+            situation: r`A steam power plant burns fuel at a rate that releases 1500 MW of heat. Its overall efficiency is 37 %. How much electrical power does it produce, and where does the rest go?`,
+            known: [r`$P_\text{fuel} = 1500\ \mathrm{MW}$`, r`$\eta = 0.37$`],
+            unknown: r`$P_\text{el}$, $P_\text{heat}$`,
+            model: 'Steady operation; energy conservation.',
+            relations: [r`P_\text{el} = \eta P_\text{fuel}`, r`P_\text{heat} = P_\text{fuel} - P_\text{el}`],
+            substitute: [r`P_\text{el} = 0.37 \times 1500`],
+            result: r`P_\text{el} = 555\ \mathrm{MW}, \qquad P_\text{heat} = 945\ \mathrm{MW}`,
+            interpret: 'Almost two thirds of the fuel energy leaves as low-temperature heat, which is why such plants need large cooling towers or rivers — and why using that heat (combined heat and power, district heating) raises the overall usefulness of the fuel.',
+            check: r`$555 + 945 = 1500$ ✓.`,
+          },
+        },
+        {
+          t: 'example', example: {
+            title: 'Worked example 2 — capacity factor of a solar park',
+            style: 'faded',
+            situation: r`A 10 MW solar park produces 13 000 MWh in a year. What is its capacity factor?`,
+            known: [r`$P_\text{rated} = 10\ \mathrm{MW}$`, r`$E = 13\,000\ \mathrm{MWh}$`, r`$8760\ \mathrm{h}$ in the year`],
+            unknown: 'CF',
+            model: 'Definition of capacity factor.',
+            relations: [r`\text{CF} = E/(P_\text{rated} \times 8760\ \mathrm{h})`],
+            substitute: [r`\text{CF} = 13\,000/(10 \times 8760) = 13\,000/87\,600`],
+            result: r`\text{CF} \approx 0.15 = 15\,\%`,
+            interpret: 'Over a year the park produces as much as it would running at full power for about 1300 hours. A nuclear unit of the same rating, running most of the year, would produce five to six times as much energy. Rated power and energy produced are different things.',
+            check: r`Units: MWh/(MW·h) — dimensionless ✓.`,
+          },
+        },
+      ],
+    },
+    {
+      id: 'balance',
+      title: 'Balancing supply and demand',
+      blocks: [
+        { t: 'p', text: r`If generation falls short of demand, the energy comes from the rotating masses of all synchronised generators, which slow down: the **frequency** falls below 50 Hz. If generation exceeds demand, they speed up and the frequency rises. Frequency is therefore a system-wide indicator of balance. Control systems adjust the output of flexible plants within seconds and minutes; reserves are kept for the loss of a large unit; and if frequency falls too far, automatic schemes disconnect blocks of load to save the system from collapse.` },
+        { t: 'interactive', id: 'grid-balance-lab', intro: 'Predict first. Then add solar, wind and storage and watch what the dispatchable plants must do over the day.' },
+        { t: 'p', text: r`Because demand follows a daily pattern (see {l:el-load-estimation|load profiles}), something must follow it. Lignite and nuclear plants change output slowly and expensively; gas turbines and hydro are fast. **Pumped-storage hydro** pumps water uphill when power is plentiful and generates when it is needed (with a round-trip efficiency of roughly 70–80 %); large **batteries** do the same over hours. With a lot of solar, the residual demand left for other plants drops at midday and climbs steeply in the evening — the fast evening ramp is one of the main challenges of systems with high solar shares.` },
+      ],
+    },
+    {
+      id: 'transition',
+      title: 'The energy transition and smart grids',
+      blocks: [
+        { t: 'p', text: r`The **energy transition** replaces fossil fuels with low-carbon sources and electrifies transport and heating. For the power system this means: more **variable renewables**; more **distributed generation**, much of it at low voltage, so that a street can export power in the middle of the day; **prosumers** who both consume and produce; two-way power flows in networks designed for one-way flow, which affects voltage and protection; and new large loads — electric-vehicle chargers and heat pumps — whose timing matters.` },
+        { t: 'p', text: r`**Smart grids** add measurement, communication and automation: **smart meters** with remote reading and time-of-use information, remotely controlled switching and fault location in distribution networks, control of inverters and chargers, and forecasting of renewables and demand. Digitalisation brings its own requirement: protecting control and metering systems against cyber attacks.` },
+        { t: 'callout', kind: 'jurisdiction', title: 'Rules for connecting generation', body: [r`Connecting a rooftop PV system, a battery or a charger to the network is governed by the network operator’s technical conditions and national rules (permits, protection settings, metering). Your course covers them; none are stated here. This lesson explains only why such rules exist.`] },
+      ],
+    },
+  ],
+  practice: [
+    { id: 'es-q1', kind: 'mcq', format: 'conceptual', difficulty: 1, skills: ['phys:power-system'], prompt: 'Which order follows electricity from a large power station to a home?', options: [
+      { id: 'a', text: 'generator → step-up transformer → transmission (HV) → substation → distribution (MV) → transformer station → low voltage', correct: true, explain: 'Up for transmission, then down in stages.' },
+      { id: 'b', text: 'generator → distribution (MV) → transmission (HV) → low voltage', correct: false, explain: 'Bulk transmission comes before regional distribution.' },
+      { id: 'c', text: 'generator → low voltage → step-up transformer → home', correct: false, explain: 'Generators feed the high-voltage network through step-up transformers.' },
+      { id: 'd', text: 'generator → transmission at 230 V → home', correct: false, explain: 'Losses at 230 V over long distances would be enormous.' },
+    ], hints: { concept: 'Why step up, then down?', relation: 'Losses ∝ 1/V².', partial: 'Transmission first, distribution last.', solution: 'Answer a.' } },
+    { id: 'es-q2', kind: 'numeric', format: 'numerical', difficulty: 1, skills: ['phys:efficiency'], prompt: r`A gas-fired plant releases fuel heat at 2000 MW and has an overall efficiency of 35 %. What electrical power does it produce?`, label: 'P =', answer: { value: 700, unit: 'MW' }, misconceptions: [{ value: 5714.3, unit: 'MW', tag: 'algebra', message: 'Multiply by the efficiency: output is smaller than input.' }],
+      hints: { concept: 'Output = η × input.', relation: r`$P_\text{el} = \eta P_\text{fuel}$`, partial: r`$0.35 \times 2000$`, solution: '700 MW' } },
+    { id: 'es-q3', kind: 'numeric', format: 'numerical', difficulty: 2, skills: ['phys:capacity-factor'], prompt: r`A 3.0 MW wind turbine produces 7900 MWh in a year (8760 h). What is its capacity factor (as a percentage)?`, label: 'CF =', answer: { value: 30.06, unit: '%', requireUnit: false }, misconceptions: [{ value: 263.3, unit: '%', tag: 'model', message: 'Divide by the energy at full power all year: 3.0 MW × 8760 h = 26 280 MWh.' }],
+      hints: { concept: 'Actual ÷ maximum possible energy.', relation: r`$\text{CF} = E/(P \times 8760)$`, partial: r`$7900/26\,280$`, solution: '≈ 30 %' } },
+    { id: 'es-q4', kind: 'mcq', format: 'conceptual', difficulty: 2, skills: ['phys:balance'], prompt: 'A large power station suddenly disconnects. What happens to the system frequency in the first seconds, before controls respond?', options: [
+      { id: 'a', text: 'It falls, because the remaining generators slow down as their rotating energy supplies the shortfall', correct: true, explain: 'Demand briefly exceeds generation; the deficit comes from kinetic energy of rotating machines.' },
+      { id: 'b', text: 'It rises, because there is less load on the generators', correct: false, explain: 'The load is unchanged; generation fell.' },
+      { id: 'c', text: 'It stays at exactly 50 Hz, set by the transformers', correct: false, explain: 'Frequency is set by the speed of the synchronous generators.' },
+      { id: 'd', text: 'It doubles', correct: false, explain: 'Changes are fractions of a hertz.' },
+    ], hints: { concept: 'Where does the missing power come from at first?', relation: 'Kinetic energy of rotating generators.', partial: 'Losing energy → slowing down.', solution: 'Frequency falls.' } },
+    { id: 'es-q5', kind: 'mcq', format: 'prediction', difficulty: 2, skills: ['phys:balance'], prompt: 'Predict: a country adds a lot of solar capacity, but no storage. Which change in the daily pattern of the other (dispatchable) plants is most likely?', options: [
+      { id: 'a', text: 'Less output at midday, about the same evening peak, and a steeper evening ramp', correct: true, explain: 'Solar output is zero after sunset; it lowers midday needs only.' },
+      { id: 'b', text: 'A much smaller evening peak', correct: false, explain: 'The sun has set at the evening peak in winter, and is low in summer.' },
+      { id: 'c', text: 'No change at all', correct: false, explain: 'Midday residual demand falls.' },
+      { id: 'd', text: 'Higher output at midday', correct: false, explain: 'Solar covers part of midday demand.' },
+    ], hints: { concept: 'When does solar produce?', relation: 'Daytime only.', partial: 'When is the demand peak?', solution: 'Answer a — try it in the lab.' } },
+    { id: 'es-q6', kind: 'multistep', format: 'multi-step', difficulty: 3, skills: ['phys:storage'], prompt: r`A pumped-storage plant generates 1.2 GW for 6.0 h each evening. Its round-trip efficiency is 75 %.`, steps: [
+      { id: 's1', prompt: 'Energy delivered each evening', label: 'E_out =', answer: { value: 7.2, unit: 'GWh' }, errorIfWrong: 'arithmetic' },
+      { id: 's2', prompt: 'Energy needed for pumping', label: 'E_in =', answer: { value: 9.6, unit: 'GWh' }, errorIfWrong: 'model', misconceptions: [{ value: 5.4, unit: 'GWh', tag: 'model', message: 'Pumping needs MORE energy than is returned: E_in = E_out/η.' }] },
+    ], hints: { concept: 'Energy = power × time; storage loses energy.', relation: r`$E_\text{in} = E_\text{out}/\eta$`, partial: r`$7.2/0.75$`, solution: '7.2 GWh; 9.6 GWh' } },
+    { id: 'es-q7', kind: 'mcq', format: 'conceptual', difficulty: 1, skills: ['phys:transition'], prompt: 'What is a “prosumer” in a power system?', options: [
+      { id: 'a', text: 'A consumer who also produces electricity, for example with rooftop PV, and can feed it into the network', correct: true, explain: 'Producer + consumer.' },
+      { id: 'b', text: 'A professional consumer such as a factory', correct: false, explain: 'Size is not the point; producing is.' },
+      { id: 'c', text: 'The network operator', correct: false, explain: 'Operators run networks; prosumers connect to them.' },
+      { id: 'd', text: 'A smart meter', correct: false, explain: 'A smart meter measures; a prosumer is a participant.' },
+    ], hints: { concept: 'Producer + consumer.', relation: 'Rooftop PV.', partial: 'Power can flow both ways.', solution: 'Answer a.' } },
+    { id: 'es-q8', kind: 'param', format: 'numerical', difficulty: 2, skills: ['phys:capacity-factor'], prompt: 'Annual energy from rated power and capacity factor (numbers change each time).', label: 'E =', params: { P: { min: 1, max: 50, step: 1 }, cf: { min: 10, max: 45, step: 1 } },
+      generate: ({ P, cf }) => ({ prompt: r`A ${P} MW plant has an annual capacity factor of ${cf} %. How much energy does it produce in a year of 8760 h?`, answer: { value: (P * 8760 * cf) / 100, unit: 'MWh' },
+        misconceptions: [{ value: P * 8760, unit: 'MWh', tag: 'model', message: 'That assumes full power all year. Multiply by the capacity factor.' }],
+        hints: { concept: 'E = CF × P × 8760 h.', relation: r`$E = \text{CF}\,P \times 8760\ \mathrm{h}$`, partial: r`$${cf / 100} \times ${P} \times 8760$`, solution: `${((P * 8760 * cf) / 100).toFixed(0)} MWh` }, valid: cf < 90 }),
+      hints: { concept: 'Capacity factor × maximum energy.', relation: 'E = CF × P × 8760', partial: 'Convert % to a fraction.', solution: 'Compute.' } },
+    { id: 'es-q9', kind: 'open', format: 'explanation', difficulty: 2, skills: ['phys:balance'], prompt: 'Explain why a power system with a high share of wind and solar needs storage, flexible plants or other measures, even if its renewables produce as much energy in a year as the country uses.', rubric: ['Supply must equal demand at every instant, not just on average over a year (frequency stability).', 'Wind and solar output depends on weather and time of day and does not follow demand (e.g. solar is zero at the evening peak).', 'Names measures: storage (batteries, pumped hydro), flexible dispatchable plants, interconnection/exports, demand response/smart control; and mentions surplus/curtailment.'], modelAnswer: 'Electricity must be generated at the moment it is used, or the frequency drifts and the system becomes unstable. Annual totals do not guarantee this: solar produces nothing at the evening peak or at night, and wind can be calm for days. So at some hours there is surplus and at others a shortfall. The gap has to be filled by storage that shifts energy in time (batteries, pumped hydro), by flexible plants that can ramp quickly, by exchanges with neighbouring systems, or by shifting demand (smart charging, heat pumps, tariffs) — otherwise surplus must be curtailed and shortfalls met by backup plants.',
+      hints: { concept: 'Is balance needed on average, or every second?', relation: 'Frequency.', partial: 'When do solar and demand peak?', solution: 'See the model answer.' } },
+  ],
+  review: {
+    points: [
+      'Chain: generators (tens of kV) → step-up → transmission 400/220/110 kV → substations → distribution (mostly 20 kV) → transformer stations → LV 230/400 V, 50 Hz.',
+      'Thermal plants are heat engines (≈ 33–40 % for steam, up to ≈ 60 % combined-cycle gas); the rest leaves as heat.',
+      'Capacity factor = annual energy ÷ (rated power × 8760 h): high for nuclear, low for solar.',
+      'Generation must equal demand every instant; frequency falls when demand exceeds generation.',
+      'Variable renewables shift the residual demand (midday trough, steep evening ramp); storage, flexible plants, interconnection and demand response balance it.',
+      'Energy transition: distributed generation, prosumers, two-way flows, electrification, smart meters and smart grids.',
+    ],
+  },
+  connections: [
+    { id: 'hs-work-energy-power', relation: 'foundation', note: 'Energy conservation and efficiency.' },
+    { id: 'el-transformers', relation: 'foundation', note: 'Voltage levels and transmission losses.' },
+    { id: 'el-load-estimation', relation: 'parallel', note: 'Load profiles: the demand side of the balance.' },
+    { id: 'el-three-phase', relation: 'extension', note: 'Planned: three-phase supply and 230/400 V.' },
+    { id: 'el-generators-motors', relation: 'extension', note: 'Planned: how generators work.' },
+    { id: 'el-ev-storage-res', relation: 'extension', note: 'Planned: EV charging, batteries and PV at installation level.' },
+  ],
+  sources: [
+    { source: 'osx-cp2e', locator: 'Chapter 7, section 7.9 “World Energy Use”; Chapter 23, sections 23.5 “Electric Generators” and 23.7 “Transformers”', usedFor: 'Energy sources, generators, transmission at high voltage.' },
+    { source: 'osx-physics', locator: 'Chapter 20 “Magnetism”, section 20.2 “Motors, Generators, and Transformers”', usedFor: 'School-level framing of generation and transmission.' },
+    { source: 'bg-dos-071302', locator: 'Section 3.2, ЕРУ 4 (РУ 4.1, 4.2, 4.3, 4.5, 4.6)', usedFor: 'Scope: energy system structure, power-system components, sources, energy transition, digitalisation and smart grids.' },
+  ],
+  glossary: ['power-system', 'transmission-network', 'distribution-network', 'substation', 'voltage-levels', 'baseload', 'capacity-factor', 'pumped-storage', 'system-frequency', 'prosumer', 'smart-grid', 'smart-meter', 'energy-transition'],
+  formulas: ['f-capacity-factor', 'f-efficiency', 'f-transmission-loss'],
+  scopeNote: 'Universal physics: energy conservation, heat-engine limits, I²R transmission losses, power balance. Conceptual and general: plant roles, typical efficiencies. Country-specific facts (voltage levels, plants, operators) are well-known general information, not verified against official documents in this app — check current data with your course and the system operator. Connection rules for generation are jurisdiction-dependent.',
+};

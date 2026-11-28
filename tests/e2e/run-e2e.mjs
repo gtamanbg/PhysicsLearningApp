@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(36\)/.test(txt) && /Planned \(80\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(39\)/.test(txt) && /Planned \(77\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -386,6 +386,50 @@ await test('Latching lab: self-holding keeps the motor running; no restart after
   await lab.locator('#ll-start').click();
   assert(/stopped/.test(await state()), 'without self-holding the motor should stop when Start is released');
 });
+await test('RL lab: 24 V, 100 Ω, 0.5 H → 240 mA, τ = 5 ms; no diode gives a large switch-off voltage', async () => {
+  await go(page, 'el-inductance');
+  const lab = page.locator('section.lab').first();
+  let txt = await lab.locator('.readout').innerText();
+  assert(/240 mA/.test(txt) && /5 ms/.test(txt) && /14\.4 mJ/.test(txt), `unexpected readout: ${txt}`);
+  await lab.locator('#rl-diode').uncheck();
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/12[\s,.]?000 V|1\.2×10\^4 V|12000 V/.test(txt), `switch-off estimate wrong (0.5 H × 0.24 A / 10 µs = 12 000 V): ${txt}`);
+});
+await test('Transformer lab: 1150/60 turns on 230 V → 12 V; 110 kV cuts losses ~30× vs 20 kV', async () => {
+  await go(page, 'el-transformers');
+  const lab = page.locator('section.lab').first();
+  let txt = await lab.locator('.readout').innerText();
+  assert(/12 V/.test(txt) && /2\.5 A/.test(txt), `unexpected transformer readout: ${txt}`);
+  await lab.locator('#tr-mode').selectOption('transmission');
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/1\.25 MW/.test(txt) && /12\.5 %/.test(txt), `20 kV loss wrong: ${txt}`);
+  await lab.locator('#tr-kv').selectOption('110');
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/0\.0413 MW/.test(txt) && /0\.413 %/.test(txt), `110 kV loss wrong: ${txt}`);
+  await lab.locator('#tr-kv').selectOption('0.4');
+  await page.waitForTimeout(100);
+  assert(/impossible/i.test(await lab.locator('.readout').innerText()), '0.4 kV case not flagged as impossible');
+});
+await test('Grid lab: more solar creates surplus; storage absorbs some and lowers the dispatchable peak', async () => {
+  await go(page, 'el-energy-system');
+  const lab = page.locator('section.lab').first();
+  const read = async () => (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  let txt = await read();
+  assert(/0 GWh/.test(txt), `expected no surplus at 1 GW solar: ${txt}`);
+  await lab.locator('#gb-solar').fill('5');
+  await page.waitForTimeout(100);
+  txt = await read();
+  const surplus = Number((txt.match(/CURTAIL\s+([\d.]+) GWh/i) ?? [])[1]);
+  assert(surplus > 5, `expected surplus > 5 GWh, got ${txt}`);
+  await lab.locator('#gb-storage').check();
+  await page.waitForTimeout(100);
+  txt = await read();
+  const surplus2 = Number((txt.match(/CURTAIL\s+([\d.]+) GWh/i) ?? [])[1]);
+  assert(Math.abs(surplus - surplus2 - 4) < 0.05, `storage should absorb 4 GWh: ${surplus} → ${surplus2}`);
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -491,7 +535,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);
