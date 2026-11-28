@@ -1,0 +1,293 @@
+import type { Lesson } from '../types';
+
+const r = String.raw;
+
+export const hsMeasurement: Lesson = {
+  kind: 'lesson',
+  id: 'hs-measurement',
+  version: 1,
+  track: 'hs',
+  module: 'hs-m1',
+  title: 'Measurement, quantities and SI units',
+  bgTitle: 'Измерване, физични величини и единици SI',
+  status: 'learner-ready',
+  summary: 'What a measured value actually says: number × unit, the SI base units, prefixes, converting units with factors equal to one, and how many digits a measurement deserves.',
+  minutes: 45,
+  objectives: [
+    'Read any physical quantity as a number multiplied by a unit, and say which SI base units a derived unit is built from.',
+    'Use SI prefixes from pico- to tera- and convert between prefixed units, including squared units such as mm² → m².',
+    'Convert units by multiplying by conversion factors equal to one, including km/h ↔ m/s.',
+    'Use units as a check: reject an equation or answer whose units cannot match.',
+    'State a measurement with a sensible uncertainty and number of significant figures.',
+  ],
+  prerequisites: { required: ['math-powers', 'math-units'], optional: ['math-fractions-ratios'] },
+  math: [
+    { skill: 'Powers of ten and scientific notation (10³, 10⁻⁶, 2.5 × 10⁻⁶)', why: 'Every SI prefix is a power of ten, and small or large values are written in scientific notation.', unit: 'math-powers' },
+    { skill: 'Converting units with conversion factors', why: 'The core skill of this lesson: changing km/h to m/s or mm² to m² without guessing whether to multiply or divide.', unit: 'math-units' },
+    { skill: 'Fractions and cancelling', why: 'Conversion factors are fractions; units cancel exactly like numbers do.', unit: 'math-fractions-ratios' },
+  ],
+  opening: {
+    question: 'A road sign says 90. A cable label says 2,5 mm². A meter reads 2.5 kWh. What do these numbers actually tell you — and what would they tell you without their units?',
+    body: [
+      r`Without its unit, “90” is not information about the world. It could be 90 metres, 90 seconds or 90 kilometres per hour, which are different _kinds_ of thing altogether. A physical measurement is a comparison: it says how many times a chosen reference amount — the unit — fits into the quantity measured. That is why physicists treat the unit as part of the value rather than a label attached afterwards.`,
+      r`This lesson builds the habits that every later lesson relies on: reading quantities as number × unit, moving between prefixed units without guesswork, using units to catch mistakes, and not claiming more precision than a measurement contains. These are also everyday skills for electrical work, where milliamperes, kilowatts and square millimetres appear on every page.`,
+    ],
+  },
+  sections: [
+    {
+      id: 'quantity-unit',
+      title: 'A quantity is a number times a unit',
+      blocks: [
+        { t: 'p', text: r`When we write that a corridor is $4.2\ \mathrm{m}$ long, we mean literally $4.2 \times (1\ \mathrm{m})$: the length is 4.2 times the length of one metre. The multiplication matters, because it means units obey ordinary algebra. They can be multiplied, divided and cancelled. A speed of $\dfrac{100\ \mathrm{m}}{10\ \mathrm{s}} = 10\ \mathrm{m/s}$ is a number (10) times a unit (metre per second) obtained by dividing one unit by another.` },
+        { t: 'callout', kind: 'definition', title: 'Physical quantity', body: [r`A {g:physical-quantity|physical quantity} is a measurable property expressed as a numerical value multiplied by a {g:unit|unit}: $\text{quantity} = \text{number} \times \text{unit}$. Changing the unit changes the number, never the quantity: $4.2\ \mathrm{m} = 420\ \mathrm{cm}$.`] },
+        { t: 'p', text: r`The International System of Units ({g:si|SI}) chooses seven {g:base-unit|base units}. Everything else is derived from them. You will meet five of the seven in this course straight away:` },
+        {
+          t: 'table', head: ['Quantity', 'Unit', 'Symbol', 'Bulgarian'], caption: 'Five SI base units used throughout this course (the other two are the mole and the candela).',
+          rows: [
+            ['length', 'metre', 'm', 'метър (м)'],
+            ['mass', 'kilogram', 'kg', 'килограм (кг)'],
+            ['time', 'second', 's', 'секунда (с)'],
+            ['electric current', 'ampere', 'A', 'ампер (А)'],
+            ['thermodynamic temperature', 'kelvin', 'K', 'келвин (К)'],
+          ],
+        },
+        { t: 'p', text: r`Since 2019 the base units are defined by fixing the numerical values of constants of nature, such as the speed of light and the charge of an electron, rather than by physical artefacts. For practical work this changes nothing: a metre is still a metre. But it explains why the definitions look abstract. They were chosen so that any well-equipped laboratory can reproduce them.` },
+        { t: 'callout', kind: 'note', title: 'Symbols are case-sensitive', body: [r`$\mathrm{m}$ is metre (or the prefix milli-), $\mathrm{M}$ is mega-; $\mathrm{s}$ is second, $\mathrm{S}$ is siemens. Unit symbols take no plural and no full stop: $5\ \mathrm{kg}$, not “5 kgs.”. Bulgarian texts often use Cyrillic symbols (м, кг, с, А, В, Вт); this app accepts both.`] },
+      ],
+    },
+    {
+      id: 'derived-units',
+      title: 'Derived units and the meaning of a unit',
+      blocks: [
+        { t: 'p', text: r`{g:derived-unit|Derived units} are combinations of base units, often given their own names for convenience. The newton, the unit of force, is the force that gives a mass of 1 kg an acceleration of $1\ \mathrm{m/s^2}$, so $1\ \mathrm{N} = 1\ \mathrm{kg\cdot m/s^2}$. The joule, the unit of energy, is a newton acting through a metre: $1\ \mathrm{J} = 1\ \mathrm{N\cdot m}$. The watt is a joule per second.` },
+        {
+          t: 'table', head: ['Derived unit', 'Symbol', 'In base units', 'Measures'],
+          rows: [
+            ['newton', 'N', r`$\mathrm{kg\,m\,s^{-2}}$`, 'force'],
+            ['joule', 'J', r`$\mathrm{kg\,m^2\,s^{-2}}$`, 'energy, work'],
+            ['watt', 'W', r`$\mathrm{kg\,m^2\,s^{-3}}$`, 'power (J/s)'],
+            ['coulomb', 'C', r`$\mathrm{A\,s}$`, 'electric charge'],
+            ['volt', 'V', r`$\mathrm{kg\,m^2\,s^{-3}\,A^{-1}}$`, 'voltage (J/C)'],
+            ['ohm', 'Ω', r`$\mathrm{kg\,m^2\,s^{-3}\,A^{-2}}$`, 'resistance (V/A)'],
+          ],
+        },
+        { t: 'p', text: r`You do not need to memorise the base-unit forms. The point is that they exist, and that a unit therefore carries information about what kind of quantity you have. This information is the _dimension_ of the quantity. Two quantities can only be added, subtracted or equated if they have the same dimension. That gives a free and powerful check on any calculation.` },
+        { t: 'callout', kind: 'law', title: 'Dimensional consistency', body: [r`Every term in a valid physical equation has the same units. If a formula you have derived says that a distance equals a speed multiplied by a time squared, $\mathrm{m} \stackrel{?}{=} \mathrm{(m/s)\cdot s^2} = \mathrm{m\,s}$, it is wrong somewhere, whatever the numbers are. The converse is not true: correct units do not prove a formula correct, because dimensionless factors such as $\tfrac12$ or $2\pi$ are invisible to the check.`] },
+      ],
+    },
+    {
+      id: 'prefixes',
+      title: 'Prefixes: powers of ten with names',
+      blocks: [
+        { t: 'p', text: r`A household appliance might draw $0.012\ \mathrm{A}$ on standby and $2000\ \mathrm{W}$ when heating. Writing many zeros is tiring and error-prone, so the SI attaches {g:prefix|prefixes} to units. Each prefix stands for a power of ten, and the prefix and the unit symbol are read together as one new unit: $1\ \mathrm{mA} = 10^{-3}\ \mathrm{A}$, $1\ \mathrm{kW} = 10^{3}\ \mathrm{W}$.` },
+        { t: 'figure', figure: { fig: 'prefix-ladder', caption: 'The prefix ladder. Each rung is a factor of 1000 (three powers of ten). Moving up the ladder makes the unit bigger, so the number in front must get smaller by the same factor.', alt: 'A vertical scale of powers of ten from 10^-12 (pico, p) at the bottom through nano, micro, milli, the unit itself (10^0), kilo, mega, giga to tera (10^12) at the top. Each step between labelled prefixes is a factor of 1000. Examples beside the rungs: 1 mA = 0.001 A, 1 kW = 1000 W, 1 MJ = 1 000 000 J.' } },
+        { t: 'p', text: r`The ladder carries the single most useful idea for conversions: **the quantity is fixed, so if the unit becomes 1000 times larger, the number must become 1000 times smaller.** $2500\ \mathrm{W}$ is $2.5\ \mathrm{kW}$, because a kilowatt is a thousand watts.` },
+        { t: 'callout', kind: 'misconception', title: 'Squared and cubed units', body: [r`A prefix applies to the unit _before_ any power is taken: $\mathrm{mm^2}$ means $(\mathrm{mm})^2$, not $\mathrm{m(m^2)}$. Because $1\ \mathrm{mm} = 10^{-3}\ \mathrm{m}$, we have $1\ \mathrm{mm^2} = (10^{-3}\ \mathrm{m})^2 = 10^{-6}\ \mathrm{m^2}$. Using $10^{-3}$ for an area is one of the most common conversion errors, including in cable calculations.`] },
+      ],
+    },
+    {
+      id: 'conversion',
+      title: 'Converting units with factors equal to one',
+      blocks: [
+        { t: 'p', text: r`Many people convert by remembering “multiply or divide by something” and then guessing which. A more reliable method treats a conversion as multiplication by one. Since $1\ \mathrm{km} = 1000\ \mathrm{m}$, the fraction $\dfrac{1000\ \mathrm{m}}{1\ \mathrm{km}}$ equals exactly one. Multiplying a quantity by one does not change it, but it can change its units: unwanted units cancel exactly as equal factors in a fraction cancel.` },
+        { t: 'eq', tex: r`90\ \frac{\mathrm{km}}{\mathrm{h}} \times \frac{1000\ \mathrm{m}}{1\ \mathrm{km}} \times \frac{1\ \mathrm{h}}{3600\ \mathrm{s}} = \frac{90 \times 1000}{3600}\ \frac{\mathrm{m}}{\mathrm{s}} = 25\ \mathrm{m/s}`, kind: 'identity', conditions: 'Each factor equals one; the factors are oriented so that the unwanted unit appears once on top and once on the bottom.' },
+        { t: 'p', text: r`Notice that you never needed to know whether to multiply or divide. You only choose the orientation of each factor so that the unit you want to remove appears once above and once below the fraction line. The combined factor for km/h → m/s is $1000/3600 = 1/3.6$, which is why “divide km/h by 3.6” works. But the factor method still works when you have forgotten that shortcut.` },
+        { t: 'interactive', id: 'conversion-explorer', intro: 'Predict first: will the number get larger or smaller when you change to the target unit? Then check the factor chain.' },
+        {
+          t: 'example', example: {
+            title: 'Worked example 1 — highway speed in m/s',
+            situation: r`A car travels at the Bulgarian motorway limit of $140\ \mathrm{km/h}$. What is this in metres per second, the SI unit used in physics formulas?`,
+            known: [r`$v = 140\ \mathrm{km/h}$`, r`$1\ \mathrm{km} = 1000\ \mathrm{m}$`, r`$1\ \mathrm{h} = 3600\ \mathrm{s}$`],
+            unknown: r`$v$ in $\mathrm{m/s}$`,
+            model: 'Pure unit conversion; no physics model is needed. Both conversion facts are exact by definition.',
+            relations: [r`\frac{1000\ \mathrm{m}}{1\ \mathrm{km}} = 1, \qquad \frac{1\ \mathrm{h}}{3600\ \mathrm{s}} = 1`],
+            substitute: [r`v = 140\ \frac{\mathrm{km}}{\mathrm{h}} \times \frac{1000\ \mathrm{m}}{1\ \mathrm{km}} \times \frac{1\ \mathrm{h}}{3600\ \mathrm{s}}`],
+            result: r`v = \frac{140\,000}{3600}\ \mathrm{m/s} \approx 38.9\ \mathrm{m/s}`,
+            interpret: 'At motorway speed the car covers almost 39 metres — about the length of three buses — every second. This is why stopping distances are long.',
+            check: r`A metre per second is a larger unit than a kilometre per hour (1 m/s = 3.6 km/h), so the number must get smaller: 38.9 < 140 ✓. Shortcut check: 140 / 3.6 ≈ 38.9 ✓.`,
+            commonMistakes: ['Multiplying by 3.6 instead of dividing (giving 504 m/s, faster than sound).', 'Converting only kilometres and forgetting hours (giving 140 000 m/h).'],
+          },
+        },
+        {
+          t: 'example', example: {
+            title: 'Worked example 2 — a cable cross-section in m²',
+            style: 'faded',
+            situation: r`A cable for socket circuits is often labelled $2.5\ \mathrm{mm^2}$, its {g:cross-section|cross-sectional area}. Physics formulas such as $R = \rho L / A$ need the area in $\mathrm{m^2}$. Convert it. (Try the substitution yourself before reading the result.)`,
+            known: [r`$A = 2.5\ \mathrm{mm^2}$`, r`$1\ \mathrm{mm} = 10^{-3}\ \mathrm{m}$`],
+            unknown: r`$A$ in $\mathrm{m^2}$`,
+            model: 'Unit conversion of a squared unit: the conversion factor must be squared too.',
+            relations: [r`\left(\frac{10^{-3}\ \mathrm{m}}{1\ \mathrm{mm}}\right)^2 = \frac{10^{-6}\ \mathrm{m^2}}{1\ \mathrm{mm^2}} = 1`],
+            substitute: [r`A = 2.5\ \mathrm{mm^2} \times \frac{10^{-6}\ \mathrm{m^2}}{1\ \mathrm{mm^2}}`],
+            result: r`A = 2.5 \times 10^{-6}\ \mathrm{m^2}`,
+            interpret: 'A square metre is enormous compared with a wire cross-section, so the number in m² is tiny. Writing it in scientific notation keeps it readable.',
+            check: r`A square 1 mm × 1 mm fits $1000 \times 1000 = 10^6$ times into a square 1 m × 1 m, so $1\ \mathrm{mm^2} = 10^{-6}\ \mathrm{m^2}$ ✓.`,
+            commonMistakes: [r`Using $10^{-3}$ instead of $10^{-6}$ (forgetting to square the factor). The resulting resistance would be wrong by a factor of 1000.`],
+          },
+        },
+      ],
+    },
+    {
+      id: 'precision',
+      title: 'How exact is a measured number?',
+      blocks: [
+        { t: 'p', text: r`Every measurement is limited by the instrument and by the person using it. A school ruler marked in millimetres lets you decide that an edge lies between $73\ \mathrm{mm}$ and $74\ \mathrm{mm}$, and perhaps that it is about halfway. It cannot tell you whether the length is $73.48$ or $73.52\ \mathrm{mm}$. Writing more digits than the instrument supports does not add information. It misrepresents what you know.` },
+        { t: 'figure', figure: { fig: 'ruler-reading', props: { value: 7.35 }, caption: 'Reading a millimetre scale. The edge lies between 7.3 cm and 7.4 cm, close to halfway: a fair report is 7.35 cm ± 0.05 cm.', alt: 'A ruler scale from 7.0 to 8.0 centimetres with millimetre ticks. A shaded bar ends between the 7.3 and 7.4 centimetre marks, about halfway between them.' } },
+        { t: 'callout', kind: 'definition', title: 'Uncertainty and significant figures', body: [
+          r`The {g:uncertainty|uncertainty} states the range within which the true value is expected to lie: $L = 7.35\ \mathrm{cm} \pm 0.05\ \mathrm{cm}$.`,
+          r`{g:significant-figures|Significant figures} are the digits that carry information about precision. $7.35$ has three. Leading zeros only place the decimal point ($0.0072$ has two significant figures). Trailing zeros after a decimal point are significant ($1.200\ \mathrm{m}$ claims precision to the millimetre). For whole numbers like $2000$, the count is ambiguous; scientific notation removes the ambiguity: $2.0 \times 10^3$ (two) versus $2.000 \times 10^3$ (four).`,
+        ] },
+        { t: 'p', text: r`A practical rule for calculations: keep at least one extra digit in intermediate steps, and round the final answer to about the number of significant figures of the least precise input. If a length is known to two significant figures, quoting an area to six is false precision.` },
+        { t: 'p', text: r`Sometimes no instrument is at hand and a rough answer is all you need. An {g:estimation|order-of-magnitude estimate} replaces unknown values with defensible round numbers. For example: how much energy does a 2 kW kettle use in a year? Boiling takes about 3 minutes, perhaps three times a day. That is about $0.15\ \mathrm{h}$ per day, or $0.3\ \mathrm{kWh}$ per day, so roughly $100\ \mathrm{kWh}$ per year. The point is not the exact figure but a number you can check against an electricity bill, and that would expose an error of a factor of ten.` },
+        { t: 'callout', kind: 'approximation', title: 'Model, not reality', body: [r`Every physical calculation uses a {g:model|model}: a simplified description that keeps what matters for the question and states what it ignores. The kettle estimate ignores how full the kettle is, the starting temperature and so on. Stating such assumptions is part of a good answer, not a confession of weakness.`] },
+      ],
+    },
+  ],
+  practice: [
+    {
+      id: 'meas-p1', kind: 'numeric', format: 'numerical', difficulty: 1, skills: ['math:math-units', 'phys:unit-conversion'],
+      prompt: r`Convert $72\ \mathrm{km/h}$ to metres per second.`, label: 'v =',
+      answer: { value: 20, unit: 'm/s', expressIn: 'm/s' },
+      misconceptions: [
+        { value: 259.2, tag: 'unit', message: 'This is 72 × 3.6. A metre per second is the larger unit, so the number must get smaller: divide by 3.6.' },
+        { value: 72000, tag: 'unit', message: 'You converted kilometres to metres but not hours to seconds (this is metres per hour).' },
+        { value: 1.2, tag: 'unit', message: 'This looks like a division by 60 (minutes). An hour has 3600 seconds.' },
+      ],
+      hints: {
+        concept: 'The quantity stays the same; only the unit changes. Is a metre per second a bigger or smaller unit than a kilometre per hour?',
+        relation: r`Use two factors equal to one: $\dfrac{1000\ \mathrm{m}}{1\ \mathrm{km}}$ and $\dfrac{1\ \mathrm{h}}{3600\ \mathrm{s}}$.`,
+        partial: r`$72\ \dfrac{\mathrm{km}}{\mathrm{h}} \times \dfrac{1000\ \mathrm{m}}{1\ \mathrm{km}} \times \dfrac{1\ \mathrm{h}}{3600\ \mathrm{s}} = \dfrac{72\,000}{3600}\ \mathrm{m/s}$`,
+        solution: r`$\dfrac{72\,000}{3600} = 20$, so $72\ \mathrm{km/h} = 20\ \mathrm{m/s}$. Check: 20 × 3.6 = 72 ✓.`,
+      },
+    },
+    {
+      id: 'meas-p2', kind: 'numeric', format: 'numerical', difficulty: 1, skills: ['math:math-powers', 'phys:prefixes'],
+      prompt: r`The coil of a small relay draws $250\ \mathrm{mA}$. Express this current in amperes.`, label: 'I =',
+      answer: { value: 0.25, unit: 'A', expressIn: 'A' },
+      misconceptions: [{ value: 250000, tag: 'unit', message: 'You multiplied by 1000. The ampere is the larger unit, so the number must get smaller.' }],
+      hints: {
+        concept: 'Milli- means one thousandth. Is an ampere bigger or smaller than a milliampere?',
+        relation: r`$1\ \mathrm{mA} = 10^{-3}\ \mathrm{A}$.`,
+        partial: r`$250\ \mathrm{mA} \times \dfrac{10^{-3}\ \mathrm{A}}{1\ \mathrm{mA}} = 250 \times 10^{-3}\ \mathrm{A}$`,
+        solution: r`$250 \times 10^{-3}\ \mathrm{A} = 0.25\ \mathrm{A}$.`,
+      },
+    },
+    {
+      id: 'meas-p3', kind: 'numeric', format: 'numerical', difficulty: 2, skills: ['math:math-units', 'math:math-powers', 'phys:prefixes'],
+      prompt: r`A lighting cable has a cross-sectional area of $1.5\ \mathrm{mm^2}$. Express this area in square metres.`, label: 'A =',
+      answer: { value: 1.5e-6, unit: 'm^2', expressIn: 'm^2' },
+      misconceptions: [
+        { value: 1.5e-3, tag: 'unit', message: r`You used $10^{-3}$. For an area the length factor must be squared: $(10^{-3})^2 = 10^{-6}$.` },
+        { value: 1.5e6, tag: 'unit', message: 'The square metre is the larger unit, so the number must get smaller, not larger.' },
+      ],
+      hints: {
+        concept: r`$\mathrm{mm^2}$ means $(\mathrm{mm})^2$. How many 1 mm × 1 mm squares fit in a 1 m × 1 m square?`,
+        relation: r`$1\ \mathrm{mm^2} = (10^{-3}\ \mathrm{m})^2$.`,
+        partial: r`$(10^{-3})^2 = 10^{-6}$, so $1\ \mathrm{mm^2} = 10^{-6}\ \mathrm{m^2}$.`,
+        solution: r`$1.5\ \mathrm{mm^2} = 1.5 \times 10^{-6}\ \mathrm{m^2}$. Type it as 1,5e-6 m^2 or 1.5×10^-6 m².`,
+      },
+    },
+    {
+      id: 'meas-p4', kind: 'mcq', format: 'conceptual', difficulty: 1, skills: ['phys:si-units'],
+      prompt: 'Which of these is an SI base unit (not a derived unit)?',
+      options: [
+        { id: 'a', text: 'newton (N)', correct: false, explain: 'The newton is derived: 1 N = 1 kg·m/s².' },
+        { id: 'b', text: 'ampere (A)', correct: true, explain: 'Yes. The ampere is one of the seven base units; the coulomb, volt and ohm are derived from it.' },
+        { id: 'c', text: 'volt (V)', correct: false, explain: 'The volt is derived: 1 V = 1 J/C = 1 W/A.' },
+        { id: 'd', text: 'watt (W)', correct: false, explain: 'The watt is derived: 1 W = 1 J/s.' },
+      ],
+      hints: {
+        concept: 'Base units are not defined in terms of other units. Which of these can you not express as a combination of the others?',
+        relation: 'The seven base units are m, kg, s, A, K, mol and cd.',
+        partial: 'N, V and W all appear in the table of derived units in this lesson.',
+        solution: 'The ampere (A) is a base unit.',
+      },
+    },
+    {
+      id: 'meas-p5', kind: 'mcq', format: 'conceptual', difficulty: 2, skills: ['phys:dimensional-analysis'],
+      prompt: r`A student is unsure of a formula for the distance $d$ travelled from rest with constant acceleration $a$ in time $t$. Which candidate is dimensionally possible? (Units: $d$ in m, $a$ in m/s², $t$ in s.)`,
+      options: [
+        { id: 'a', text: r`$d = a t$`, correct: false, explain: r`Units: $(\mathrm{m/s^2})\cdot\mathrm{s} = \mathrm{m/s}$, a speed, not a distance.` },
+        { id: 'b', text: r`$d = \tfrac12 a t^2$`, correct: true, explain: r`Units: $(\mathrm{m/s^2})\cdot\mathrm{s^2} = \mathrm{m}$ ✓. (The units cannot confirm the factor ½ — that comes from the physics.)` },
+        { id: 'c', text: r`$d = a / t^2$`, correct: false, explain: r`Units: $\mathrm{m/s^4}$. Not a distance.` },
+        { id: 'd', text: r`$d = a t^3$`, correct: false, explain: r`Units: $\mathrm{m\cdot s}$. Not a distance.` },
+      ],
+      hints: {
+        concept: 'Write the units of each side. Only a candidate whose right-hand side has units of metres can be correct.',
+        relation: r`Units of $a t^n$ are $\mathrm{m\cdot s^{n-2}}$. Which $n$ gives plain metres?`,
+        partial: r`You need $n - 2 = 0$.`,
+        solution: r`$n = 2$: $d = \tfrac12 a t^2$ is the only dimensionally possible candidate.`,
+      },
+    },
+    {
+      id: 'meas-p6', kind: 'mcq', format: 'diagram', difficulty: 2, skills: ['phys:uncertainty'],
+      prompt: 'The figure shows the end of a strip against a millimetre scale. Which report is the most honest?',
+      figure: { fig: 'ruler-reading', props: { value: 4.62 }, caption: 'A strip ending on a centimetre scale with millimetre ticks.', alt: 'A ruler from 4.0 to 5.0 cm with millimetre ticks; the shaded strip ends just past the 4.6 cm mark, a little less than a quarter of the way to 4.7 cm.' },
+      options: [
+        { id: 'a', text: '5 cm', correct: false, explain: 'True to one significant figure, but it throws away information the scale clearly gives.' },
+        { id: 'b', text: '4.62 cm ± 0.05 cm', correct: true, explain: 'The edge is just past 4.6 cm; estimating to a fraction of a millimetre with an uncertainty of about half a division is honest.' },
+        { id: 'c', text: '4.6213 cm', correct: false, explain: 'The scale cannot resolve hundredths of a millimetre. These extra digits are invented.' },
+        { id: 'd', text: '46.2 m', correct: false, explain: 'Wrong unit: 46.2 mm would be right, 46.2 m is a thousand times too large.' },
+      ],
+      hints: {
+        concept: 'A report should neither discard nor invent information. How finely can you read this scale?',
+        relation: 'With millimetre ticks you can usually estimate to about half a millimetre.',
+        partial: 'The edge is between 4.6 and 4.7 cm.',
+        solution: '4.62 cm ± 0.05 cm.',
+      },
+    },
+    {
+      id: 'meas-p7', kind: 'param', format: 'numerical', difficulty: 2, skills: ['math:math-units', 'phys:unit-conversion'],
+      prompt: 'Convert a cycling speed from km/h to m/s (numbers change each time).', label: 'v =',
+      params: { v: { min: 12, max: 36, step: 0.5 } },
+      generate: ({ v }) => ({
+        prompt: r`A cyclist rides at $${v}\ \mathrm{km/h}$. Express this speed in metres per second.`,
+        answer: { value: v / 3.6, unit: 'm/s', expressIn: 'm/s' },
+        misconceptions: [{ value: v * 3.6, tag: 'unit', message: 'You multiplied by 3.6. Metres per second is the larger unit, so divide.' }],
+        hints: {
+          concept: 'Same quantity, bigger unit → smaller number.',
+          relation: r`Multiply by $\dfrac{1000\ \mathrm{m}}{1\ \mathrm{km}}$ and by $\dfrac{1\ \mathrm{h}}{3600\ \mathrm{s}}$.`,
+          partial: r`$${v} \times \dfrac{1000}{3600}$`,
+          solution: r`$${v} / 3.6 \approx ${(v / 3.6).toFixed(2)}\ \mathrm{m/s}$`,
+        },
+        valid: v > 0 && v / 3.6 < 15,
+      }),
+      hints: { concept: 'Same quantity, bigger unit → smaller number.', relation: 'Use 1000 m/km and 1 h/3600 s.', partial: 'Divide by 3.6.', solution: 'v(m/s) = v(km/h) / 3.6' },
+    },
+    {
+      id: 'meas-p8', kind: 'open', format: 'explanation', difficulty: 2, skills: ['phys:uncertainty'],
+      prompt: r`Explain to a colleague why reporting a table’s length as “1.200 m” says something different from “1.2 m”, even though the two numbers are equal.`,
+      rubric: [
+        'States that trailing zeros after the decimal point are significant figures.',
+        'Says that “1.200 m” claims precision to about a millimetre, while “1.2 m” claims only about a decimetre (10 cm).',
+        'Connects the number of digits to what the measuring instrument could actually resolve.',
+      ],
+      modelAnswer: 'Numerically equal, but a measurement reports knowledge as well as a value. “1.2 m” has two significant figures: the length is known to roughly ±0.05 m. “1.200 m” has four and claims the length is known to about a millimetre, which you could only justify with a tape or ruler marked in millimetres and read carefully. Writing extra zeros you did not measure is false precision.',
+      hints: { concept: 'Think about what each version claims about the measuring process.', relation: 'Trailing zeros after a decimal point are significant.', partial: '1.2 has two significant figures; 1.200 has four.', solution: 'See the model answer after you write your own.' },
+    },
+  ],
+  review: {
+    points: [
+      'A physical quantity is a number times a unit; units follow ordinary algebra and cancel like factors.',
+      'Seven SI base units (m, kg, s, A, K, mol, cd); all other units are derived from them.',
+      'Prefixes are powers of ten. Bigger unit → smaller number. Squared units square the factor: 1 mm² = 10⁻⁶ m².',
+      'Convert by multiplying by factors equal to one, oriented so the unwanted unit cancels.',
+      'Units must match on both sides of an equation. That rejects wrong formulas but cannot confirm numerical factors.',
+      'Report measurements with an honest uncertainty and a matching number of significant figures.',
+    ],
+  },
+  connections: [
+    { id: 'math-units', relation: 'foundation', note: 'The mathematics of conversion factors, in more depth and with more practice.' },
+    { id: 'math-powers', relation: 'foundation', note: 'Powers of ten and scientific notation behind every prefix.' },
+    { id: 'el-ohms-law-power', relation: 'application', note: 'mA, kΩ and kW in Ohm’s-law and power calculations.' },
+    { id: 'el-conductor-resistance', relation: 'application', note: 'Planned: mm² → m² in conductor-resistance estimates.' },
+    { id: 'col-dimensional-analysis', relation: 'extension', note: 'Planned: dimensional analysis as a tool for guessing relationships.' },
+    { id: 'hs-uncertainty', relation: 'extension', note: 'Planned: a full treatment of uncertainty and estimation.' },
+  ],
+  sources: [
+    { source: 'osx-cp2e', locator: 'Chapter 1, section 1.2 “Physical Quantities and Units” and section 1.3 “Accuracy, Precision, and Significant Figures”', usedFor: 'Scope and conventions of SI units, prefixes and significant figures.' },
+    { source: 'bipm-si', locator: 'Sections 2 (base units, 2019 definitions) and 3 (prefixes)', usedFor: 'Base-unit list and prefix values.' },
+    { source: 'osx-physics', locator: 'Chapter 1 “What is Physics?”, section on the language of physics (units, significant figures)', usedFor: 'School-level framing.' },
+  ],
+  glossary: ['physical-quantity', 'unit', 'si', 'base-unit', 'derived-unit', 'prefix', 'conversion-factor', 'significant-figures', 'uncertainty', 'estimation', 'dimension', 'model', 'cross-section'],
+  formulas: [],
+};

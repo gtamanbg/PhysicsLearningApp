@@ -1,0 +1,31 @@
+{
+  "name": "physics-learning-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Private interactive physics and mathematics learning site: High-School Physics, Physics for Electrician Training, First-Year College Physics, and a Mathematics Workshop.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && vite build",
+    "build:artifact": "npm run build && node scripts/build-artifact.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx scripts/validate-content.ts",
+    "test": "vitest run",
+    "e2e": "node tests/e2e/run-e2e.mjs",
+    "check": "npm run typecheck && npm run validate && npm run test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "katex": "^0.16.47",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10",
+    "@types/katex": "^0.16.8",
+    "tsx": "^4.23.15",
+    "typescript": "5.8",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
