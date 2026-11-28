@@ -7,6 +7,7 @@ import { ClampMeter, MeterInternals } from './instruments';
 import { ResistivityScale, WireGeometry } from './conductors';
 import { FaultBoard } from './faults';
 import { HeatingCurve, LoadProfileChart, Sankey } from './energy';
+import { LatchingCircuit, RelayAnatomy, WireField } from './magnetism';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -55,6 +56,9 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'sankey': Sankey,
   'heating-curve': HeatingCurve,
   'load-profile': LoadProfileChart,
+  'wire-field': WireField,
+  'relay-anatomy': RelayAnatomy,
+  'latching-circuit': LatchingCircuit,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

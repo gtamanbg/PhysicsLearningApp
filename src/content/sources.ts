@@ -69,6 +69,10 @@ export const SOURCES: Source[] = [
     accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only. The colours used (L brown/black/grey, N blue, PE green-and-yellow) are the widely published harmonised convention, not checked against the text.',
   },
   {
+    id: 'iec-60947-4-1', title: 'IEC 60947-4-1: Low-voltage switchgear and controlgear — Contactors and motor-starters', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
+    accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only, as the origin of contactor utilisation categories (e.g. AC-1, AC-3), whose names are widely published. No ratings or definitions are quoted from it.',
+  },
+  {
     id: 'iec-61010-1', title: 'IEC 61010-1: Safety requirements for electrical equipment for measurement, control and laboratory use', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
     accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only, as the origin of measurement categories CAT II–IV. Category descriptions are the widely published summary.',
   },

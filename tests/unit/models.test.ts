@@ -301,3 +301,31 @@ describe('energy, efficiency and loads (hand-calculated fixtures)', () => {
     expect(moved.kWh).toBeCloseTo(12.67, 10); // energy unchanged; wraps past midnight
   });
 });
+
+describe('magnetism, induction and control logic (hand-calculated fixtures)', () => {
+  it('fields, force and Faraday', async () => {
+    const m = await import('../../src/models/magnetism');
+    expect(m.wireField(16, 0.05)).toBeCloseTo(6.4e-5, 12);
+    expect(m.wireField(25, 0.02)).toBeCloseTo(2.5e-4, 12);
+    // 2e-7 × 16 × (1/0.047 − 1/0.053) = 3.2e-6 × 2.408668
+    expect(m.pairField(16, 0.006, 0.05)).toBeCloseTo(7.7077e-6, 9);
+    expect(m.solenoidField(1000, 0.1, 0.2)).toBeCloseTo(2.51327e-3, 7);
+    expect(m.forceOnWire(0.5, 10, 0.2)).toBeCloseTo(1.0, 12);
+    expect(m.forceOnWire(0.5, 10, 0.2, 0)).toBeCloseTo(0, 12);
+    expect(m.flux(0.8, 20e-4)).toBeCloseTo(1.6e-3, 12);
+    expect(m.faradayEmf(200, 2e-4, 0.02)).toBeCloseTo(2.0, 12);
+    expect(m.faradayEmf(50, 1.6e-3, 0.05)).toBeCloseTo(1.6, 12);
+    expect(() => m.pairField(1, 0.006, 0.002)).toThrow();
+  });
+  it('start/stop circuit with self-holding contact', async () => {
+    const c = await import('../../src/models/control');
+    const on = { supply: true, start: false, stop: false, overloadTripped: false };
+    const seq = [{ ...on, start: true }, on, { ...on, supply: false }, on, { ...on, stop: true }, on];
+    expect(c.runSequence(seq)).toEqual([true, true, false, false, false, false]);
+    // overload trips while running, then is reset: stays off until Start
+    expect(c.runSequence([{ ...on, start: true }, on, { ...on, overloadTripped: true }, on, { ...on, start: true }, on])).toEqual([true, true, false, false, true, true]);
+    // Start and Stop pressed together: Stop wins
+    expect(c.nextK(false, { ...on, start: true, stop: true })).toBe(false);
+    expect(c.coilCurrent(24, 480)).toEqual({ I: 0.05, P: 1.2 });
+  });
+});

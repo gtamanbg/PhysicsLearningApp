@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(34\)/.test(txt) && /Planned \(82\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(36\)/.test(txt) && /Planned \(80\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -356,6 +356,36 @@ await test('Load-profile lab: moving the water heater to 23:00 lowers the peak, 
   txt = await lab.locator('.readout').innerText();
   assert(/10\.2 kWh/.test(txt), `energy not reduced when oven removed: ${txt}`);
 });
+await test('Field lab: 16 A at 5 cm gives 64 µT; the return conductor cuts it to about 12 %', async () => {
+  await go(page, 'el-magnetism-induction');
+  const lab = page.locator('section.lab').first();
+  let txt = await lab.locator('.readout').innerText();
+  assert(/64 µT/.test(txt), `unexpected field: ${txt}`);
+  await lab.locator('#fi-pair').check();
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/7\.71 µT/.test(txt) && /12 %/.test(txt), `pair field wrong: ${txt}`);
+  await lab.locator('#fi-mode').selectOption('induction');
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/5 V/.test(txt), `emf wrong (100 turns, 10 cm², 0.5 T in 0.1 s → 5 V): ${txt}`);
+});
+await test('Latching lab: self-holding keeps the motor running; no restart after a supply cut', async () => {
+  await go(page, 'el-automation-basics');
+  const lab = page.locator('section.lab').first();
+  const state = async () => (await lab.locator('.readout').innerText()).toLowerCase();
+  await lab.locator('#ll-start').click();
+  assert(/running/.test(await state()), 'motor did not start and hold');
+  await lab.locator('#ll-supply').uncheck();
+  await lab.locator('#ll-supply').check();
+  assert(/stopped/.test(await state()), 'motor restarted by itself after the supply returned');
+  await lab.locator('#ll-start').click();
+  await lab.locator('#ll-stop').click();
+  assert(/stopped/.test(await state()), 'Stop did not stop the motor');
+  await lab.locator('#ll-hold').uncheck();
+  await lab.locator('#ll-start').click();
+  assert(/stopped/.test(await state()), 'without self-holding the motor should stop when Start is released');
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -461,7 +491,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

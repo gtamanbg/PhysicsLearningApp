@@ -1,4 +1,4 @@
-Written: 20 physics lessons, 14 mathematics units. Planned: 82 items.
+Written: 22 physics lessons, 14 mathematics units. Planned: 80 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -122,7 +122,7 @@ Written: 20 physics lessons, 14 mathematics units. Planned: 82 items.
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `el-capacitance` | Capacitance | planned | el-series-parallel | math-exp-log |
-| `el-magnetism-induction` | Magnetism and induction for electricians | planned | el-ohms-law-power | — |
+| `el-magnetism-induction` | Magnetism and induction for electricians | learner-ready | el-ohms-law-power | math-powers, math-proportionality, el-instruments |
 | `el-inductance` | Inductance | planned | el-magnetism-induction | — |
 
 **Alternating current** `el-m4`
@@ -159,7 +159,7 @@ Written: 20 physics lessons, 14 mathematics units. Planned: 82 items.
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `el-load-estimation` | Loads, load profiles and load estimation (illustrative) | learner-ready | el-series-parallel, el-power-efficiency | el-protection, math-graphs-slope |
-| `el-automation-basics` | Relays, contactors and control circuits | planned | el-magnetism-induction | — |
+| `el-automation-basics` | Relays, contactors and control circuits | learner-ready | el-magnetism-induction | el-circuit-diagrams, el-power-efficiency, el-protection |
 | `el-ev-storage-res` | EV charging, batteries and small renewable systems | planned | el-power-efficiency, el-capacitance | — |
 
 ### Track C: First-Year College Physics (Физика за първи курс във висше училище)
@@ -313,5 +313,5 @@ Written: 20 physics lessons, 14 mathematics units. Planned: 82 items.
 ### Recommended routes
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
-- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-fault-finding
+- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-automation-basics → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work

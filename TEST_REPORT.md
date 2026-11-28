@@ -7,10 +7,10 @@ Date: 2026-11-28. Environment: Linux container, Node 22, Chromium via the pre-in
 | Check | Command | Result |
 |---|---|---|
 | TypeScript typecheck | `npm run typecheck` | **passed** (0 errors) |
-| Content validator | `npm run validate` | **passed**: 34 written items (20 lessons, 14 maths units), 82 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
-| Unit tests (Vitest) | `npm test` | **81 / 81 passed** |
-| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **45 / 45 passed** |
-| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px. Third pass: the power/efficiency and load-estimation figures and labs screenshotted at 1280 px; both pages included in the 360 px overflow test |
+| Content validator | `npm run validate` | **passed**: 36 written items (22 lessons, 14 maths units), 80 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
+| Unit tests (Vitest) | `npm test` | **83 / 83 passed** |
+| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **47 / 47 passed** |
+| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px. Third pass: the power/efficiency and load-estimation figures and labs screenshotted at 1280 px; both pages included in the 360 px overflow test. Fourth pass: magnetism and relay figures and labs screenshotted at 1280 px (two label overlaps fixed); both pages in the 360 px test |
 | Artifact fragment smoke test | wrapped `dist-artifact/physics-workbench.html` loaded in Chromium | **passed** (renders, 53 KaTeX formulas on the AC lesson, no errors) |
 | Hosted privacy: unauthenticated request | `curl https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2` | HTTP 200 with a 41 KB generic “Claude Artifact” shell containing **none** of the app’s content (no lesson text, no inlined fonts, no app code). Consistent with sign-in being required; see “not tested” for the remaining gap. |
 
@@ -38,6 +38,8 @@ Expected values are literals computed by hand, not by the code under test:
 - Fault board (12 V; L1 4 Ω; L2 = L3 = 8 Ω): healthy 1.5 A, C at 6 V; L2 open → 1 A, C at 8 V, L1 dim, L3 bright; high-resistance joint (8 Ω) → 0.75 A, 6 V and 4.5 W at the joint; return conductor open → 12 V from D to N, 0 V across the lamps; fuse open → 12 V across the fuse; battery reads 12 V under every fault.
 - Energy: 2 kW through 90 % × 95 % × 70 % → 1197 W, losses 200 / 90 / 513 W; 0.92 × 0.95 × 0.80 = 0.6992; 2 kW for 3 h → 6 kWh = 21.6 MJ, €0.90 at an example €0.15/kWh; 2000 W/230 V heater at 207 V → 1620 W; 1.5 kg water +85 K at 2 kW, 90 % → 296.5 s; first-order rise after one time constant = 63.2 % (18.96 K of 30 K).
 - Loads: 2200 + 1200 + 900 W at 230 V → 18.70 A. Default household profile → peak 5030 W (18:00–19:00), 12.67 kWh, average 527.9 W, connected 8030 W; moving the water heater to 23:00 (wrapping past midnight) → peak 3030 W, energy unchanged.
+- Magnetism: 16 A at 5 cm → 64 µT; 25 A at 2 cm → 250 µT; go-and-return pair 6 mm apart at 5 cm → 7.708 µT (12 % of one conductor); solenoid 1000 turns/0.10 m at 0.20 A → 2.513 mT; 0.5 T × 10 A × 0.2 m → 1.0 N (0 N along the field); 200 turns × 2 × 10⁻⁴ Wb in 0.02 s → 2.0 V; 50 turns × 1.6 × 10⁻³ Wb in 0.05 s → 1.6 V.
+- Control logic: Start, release, supply lost, supply back, Stop → on, on, off, off, off; overload trip then reset stays off until Start; Start + Stop together → off (Stop wins); 24 V/480 Ω coil → 50 mA, 1.2 W.
 - Content self-consistency: every numerical answer key (and 4 seeds of every parameterised item) is accepted by the grader with both a decimal point and a decimal comma.
 
 **Bugs found by these tests and fixed:** (3) In this session, writing the Kirchhoff lab test exposed an error in the lesson: it claimed that raising E₂ to 8 V (the node voltage) would stop the current through source 2, but the node voltage rises with E₂; the current is zero only at E₂ = 9 V. The worked-example check, a practice item and the lab explanation were corrected. (4) The lab displayed floating-point residue (−5.92×10⁻¹⁶ A) instead of 0 A. (5) At 375 px width the storage badge widened the page; fixed, and a 360 px check was added. Earlier: (1) the overload scenario used 22 A on a 16 A breaker — inside the 1.13–1.45 × In band where tripping is not guaranteed — while the text claimed a thermal trip; changed to 25 A. (2) The unit parser swallowed the space after an exponent (“m^2/(s^2 K)”).
@@ -79,6 +81,8 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] Fault finder: probes give readings, a wrong diagnosis is rejected and the right one accepted
 - [x] Energy-chain lab: three stages at 90 % give 72.9 % overall
 - [x] Load-profile lab: moving the water heater to 23:00 lowers the peak, not the energy
+- [x] Field lab: 16 A at 5 cm gives 64 µT; the return conductor cuts it to about 12 %
+- [x] Latching lab: self-holding keeps the motor running; no restart after a supply cut
 - [x] progress, notes and bookmarks survive a reload
 - [x] export produces a versioned JSON file
 - [x] invalid import is rejected without changing progress
