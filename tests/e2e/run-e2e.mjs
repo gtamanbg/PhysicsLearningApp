@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(39\)/.test(txt) && /Planned \(77\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(41\)/.test(txt) && /Planned \(75\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -430,6 +430,28 @@ await test('Grid lab: more solar creates surplus; storage absorbs some and lower
   const surplus2 = Number((txt.match(/CURTAIL\s+([\d.]+) GWh/i) ?? [])[1]);
   assert(Math.abs(surplus - surplus2 - 4) < 0.05, `storage should absorb 4 GWh: ${surplus} → ${surplus2}`);
 });
+await test('Socket lab: a broken neutral reads 0 V L–N but 230 V N–PE', async () => {
+  await go(page, 'el-single-phase');
+  const lab = page.locator('section.lab').first();
+  await lab.locator('#st-cond').selectOption('open-neutral');
+  await page.waitForTimeout(100);
+  const txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/L – N\s+0 V/i.test(txt) && /N – PE\s+230 V/i.test(txt), `unexpected readings: ${txt}`);
+});
+await test('Three-phase lab: balanced → 0 A neutral; 10/10/4 → 6 A; broken neutral over-voltages the light phase', async () => {
+  await go(page, 'el-three-phase');
+  const lab = page.locator('section.lab').first();
+  const read = async () => (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/NEUTRAL CURRENT\s+0 A/i.test(await read()), `balanced neutral not 0: ${await read()}`);
+  await lab.locator('#tp-ic').fill('4');
+  await page.waitForTimeout(100);
+  assert(/NEUTRAL CURRENT\s+6 A/i.test(await read()), `unbalanced neutral wrong: ${await read()}`);
+  await lab.locator('#tp-ic').fill('1');
+  await lab.locator('#tp-broken').check();
+  await page.waitForTimeout(100);
+  assert(await lab.locator('.feedback[data-status="incorrect"]').isVisible(), 'no overvoltage warning for the lightly loaded phase');
+  assert(/L3/.test(await lab.locator('.feedback').innerText()), 'warning should name L3');
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -535,7 +557,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

@@ -117,7 +117,13 @@ export function ExerciseCard(p: Props) {
   };
 
   const newNumbers = () => {
-    const s = newSeed();
+    // draw a new seed whose numbers differ from the current ones (small parameter grids can repeat by chance)
+    let s = newSeed();
+    if (p.ex.kind === 'param' && seed !== undefined) {
+      const same = (a: Record<string, number>, b: Record<string, number>) => Object.keys(a).every((k) => a[k] === b[k]);
+      const cur = drawParams(p.ex.params, seed);
+      for (let k = 0; k < 20 && same(drawParams(p.ex.params, s), cur); k++) s = newSeed();
+    }
     setLocalSeed(s);
     actions.setSeed(seedKey, s);
     setInput(''); setHintLevel(0); retry();

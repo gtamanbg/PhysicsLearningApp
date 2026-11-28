@@ -9,6 +9,7 @@ import { FaultBoard } from './faults';
 import { HeatingCurve, LoadProfileChart, Sankey } from './energy';
 import { LatchingCircuit, RelayAnatomy, WireField } from './magnetism';
 import { InductorSwitch, PowerSystemChain, TransformerDiagram } from './transformers';
+import { PhasorDiagram, SinglePhaseSupply, ThreePhaseWaves } from './supply';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -63,6 +64,9 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'inductor-switch': InductorSwitch,
   'transformer-diagram': TransformerDiagram,
   'power-system-chain': PowerSystemChain,
+  'single-phase-supply': SinglePhaseSupply,
+  'three-phase-waves': ThreePhaseWaves,
+  'phasor-diagram': PhasorDiagram,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

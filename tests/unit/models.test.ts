@@ -372,3 +372,40 @@ describe('inductance, transformers and the power system (hand-calculated fixture
     expect(stored.discharge.reduce((s, x) => s + x * g.STEP_H, 0)).toBeCloseTo(3.2, 3); // 80 % of 4 GWh
   });
 });
+
+describe('single- and three-phase supply (hand-calculated fixtures)', () => {
+  it('line voltage, instantaneous sum, power', async () => {
+    const m = await import('../../src/models/threephase');
+    expect(m.lineVoltage(230)).toBeCloseTo(398.3717, 3); // 230 √3
+    for (const t of [0, 0.0013, 0.0071, 0.0155]) expect(m.instantaneous(0, t) + m.instantaneous(1, t) + m.instantaneous(2, t)).toBeCloseTo(0, 9);
+    expect(m.instantaneous(0, 0.005)).toBeCloseTo(325.27, 2); // 230 √2 at a quarter cycle
+    expect(m.threePhaseCurrent(9000, 400)).toBeCloseTo(12.9904, 3);
+    expect(m.threePhaseCurrent(15000, 400)).toBeCloseTo(21.6506, 3);
+    expect(m.threePhasePower(400, 10)).toBeCloseTo(6928.2, 1);
+  });
+  it('neutral current of resistive loads', async () => {
+    const m = await import('../../src/models/threephase');
+    expect(m.neutralCurrent(10, 10, 10).magnitude).toBe(0);
+    expect(m.neutralCurrent(10, 10, 4).magnitude).toBeCloseTo(6, 9); // √(100+100+16−100−40−40)
+    expect(m.neutralCurrent(20, 10, 10).magnitude).toBeCloseTo(10, 9);
+    expect(m.neutralCurrent(10, 0, 0).magnitude).toBeCloseTo(10, 9);
+  });
+  it('broken neutral: loads in series across the line voltage', async () => {
+    const m = await import('../../src/models/threephase');
+    const eq = m.brokenNeutral(10, 10, 0); // equal loads on L1, L2, nothing on L3
+    expect(eq.loadV[0]).toBeCloseTo(199.186, 2);
+    expect(eq.loadV[1]).toBeCloseTo(199.186, 2);
+    const un = m.brokenNeutral(10, 5, 0); // R on L1, 2R on L2
+    expect(un.loadV[0]).toBeCloseTo(132.791, 2);
+    expect(un.loadV[1]).toBeCloseTo(265.581, 2);
+    expect(m.brokenNeutral(10, 10, 10).shiftMag).toBe(0);
+  });
+  it('single-phase socket readings and neutral rise', async () => {
+    const m = await import('../../src/models/threephase');
+    expect(m.neutralRise(16, 0.172)).toBeCloseTo(2.752, 6);
+    expect(m.socketReadings('healthy')).toEqual({ LN: 230, LPE: 230, NPE: 2 });
+    expect(m.socketReadings('open-neutral')).toEqual({ LN: 0, LPE: 230, NPE: 230 });
+    expect(m.socketReadings('reversed')).toEqual({ LN: 230, LPE: 2, NPE: 230 });
+    expect(m.socketReadings('open-pe').LPE).toBeNull();
+  });
+});

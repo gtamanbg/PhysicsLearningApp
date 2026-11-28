@@ -310,3 +310,6 @@ details > summary { cursor: pointer; }
 .legend-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .legend-list li { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+
+/* warning sentence inside a lab */
+.warn-text { color: var(--warn); }

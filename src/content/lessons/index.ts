@@ -17,10 +17,11 @@ import { elAutomationBasics } from './el-automation';
 import { elInductance } from './el-inductance';
 import { elTransformers } from './el-transformers';
 import { elEnergySystem } from './el-energy-system';
+import { elSinglePhase, elThreePhase } from './el-supply';
 
 /** Delivered physics lessons, in curriculum order. */
 export const LESSONS: Lesson[] = [
   hsMeasurement, hsSpeedGraphs, hsAcceleration, hsForces, hsWorkEnergyPower, hsElectricalQuantities,
-  elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elPowerEfficiency, elLoadEstimation, elKirchhoff, elCircuitDiagrams, elInstruments, elMagnetismInduction, elInductance, elAcRms, elTransformers, elEnergySystem, elProtection, elFaultFinding, elAutomationBasics,
+  elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elPowerEfficiency, elLoadEstimation, elKirchhoff, elCircuitDiagrams, elInstruments, elMagnetismInduction, elInductance, elAcRms, elTransformers, elEnergySystem, elSinglePhase, elThreePhase, elProtection, elFaultFinding, elAutomationBasics,
   colCalculusMotion, colVariableForceWork,
 ];
