@@ -10,10 +10,12 @@ import { elInstruments } from './el-instruments';
 import { elKirchhoff } from './el-kirchhoff';
 import { elConductorsInsulators, elConductorResistance } from './el-conductors';
 import { elFaultFinding } from './el-fault-finding';
+import { elPowerEfficiency } from './el-power';
+import { elLoadEstimation } from './el-load-estimation';
 
 /** Delivered physics lessons, in curriculum order. */
 export const LESSONS: Lesson[] = [
   hsMeasurement, hsSpeedGraphs, hsAcceleration, hsForces, hsWorkEnergyPower, hsElectricalQuantities,
-  elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elKirchhoff, elCircuitDiagrams, elInstruments, elAcRms, elProtection, elFaultFinding,
+  elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elPowerEfficiency, elLoadEstimation, elKirchhoff, elCircuitDiagrams, elInstruments, elAcRms, elProtection, elFaultFinding,
   colCalculusMotion, colVariableForceWork,
 ];

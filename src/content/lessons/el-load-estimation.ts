@@ -1,0 +1,165 @@
+import type { Lesson } from '../types';
+
+const r = String.raw;
+
+export const elLoadEstimation: Lesson = {
+  kind: 'lesson',
+  id: 'el-load-estimation',
+  version: 1,
+  track: 'el',
+  module: 'el-m7',
+  title: 'Loads, load profiles and load estimation (illustrative)',
+  bgTitle: 'Консуматори, товарови графици и оценка на натоварването (илюстративно)',
+  status: 'learner-ready',
+  summary: 'Types of electrical loads and how their currents behave, adding the currents of loads on one circuit, daily load profiles (energy as area, peak, average and load factor), and why the maximum demand of many loads is less than the sum of their ratings — the physics and arithmetic only; design values come from normative tables.',
+  minutes: 55,
+  objectives: [
+    'Describe resistive, motor, electronic and lighting loads, including starting current and why motor and electronic currents are not simply P/V.',
+    'Add the powers and currents of loads connected to one supply and compare the total with a circuit rating.',
+    'Read a daily load profile: energy as the area under the power–time graph, peak demand, average power and load factor.',
+    'Explain connected load, maximum demand and the coincidence (simultaneity) factor, and why real designs take these factors from normative documents.',
+  ],
+  prerequisites: { required: ['el-series-parallel', 'el-power-efficiency'], optional: ['el-protection', 'math-graphs-slope'] },
+  math: [
+    { skill: 'Adding and dividing quantities with units', why: 'I = ΣP/V for loads on one supply.', unit: 'math-units' },
+    { skill: 'Reading graphs; area of rectangles', why: 'Energy is the area under the power–time graph.', unit: 'math-graphs-slope' },
+    { skill: 'Ratios', why: 'Load factor and coincidence factor are ratios.', unit: 'math-fractions-ratios' },
+  ],
+  opening: {
+    question: 'A kitchen has a 2.2 kW kettle, a 1.2 kW microwave and a 0.9 kW toaster on one 16 A circuit. Is that a problem — and how would you know how big a supply a whole house needs, when nobody switches everything on at once?',
+    body: [
+      r`The {l:el-series-parallel|parallel rules} say the currents of loads on one supply add. Two further questions matter in practice: what kind of load each one is, because that decides how its current behaves; and **when** each load runs, because that decides the largest total that actually occurs.`,
+      r`The electrician standard asks for knowledge of types of loads and load profiles (ДОС 071302, РУ 4.4) and for load calculations (РУ 12.1). This lesson covers the physics and arithmetic. The factors used to size real installations come from normative documents, which your course will teach; none are stated here.`,
+    ],
+  },
+  sections: [
+    {
+      id: 'types',
+      title: 'Kinds of load',
+      blocks: [
+        { t: 'table', head: ['Load', 'Examples', 'How its current behaves'], rows: [
+          ['Resistive', 'heaters, kettles, ovens, water heaters, filament lamps', 'I ≈ P/V, in step with the voltage; P falls with V² at low voltage. A filament lamp has a short switch-on surge (cold filament).'],
+          ['Motor (inductive)', 'fridges, pumps, fans, washing-machine drums, compressors', 'Current depends on the mechanical load. Starting current is several times the running current — often quoted as 5–8 × for motors started directly on line (check manufacturer data). Draws extra (reactive) current, so I > P/V.'],
+          ['Electronic', 'chargers, computers, TVs, LED drivers, inverters', 'Draws current in pulses; often holds its output constant, drawing more current when the voltage falls. Can have a large charging surge at switch-on. I > P/V in general.'],
+          ['Lighting', 'LED and fluorescent luminaires, older filament lamps', 'Now mostly electronic (LED drivers); small powers, but many units and long running hours.'],
+        ], caption: 'For resistive loads I = P/V is exact (on AC, with RMS values). For motors and electronics it underestimates the current; the extra part is treated with power factor in a planned lesson.' },
+        { t: 'callout', kind: 'note', title: 'Why the kind of load matters', body: [r`Protective devices must not trip on normal starting surges, yet must still disconnect real faults. That is one reason circuits feeding motors or many electronic drivers are designed differently. The choice of device characteristics is taught in your course from the relevant standards.`] },
+      ],
+    },
+    {
+      id: 'adding',
+      title: 'Adding loads on one circuit',
+      blocks: [
+        { t: 'p', text: r`Loads connected to the same supply are in parallel: each takes its own current, and the supply current is the sum. For resistive loads on one voltage the powers add as well, so $I = \Sigma P / V$.` },
+        { t: 'eq', tex: r`I_\text{total} = I_1 + I_2 + \dots = \frac{P_1 + P_2 + \dots}{V}`, kind: 'consequence', formula: 'f-load-sum', conditions: 'Resistive loads (or currents already known) on one single-phase supply of voltage V. For motor and electronic loads the true current is larger than P/V.' },
+        {
+          t: 'example', example: {
+            title: 'Worked example 1 — one kitchen circuit',
+            situation: r`A kettle (2200 W), a microwave oven (input 1200 W) and a toaster (900 W) are all on at once, on one 230 V circuit rated 16 A. Treat all three as resistive.`,
+            known: [r`$P = 2200 + 1200 + 900\ \mathrm{W}$`, r`$V = 230\ \mathrm{V}$`, r`rating $16\ \mathrm{A}$`],
+            unknown: r`Total current; comparison with the rating`,
+            model: 'Parallel loads on one supply, I = P/V for each (an underestimate for the microwave).',
+            relations: [r`I = \Sigma P / V`],
+            substitute: [r`I = 4300 / 230`],
+            result: r`I \approx 18.7\ \mathrm{A} \;>\; 16\ \mathrm{A}`,
+            interpret: 'The circuit is overloaded by about 17 %. A modest, sustained overload heats the cable above its design temperature; the breaker’s thermal release will eventually disconnect it, but for small overloads that can take a long time — the protection is not instant. Any two of the three would be within the rating (the largest pair, kettle + microwave, draws 14.8 A). This is why kitchens are usually given several circuits.',
+            check: r`Each current: 9.57 + 5.22 + 3.91 = 18.7 A ✓.`,
+            commonMistakes: ['Averaging the currents instead of adding them.', 'Expecting a breaker to trip instantly at any current above its rating.'],
+          },
+        },
+      ],
+    },
+    {
+      id: 'profiles',
+      title: 'Load profiles: when the energy is used',
+      blocks: [
+        { t: 'p', text: r`A **load profile** (товаров график) shows the total power drawn against time, usually over a day. The **area** under it is the energy: a rectangle of 2 kW for 3 h is 6 kWh. The highest point is the **peak demand**; the energy divided by 24 h is the **average power**; and the ratio $\text{average}/\text{peak}$ is the **load factor**. A low load factor means a supply and cables sized for a brief peak that is rarely used.` },
+        { t: 'eq', tex: r`E = \sum P_i\,\Delta t_i, \qquad P_\text{avg} = \frac{E}{24\ \mathrm{h}}, \qquad \text{load factor} = \frac{P_\text{avg}}{P_\text{peak}}`, kind: 'definition', formula: 'f-load-profile', conditions: 'Profile made of steps of constant power; for a smooth profile E is the area under the curve.' },
+        { t: 'figure', figure: { fig: 'load-profile', caption: 'An illustrative household day. Coloured layers are individual appliances stacked on top of each other.', alt: 'Stacked area chart of power against time of day. A small constant base (fridge and standby, 80 W) all day; a 2 kW kettle spike at 07:00; from 17:00 a 2 kW water heater, joined at 18:00 by a 2.5 kW oven, lighting and TV, giving a peak of about 5 kW between 18:00 and 19:00; a washing machine from 19:00 to 20:30. Average about 0.53 kW.' } },
+        { t: 'interactive', id: 'load-profile-lab', intro: 'Predict first. Then switch appliances on and off and move their start times. Watch which numbers change: the energy, or the peak?' },
+        {
+          t: 'example', example: {
+            title: 'Worked example 2 — reading a simple profile',
+            style: 'faded',
+            situation: r`A small workshop’s day is approximated by four steps: 0.3 kW for 16 h, 1.2 kW for 5 h, 2.0 kW for 2 h and 4.5 kW for 1 h. Find the daily energy, the average power and the load factor.`,
+            known: [r`steps: $0.3 \times 16$, $1.2 \times 5$, $2.0 \times 2$, $4.5 \times 1$ (kW × h)`],
+            unknown: r`$E$, $P_\text{avg}$, load factor`,
+            model: 'Step profile; area = sum of rectangles.',
+            relations: [r`E = \sum P_i \Delta t_i`, r`P_\text{avg} = E/24\ \mathrm{h}`, r`\text{LF} = P_\text{avg}/P_\text{peak}`],
+            substitute: [r`E = 4.8 + 6.0 + 4.0 + 4.5 = 19.3\ \mathrm{kWh}`, r`P_\text{avg} = 19.3 / 24 \approx 0.804\ \mathrm{kW}`],
+            result: r`E = 19.3\ \mathrm{kWh}, \quad P_\text{avg} \approx 0.80\ \mathrm{kW}, \quad \text{LF} = 0.804/4.5 \approx 0.18`,
+            interpret: 'The supply must handle 4.5 kW, but on average only about a fifth of that is used. Moving some of the one-hour 4.5 kW work into the quieter hours would lower the peak without changing the energy.',
+            check: r`Hours: $16 + 5 + 2 + 1 = 24$ ✓. LF is between 0 and 1 ✓.`,
+          },
+        },
+      ],
+    },
+    {
+      id: 'diversity',
+      title: 'Connected load and maximum demand',
+      blocks: [
+        { t: 'p', text: r`The **connected load** (installed power) is the sum of all ratings. The **maximum demand** is the largest total that actually occurs, which is smaller because appliances rarely all run together. Their ratio is the **coincidence (simultaneity) factor**, $k = P_\text{max}/P_\text{connected}$. The more independent users share a supply, the less their peaks coincide: a single flat might reach half of its connected load, while a block of many flats reaches a much smaller fraction of the total. Supply networks and building feeders are sized on this basis.` },
+        { t: 'eq', tex: r`k = \frac{P_\text{max}}{P_\text{connected}} \le 1`, kind: 'definition', formula: 'f-coincidence', conditions: 'Defined for a group of loads over a stated period. Design values depend on the type and number of consumers and are taken from normative documents.' },
+        { t: 'callout', kind: 'jurisdiction', title: 'Design values are not invented', body: [r`Estimating maximum demand for a real installation uses coincidence factors, specific loads per dwelling and similar values from the normative documents that apply (for Bulgaria, those your course specifies). The numbers in this lesson are illustrations of the idea; none of them is a design value.`] },
+      ],
+    },
+  ],
+  practice: [
+    { id: 'le-q1', kind: 'numeric', format: 'numerical', difficulty: 1, skills: ['phys:load-sum'], prompt: r`Three resistive heaters of 1500 W, 1000 W and 750 W run together on 230 V. What is the total current?`, label: 'I =', answer: { value: 14.130, unit: 'A' }, misconceptions: [{ value: 4.71, unit: 'A', tag: 'model', message: 'That is the average of the three currents. Loads in parallel ADD their currents.' }],
+      hints: { concept: 'Parallel loads: powers and currents add.', relation: r`$I = \Sigma P/V$`, partial: r`$3250/230$`, solution: '≈ 14.1 A' } },
+    { id: 'le-q2', kind: 'mcq', format: 'conceptual', difficulty: 2, skills: ['phys:load-types'], prompt: 'Which kind of load has a current that depends mainly on the mechanical work it does, and a starting current several times its running current?', options: [
+      { id: 'a', text: 'A resistive heater', correct: false, explain: 'Its current is set by V/R; only a filament lamp has a noticeable cold-start surge.' },
+      { id: 'b', text: 'An induction motor', correct: true, explain: 'At standstill there is no back-emf to limit the current, so starting current is several times rated.' },
+      { id: 'c', text: 'An LED lamp', correct: false, explain: 'Small and electronic; its driver may have a brief charging surge, but its current does not depend on mechanical load.' },
+      { id: 'd', text: 'A kettle', correct: false, explain: 'Resistive.' },
+    ], hints: { concept: 'Which load turns electrical energy into motion?', relation: 'Its current follows the mechanical load.', partial: 'At start it is not yet turning.', solution: 'The motor.' } },
+    { id: 'le-q3', kind: 'numeric', format: 'graph', difficulty: 2, skills: ['phys:load-profile'], prompt: r`A load profile shows 2.0 kW for 3 h and 0.4 kW for the remaining 21 h of the day. How much energy is used in the day?`, label: 'E =', answer: { value: 14.4, unit: 'kWh' }, misconceptions: [{ value: 2.4, unit: 'kWh', tag: 'model', message: 'That adds the powers. Energy is the area: power × time for each part.' }],
+      hints: { concept: 'Energy = area under the P–t graph.', relation: r`$E = \Sigma P\,\Delta t$`, partial: r`$2.0 \times 3 + 0.4 \times 21$`, solution: '14.4 kWh' } },
+    { id: 'le-q4', kind: 'numeric', format: 'numerical', difficulty: 2, skills: ['phys:load-profile'], prompt: r`For the profile of the previous question (14.4 kWh in a day, peak 2.0 kW), what is the load factor?`, label: 'LF =', answer: { value: 0.3, unit: '' }, misconceptions: [{ value: 7.2, unit: '', tag: 'model', message: 'Divide the AVERAGE power (14.4 kWh ÷ 24 h = 0.6 kW) by the peak, not the energy.' }],
+      hints: { concept: 'Average ÷ peak.', relation: r`$P_\text{avg} = E/24\ \mathrm{h}$`, partial: r`$0.6/2.0$`, solution: '0.3' } },
+    { id: 'le-q5', kind: 'numeric', format: 'numerical', difficulty: 2, skills: ['phys:diversity'], prompt: r`A house has a connected load of 12 kW; its highest measured demand was 4.2 kW. What coincidence factor does this correspond to?`, label: 'k =', answer: { value: 0.35, unit: '' }, misconceptions: [{ value: 2.857, unit: '', tag: 'algebra', message: 'Inverted: k = maximum demand ÷ connected load, which is at most 1.' }],
+      hints: { concept: 'Maximum demand as a fraction of the connected load.', relation: r`$k = P_\text{max}/P_\text{connected}$`, partial: r`$4.2/12$`, solution: '0.35' } },
+    { id: 'le-q6', kind: 'mcq', format: 'prediction', difficulty: 2, skills: ['phys:load-profile'], prompt: 'Predict: a 2 kW water heater that ran from 17:00 to 19:00, overlapping the oven, is set to run from 23:00 to 01:00 instead. What changes?', options: [
+      { id: 'a', text: 'The daily energy falls; the peak is unchanged', correct: false, explain: 'Same power for the same time: same energy.' },
+      { id: 'b', text: 'The peak falls; the daily energy is unchanged', correct: true, explain: 'It no longer adds to the evening peak, but still uses 2 kW × 2 h = 4 kWh.' },
+      { id: 'c', text: 'Both fall', correct: false, explain: 'Energy depends on power and duration, not on the time of day.' },
+      { id: 'd', text: 'Nothing changes', correct: false, explain: 'The timing changes when the loads overlap.' },
+    ], hints: { concept: 'Energy = P × t. Peak = largest simultaneous total.', relation: 'Did P or t change?', partial: 'Did the overlap change?', solution: 'Peak falls, energy unchanged.' } },
+    { id: 'le-q7', kind: 'multistep', format: 'multi-step', difficulty: 3, skills: ['phys:load-sum'], prompt: r`A 230 V kitchen circuit is rated 16 A. A kettle (2200 W), a microwave (input 1250 W) and a toaster (800 W) are all on. Treat them as resistive.`, steps: [
+      { id: 's1', prompt: 'Total power', label: 'P =', answer: { value: 4250, unit: 'W' }, errorIfWrong: 'arithmetic' },
+      { id: 's2', prompt: 'Total current', label: 'I =', answer: { value: 18.478, unit: 'A' }, errorIfWrong: 'arithmetic' },
+      { id: 's3', prompt: 'With the kettle off, how much more power could be added before reaching the 16 A rating?', label: 'ΔP =', answer: { value: 1630, unit: 'W' }, errorIfWrong: 'model', misconceptions: [{ value: 3680, unit: 'W', tag: 'model', message: 'That is the full capacity of the circuit (16 A × 230 V). Subtract the 2050 W still running.' }] },
+    ], hints: { concept: 'Add powers; I = P/V; capacity = rating × V.', relation: r`$P_\text{max} = 16 \times 230 = 3680\ \mathrm{W}$`, partial: r`$3680 - (1250 + 800)$`, solution: '4250 W; ≈ 18.5 A; 1630 W' } },
+    { id: 'le-q8', kind: 'param', format: 'numerical', difficulty: 1, skills: ['phys:load-sum'], prompt: 'Current of several identical appliances (numbers change each time).', label: 'I =', params: { n: { min: 2, max: 6, step: 1 }, P: { min: 100, max: 1500, step: 50 } },
+      generate: ({ n, P }) => ({ prompt: r`${n} identical resistive heaters of ${P} W each run together on a 230 V supply. What total current do they draw?`, answer: { value: (n * P) / 230, unit: 'A' },
+        misconceptions: [{ value: P / 230, unit: 'A', tag: 'model', message: 'That is one heater. The currents of loads in parallel add.' }],
+        hints: { concept: 'Parallel currents add.', relation: r`$I = nP/V$`, partial: r`$${n} \times ${P}/230$`, solution: `≈ ${((n * P) / 230).toPrecision(3)} A` }, valid: n >= 2 }),
+      hints: { concept: 'Parallel currents add.', relation: 'I = nP/V', partial: 'Multiply, then divide by 230 V.', solution: 'Compute.' } },
+    { id: 'le-q9', kind: 'open', format: 'explanation', difficulty: 2, skills: ['phys:diversity'], prompt: 'Explain why the maximum demand of a block of flats is much less than the sum of all its appliance ratings, and why a designer nevertheless does not simply guess a factor.', rubric: ['Appliances (and households) rarely run all at once; their peaks occur at different times, so the largest simultaneous total is smaller than the sum (coincidence factor < 1), and smaller still per flat for many flats.', 'Undersizing has consequences (overheating, disconnection, voltage drop); oversizing costs money.', 'Design factors come from normative documents/measured data for the type and number of consumers, not from guesses.'], modelAnswer: 'Each appliance runs only part of the time, and different households cook, heat water and wash at different times. The largest total that actually occurs is therefore much smaller than the sum of all ratings, and the more flats share a supply, the smaller the fraction becomes. But if the estimate is too low, cables and equipment overheat or protective devices disconnect; if it is too high, money is wasted. That is why designers use coincidence factors and specific loads from normative documents based on measured data for that kind and number of consumers.',
+      hints: { concept: 'Do all loads run at the same time?', relation: 'Peak of the sum < sum of the peaks.', partial: 'What happens if the estimate is wrong?', solution: 'See the model answer.' } },
+  ],
+  review: {
+    points: [
+      'Resistive loads: I = P/V. Motors: current follows the mechanical load; starting current several times running current. Electronics: pulsed current, often constant power. Motors and electronics draw more than P/V.',
+      'Loads on one supply are in parallel: currents (and, for resistive loads, powers) add: I = ΣP/V.',
+      'Load profile: energy = area under P–t; peak demand; average = E/24 h; load factor = average/peak.',
+      'Moving a load in time changes the peak, not the energy.',
+      'Coincidence factor k = maximum demand/connected load ≤ 1, smaller for many independent users. Design values come from normative documents.',
+    ],
+  },
+  connections: [
+    { id: 'el-power-efficiency', relation: 'foundation', note: 'Power, energy and cost.' },
+    { id: 'el-series-parallel', relation: 'foundation', note: 'Parallel currents add.' },
+    { id: 'el-protection', relation: 'application', note: 'Overload and how protective devices respond to it.' },
+    { id: 'el-conductor-resistance', relation: 'application', note: 'Load current sets voltage drop and cable heating.' },
+    { id: 'el-power-factor', relation: 'extension', note: 'Planned: why motor and electronic loads draw more than P/V.' },
+    { id: 'el-three-phase', relation: 'extension', note: 'Planned: sharing loads between phases.' },
+  ],
+  sources: [
+    { source: 'osx-cp2e', locator: 'Chapter 20, section 20.4 “Electric Power and Energy”; Chapter 21, section 21.1 “Resistors in Series and Parallel”', usedFor: 'Electrical energy in kWh; parallel loads.' },
+    { source: 'bg-dos-071302', locator: 'Section 3.2, ЕРУ 4 (РУ 4.4) and ЕРУ 12 (РУ 12.1)', usedFor: 'Scope: types of loads and load profiles; calculations of loads.' },
+  ],
+  glossary: ['electrical-load', 'resistive-load', 'motor-load', 'starting-current', 'load-profile', 'peak-demand', 'load-factor', 'connected-load', 'coincidence-factor'],
+  formulas: ['f-load-sum', 'f-load-profile', 'f-coincidence'],
+  scopeNote: 'Universal physics: parallel currents add; energy as the area under a power–time graph. Simplified: resistive-load arithmetic, illustrative appliances, powers and times. Jurisdiction-dependent: maximum-demand methods, coincidence factors and circuit arrangements come from the normative documents in your course.',
+};

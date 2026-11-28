@@ -268,3 +268,36 @@ describe('fault-finding board', () => {
     for (const fault of f.FAULTS) expect(f.meterReading(f.solveBoard(fault.id), 'P', 'N')).toBe(12);
   });
 });
+
+describe('energy, efficiency and loads (hand-calculated fixtures)', () => {
+  it('efficiency chain, cost, resistive power at low voltage, heating time', async () => {
+    const e = await import('../../src/models/energy');
+    const ch = e.energyChain(2000, [0.9, 0.95, 0.7]);
+    expect(ch.Pout).toBeCloseTo(1197, 6);
+    expect(ch.stages.map((s) => Number(s.loss.toFixed(6)))).toEqual([200, 90, 513]);
+    expect(e.chainEfficiency([0.92, 0.95, 0.8])).toBeCloseTo(0.6992, 10);
+    const c = e.energyCost(2000, 3, 0.15);
+    expect(c.kWh).toBeCloseTo(6, 10);
+    expect(c.cost).toBeCloseTo(0.9, 10);
+    expect(c.J).toBeCloseTo(21.6e6, 0);
+    expect(e.resistivePowerAt(2000, 230, 207)).toBeCloseTo(1620, 6);
+    expect(e.heatingTime(1.5, 4186, 85, 2000, 0.9)).toBeCloseTo(296.508, 2); // 533 715 J / 1800 W
+    expect(e.heatingTime(1.0, 4186, 80, 2200, 0.9)).toBeCloseTo(169.13, 2);
+    expect(e.temperatureRise(30, 10, 10)).toBeCloseTo(18.964, 3); // 30 (1 − e⁻¹)
+  });
+  it('parallel loads and the default household profile', async () => {
+    const e = await import('../../src/models/energy');
+    expect(e.parallelLoadCurrent([2200, 1200, 900]).I).toBeCloseTo(18.696, 3);
+    const { DEFAULT_APPLIANCES } = await import('../../src/ui/figures/energy');
+    const p = e.loadProfile(DEFAULT_APPLIANCES);
+    // 18:00–19:00: heater 2000 + oven 2500 + lights 300 + TV 150 + fridge 50 + standby 30
+    expect(p.peak).toBe(5030);
+    // 1.2 + 0.72 + 0.5 + 4 + 2.5 + 1.5 + 0.75 + 1.5 kWh
+    expect(p.kWh).toBeCloseTo(12.67, 10);
+    expect(p.connected).toBe(8030);
+    expect(p.average).toBeCloseTo(527.917, 2);
+    const moved = e.loadProfile(DEFAULT_APPLIANCES.map((a) => (a.id === 'boiler' ? { ...a, start: 23 } : a)));
+    expect(moved.peak).toBe(3030);
+    expect(moved.kWh).toBeCloseTo(12.67, 10); // energy unchanged; wraps past midnight
+  });
+});

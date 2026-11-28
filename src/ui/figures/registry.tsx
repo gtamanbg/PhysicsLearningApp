@@ -6,6 +6,7 @@ import { CircuitLegend, SimpleCircuit, TwoResistors } from './circuits';
 import { ClampMeter, MeterInternals } from './instruments';
 import { ResistivityScale, WireGeometry } from './conductors';
 import { FaultBoard } from './faults';
+import { HeatingCurve, LoadProfileChart, Sankey } from './energy';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -51,6 +52,9 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'resistivity-scale': ResistivityScale,
   'wire-geometry': WireGeometry,
   'fault-board': FaultBoard,
+  'sankey': Sankey,
+  'heating-curve': HeatingCurve,
+  'load-profile': LoadProfileChart,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

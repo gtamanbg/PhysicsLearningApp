@@ -83,6 +83,15 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `osx-cp2e` — Chapter 21 “Circuits and DC Instruments”, sections 21.1 “Resistors in Series and Parallel”, 21.3 “Kirchhoff’s Rules”, 21.4 “DC Voltmeters and Ammeters”. *Used for:* Series/parallel rules, Kirchhoff’s laws, meter connection and loading.
 - `phet` — Circuit Construction Kit: DC (optional external activity, link only). *Used for:* Optional free-form exploration beyond this lesson’s scoped simulator.
 
+### Power, efficiency and heating (`el-power-efficiency`)
+- `osx-cp2e` — Chapter 7, sections 7.6 “Conservation of Energy” and 7.7 “Power”; Chapter 14, section 14.2 “Temperature Change and Heat Capacity”; Chapter 20, section 20.4 “Electric Power and Energy”. *Used for:* Efficiency, power, specific heat capacity, electrical energy and its cost in kWh.
+- `osx-up2` — Chapter 9, section 9.5 “Electrical Energy and Power”. *Used for:* Joule heating in conductors.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1) and ЕРУ 12 (РУ 12.1). *Used for:* Scope: electrical power and energy; calculations of loads.
+
+### Loads, load profiles and load estimation (illustrative) (`el-load-estimation`)
+- `osx-cp2e` — Chapter 20, section 20.4 “Electric Power and Energy”; Chapter 21, section 21.1 “Resistors in Series and Parallel”. *Used for:* Electrical energy in kWh; parallel loads.
+- `bg-dos-071302` — Section 3.2, ЕРУ 4 (РУ 4.4) and ЕРУ 12 (РУ 12.1). *Used for:* Scope: types of loads and load profiles; calculations of loads.
+
 ### Kirchhoff’s laws for networks with more than one source (`el-kirchhoff`)
 - `osx-cp2e` — Chapter 21 “Circuits and DC Instruments”, section 21.3 “Kirchhoff’s Rules”. *Used for:* The two rules, sign conventions, worked approach.
 - `osx-up2` — Chapter 10 “Direct-Current Circuits”, section 10.3 “Kirchhoff’s Rules”. *Used for:* Systematic method and independence of equations.

@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(32\)/.test(txt) && /Planned \(84\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(34\)/.test(txt) && /Planned \(82\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -332,6 +332,30 @@ await test('Fault finder: probes give readings, a wrong diagnosis is rejected an
   assert(sawRight, 'no diagnosis was accepted');
   await lab.screenshot({ path: SHOTS + 'fault-finder.png' });
 });
+await test('Energy-chain lab: three stages at 90 % give 72.9 % overall', async () => {
+  await go(page, 'el-power-efficiency');
+  const lab = page.locator('section.lab').first();
+  let txt = await lab.locator('.readout').innerText();
+  assert(/59\.9 %/.test(txt) && /803 W/.test(txt), `unexpected default readout: ${txt}`);
+  for (const i of [0, 1, 2]) await lab.locator(`#ec-eta${i}`).fill('90');
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/72\.9 %/.test(txt), `chain efficiency not multiplied: ${txt}`);
+});
+await test('Load-profile lab: moving the water heater to 23:00 lowers the peak, not the energy', async () => {
+  await go(page, 'el-load-estimation');
+  const lab = page.locator('section.lab').first();
+  let txt = await lab.locator('.readout').innerText();
+  assert(/5\.03 kW/.test(txt) && /12\.7 kWh/.test(txt) && /21\.9 A/.test(txt), `unexpected default readout: ${txt}`);
+  await lab.locator('#lp-start-boiler').selectOption('23');
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/3\.03 kW/.test(txt) && /12\.7 kWh/.test(txt), `peak/energy wrong after moving: ${txt}`);
+  await lab.locator('#lp-on-oven').uncheck();
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/10\.2 kWh/.test(txt), `energy not reduced when oven removed: ${txt}`);
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -437,7 +461,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

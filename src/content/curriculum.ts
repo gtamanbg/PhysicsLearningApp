@@ -132,7 +132,6 @@ export const PLANNED: PlannedNode[] = [
   P('hs-nuclear', 'hs', 'hs-m11', 'Radioactivity and nuclear energy', 'Decay, half-life, fission and fusion — conceptual, no practical activities.', ['hs-atoms', 'math-exp-log']),
   P('hs-quantum-intro', 'hs', 'hs-m11', 'Introducing quantum ideas (extension)', 'Photons and the photoelectric effect, qualitatively.', ['hs-atoms'], [], { optional: true }),
   // Track B
-  P('el-power-efficiency', 'el', 'el-m2', 'Power, efficiency and heating', 'Joule heating, efficiency of devices, energy costs.', ['el-ohms-law-power']),
   P('el-capacitance', 'el', 'el-m3', 'Capacitance', 'Storing charge and energy; capacitor safety (stored energy).', ['el-series-parallel'], ['math-exp-log']),
   P('el-magnetism-induction', 'el', 'el-m3', 'Magnetism and induction for electricians', 'Fields of currents, electromagnets, Faraday’s law qualitatively.', ['el-ohms-law-power']),
   P('el-inductance', 'el', 'el-m3', 'Inductance', 'Self-induction, inductors in circuits, why switching inductive loads causes sparks.', ['el-magnetism-induction']),
@@ -144,7 +143,6 @@ export const PLANNED: PlannedNode[] = [
   P('el-transformers', 'el', 'el-m5', 'Transformers (conceptual)', 'Turns ratio, isolation, losses.', ['el-magnetism-induction', 'el-ac-rms']),
   P('el-generators-motors', 'el', 'el-m5', 'Generators and motors (conceptual)', 'Induction and the motor effect in machines; nameplate quantities.', ['el-magnetism-induction', 'el-three-phase']),
   P('el-energy-system', 'el', 'el-m5', 'The electric power system (conceptual)', 'Generation, transmission and distribution; HV/MV/LV; power-station types; energy transition and smart grids (ДОС 071302, ЕРУ 4).', ['hs-work-energy-power', 'el-ac-rms']),
-  P('el-load-estimation', 'el', 'el-m7', 'Loads and load estimation (illustrative)', 'Types of loads, load profiles, adding load currents, diversity — physics and arithmetic only; real sizing uses normative tables (ДОС 071302, РУ 4.4, 12.1).', ['el-series-parallel', 'el-power-efficiency']),
   P('el-automation-basics', 'el', 'el-m7', 'Relays, contactors and control circuits', 'Electromagnets in switching devices, control versus power circuits, sensors and signalling (ДОС 071302, РУ 13.2).', ['el-magnetism-induction']),
   P('el-ev-storage-res', 'el', 'el-m7', 'EV charging, batteries and small renewable systems', 'Energy, power and efficiency of chargers, battery storage and photovoltaics; stored-energy hazards (ДОС 071302, РУ 4.5).', ['el-power-efficiency', 'el-capacitance']),
   P('el-earthing-systems', 'el', 'el-m6', 'Earthing systems (conceptual)', 'TN-C, TN-C-S, TN-S and TT systems and how they change fault paths.', ['el-protection']),
@@ -195,8 +193,8 @@ export const ROUTES: Route[] = [
   },
   {
     id: 'route-electrician', title: 'Electrician-preparation route',
-    summary: 'Only the foundations electrical work needs, without first finishing unrelated school topics (motion, forces): quantities and Ohm’s law, conductors, circuits, diagrams, instruments, Kirchhoff’s laws, AC, protection, and simulated fault finding.',
-    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'math-proportionality', 'math-rearranging', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-conductors-insulators', 'math-geometry', 'el-conductor-resistance', 'el-series-parallel', 'el-circuit-diagrams', 'el-instruments', 'math-simultaneous', 'el-kirchhoff', 'math-graphs-slope', 'math-trig', 'math-sine', 'el-ac-rms', 'el-protection', 'el-fault-finding'],
+    summary: 'Only the foundations electrical work needs, without first finishing unrelated school topics (motion, forces): quantities and Ohm’s law, conductors, circuits, power, efficiency and loads, diagrams, instruments, Kirchhoff’s laws, AC, protection, and simulated fault finding.',
+    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'math-proportionality', 'math-rearranging', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-conductors-insulators', 'math-geometry', 'el-conductor-resistance', 'el-series-parallel', 'el-power-efficiency', 'el-load-estimation', 'el-circuit-diagrams', 'el-instruments', 'math-simultaneous', 'el-kirchhoff', 'math-graphs-slope', 'math-trig', 'math-sine', 'el-ac-rms', 'el-protection', 'el-fault-finding'],
   },
   {
     id: 'route-college', title: 'Calculus-based college path',

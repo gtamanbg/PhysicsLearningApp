@@ -7,10 +7,10 @@ Date: 2026-11-28. Environment: Linux container, Node 22, Chromium via the pre-in
 | Check | Command | Result |
 |---|---|---|
 | TypeScript typecheck | `npm run typecheck` | **passed** (0 errors) |
-| Content validator | `npm run validate` | **passed**: 32 written items (18 lessons, 14 maths units), 84 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
-| Unit tests (Vitest) | `npm test` | **79 / 79 passed** |
-| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **43 / 43 passed** |
-| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px |
+| Content validator | `npm run validate` | **passed**: 34 written items (20 lessons, 14 maths units), 82 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
+| Unit tests (Vitest) | `npm test` | **81 / 81 passed** |
+| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **45 / 45 passed** |
+| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px. Third pass: the power/efficiency and load-estimation figures and labs screenshotted at 1280 px; both pages included in the 360 px overflow test |
 | Artifact fragment smoke test | wrapped `dist-artifact/physics-workbench.html` loaded in Chromium | **passed** (renders, 53 KaTeX formulas on the AC lesson, no errors) |
 | Hosted privacy: unauthenticated request | `curl https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2` | HTTP 200 with a 41 KB generic “Claude Artifact” shell containing **none** of the app’s content (no lesson text, no inlined fonts, no app code). Consistent with sign-in being required; see “not tested” for the remaining gap. |
 
@@ -36,6 +36,8 @@ Expected values are literals computed by hand, not by the code under test:
 - Kirchhoff two-source network: E₁ 12 V/2 Ω, E₂ 6 V/3 Ω, R₃ 6 Ω → **V_A = 8 V, I₁ = 2 A, I₂ = −0.667 A, I₃ = 1.333 A**, source 2 absorbs 4 W; 10 V/1 Ω, 5 V/1 Ω, 2 Ω → 6 V, 4 A, −1 A, 3 A.
 - Conductors: 20 m of 2.5 mm² Cu → 0.1376 Ω; d = 1.78 mm → 2.488 mm²; 4.80 Ω at 20 °C → 5.830 Ω at 75 °C; 8.00 → 9.25 Ω ⇒ 40.06 K rise; 16 A over 25 m of 2.5 mm² Cu (two-wire) → 0.344 Ω loop, **5.504 V (2.393 %)**, 88.06 W; 6.577 V at 70 °C.
 - Fault board (12 V; L1 4 Ω; L2 = L3 = 8 Ω): healthy 1.5 A, C at 6 V; L2 open → 1 A, C at 8 V, L1 dim, L3 bright; high-resistance joint (8 Ω) → 0.75 A, 6 V and 4.5 W at the joint; return conductor open → 12 V from D to N, 0 V across the lamps; fuse open → 12 V across the fuse; battery reads 12 V under every fault.
+- Energy: 2 kW through 90 % × 95 % × 70 % → 1197 W, losses 200 / 90 / 513 W; 0.92 × 0.95 × 0.80 = 0.6992; 2 kW for 3 h → 6 kWh = 21.6 MJ, €0.90 at an example €0.15/kWh; 2000 W/230 V heater at 207 V → 1620 W; 1.5 kg water +85 K at 2 kW, 90 % → 296.5 s; first-order rise after one time constant = 63.2 % (18.96 K of 30 K).
+- Loads: 2200 + 1200 + 900 W at 230 V → 18.70 A. Default household profile → peak 5030 W (18:00–19:00), 12.67 kWh, average 527.9 W, connected 8030 W; moving the water heater to 23:00 (wrapping past midnight) → peak 3030 W, energy unchanged.
 - Content self-consistency: every numerical answer key (and 4 seeds of every parameterised item) is accepted by the grader with both a decimal point and a decimal comma.
 
 **Bugs found by these tests and fixed:** (3) In this session, writing the Kirchhoff lab test exposed an error in the lesson: it claimed that raising E₂ to 8 V (the node voltage) would stop the current through source 2, but the node voltage rises with E₂; the current is zero only at E₂ = 9 V. The worked-example check, a practice item and the lab explanation were corrected. (4) The lab displayed floating-point residue (−5.92×10⁻¹⁶ A) instead of 0 A. (5) At 375 px width the storage badge widened the page; fixed, and a 360 px check was added. Earlier: (1) the overload scenario used 22 A on a 16 A breaker — inside the 1.13–1.45 × In band where tripping is not guaranteed — while the text claimed a thermal trip; changed to 25 A. (2) The unit parser swallowed the space after an exponent (“m^2/(s^2 K)”).
@@ -75,6 +77,8 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] Kirchhoff lab: default network gives V_A = 8 V and source 2 absorbing; E₂ = 9 V gives I₂ = 0
 - [x] Voltage-drop lab: 16 A, 25 m, 2,5 mm² Cu → 5.5 V; doubling length doubles the drop
 - [x] Fault finder: probes give readings, a wrong diagnosis is rejected and the right one accepted
+- [x] Energy-chain lab: three stages at 90 % give 72.9 % overall
+- [x] Load-profile lab: moving the water heater to 23:00 lowers the peak, not the energy
 - [x] progress, notes and bookmarks survive a reload
 - [x] export produces a versioned JSON file
 - [x] invalid import is rejected without changing progress

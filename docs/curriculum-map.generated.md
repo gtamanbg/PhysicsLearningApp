@@ -1,4 +1,4 @@
-Written: 18 physics lessons, 14 mathematics units. Planned: 84 items.
+Written: 20 physics lessons, 14 mathematics units. Planned: 82 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -115,7 +115,7 @@ Written: 18 physics lessons, 14 mathematics units. Planned: 84 items.
 | `el-kirchhoff` | Kirchhoff’s laws for networks with more than one source | learner-ready | el-series-parallel, math-simultaneous | el-circuit-diagrams |
 | `el-instruments` | Measuring instruments: how they work and how they mislead (simulated) | learner-ready | el-series-parallel | el-circuit-diagrams |
 | `el-circuit-diagrams` | Reading circuit diagrams: symbols, connections and drawing types | learner-ready | el-series-parallel | hs-electrical-quantities |
-| `el-power-efficiency` | Power, efficiency and heating | planned | el-ohms-law-power | — |
+| `el-power-efficiency` | Power, efficiency and heating | learner-ready | el-ohms-law-power | hs-work-energy-power, math-fractions-ratios |
 
 **Capacitance, magnetism and inductance** `el-m3`
 
@@ -158,7 +158,7 @@ Written: 18 physics lessons, 14 mathematics units. Planned: 84 items.
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `el-load-estimation` | Loads and load estimation (illustrative) | planned | el-series-parallel, el-power-efficiency | — |
+| `el-load-estimation` | Loads, load profiles and load estimation (illustrative) | learner-ready | el-series-parallel, el-power-efficiency | el-protection, math-graphs-slope |
 | `el-automation-basics` | Relays, contactors and control circuits | planned | el-magnetism-induction | — |
 | `el-ev-storage-res` | EV charging, batteries and small renewable systems | planned | el-power-efficiency, el-capacitance | — |
 
@@ -313,5 +313,5 @@ Written: 18 physics lessons, 14 mathematics units. Planned: 84 items.
 ### Recommended routes
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
-- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-fault-finding
+- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work

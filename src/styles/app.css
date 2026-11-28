@@ -305,3 +305,8 @@ details > summary { cursor: pointer; }
 @media (max-width: 420px) {
   .storage-pill { display: inline-block; max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }
 }
+
+/* legends rendered as HTML lists under charts */
+.legend-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.legend-list li { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
