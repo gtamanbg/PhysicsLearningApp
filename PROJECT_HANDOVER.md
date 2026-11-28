@@ -2,9 +2,9 @@
 
 ## 1. What exists
 
-- **Hosted, private:** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 (Version 2). Private by default; only the owner of this claude.ai account can open it after signing in. Nobody else can see it unless you share it from the page’s Share menu.
+- **Hosted, private:** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 (Version 3). Private by default; only the owner of this claude.ai account can open it after signing in. Nobody else can see it unless you share it from the page’s Share menu.
 - **Source:** this repository, branch `claude/laughing-brown-14q2z1`.
-- **Content:** 12 learner-ready physics lessons (6 Track A, 4 Track B, 2 Track C), 13 maths units, 12 interactive simulators, a 116-item curriculum map (25 written, 91 planned), a general electrician syllabus mapping (ДОС 071302), a 123-term EN/BG glossary, 33 formulas with validity conditions, a 15-item diagnostic, and a source registry.
+- **Content:** 18 learner-ready physics lessons (6 Track A, 10 Track B, 2 Track C), 14 maths units, 17 interactive simulators, a 116-item curriculum map (32 written, 84 planned), a general electrician syllabus mapping (ДОС 071302), a 150-term EN/BG glossary, 39 formulas with validity conditions, a 15-item diagnostic, and a source registry.
 - **Learner features:** dashboard with rule-based recommendations and their reasons, three routes, prerequisite warnings (never locks), return-to-lesson after maths detours (survives reloads), learning vs assessment modes, four-level hints with support recorded as independent / hinted / revealed, confidence ratings, readiness checks, spaced review (Leitner boxes 1–3–7–16–35–80 days) with mixed retrieval, notes, bookmarks, difficulties notebook (manual and automatic), syllabus mapping for Track B, preferences (theme, text size, reduced motion, decimal display), export/import/reset with backups, and a “Copy question & context” button in place of an AI tutor.
 
 ## 2. Architecture
@@ -12,7 +12,7 @@
 | Layer | Location | Notes |
 |---|---|---|
 | Content (data) | `src/content/` | Typed TS objects (`types.ts` is the schema). Lessons, maths units, map, routes, glossary, formulas, sources, diagnostic. Inline markup is a tiny safe language (`$tex$`, `**b**`, `_em_`, `{g:term|…}`, `{l:node|…}`); raw HTML from content is never rendered. |
-| Models | `src/models/` | Pure functions: kinematics, block-on-surface with Coulomb friction, ohm/series/parallel, scoped series–parallel solver with open/short faults, AC and numerical RMS, Riemann sums, spring work, conceptual protection scenarios. |
+| Models | `src/models/` | Pure functions: kinematics, block-on-surface with Coulomb friction, ohm/series/parallel, scoped series–parallel solver with open/short faults, two-source (Kirchhoff) network, meter loading/shunts/uncertainty, conductor resistance with the linear temperature model and two-wire voltage drop, a 12 V fault-finding board with six single faults, AC and numerical RMS, Riemann sums, spring work, conceptual protection scenarios. |
 | Grading | `src/grading/` | Number parser (decimal comma rules), table-driven unit parser with dimensions (Latin and Cyrillic), SI normalisation, tolerances, `expressIn` for conversion items, authored misconception signatures, cautious generic diagnosis, multi-step first-divergence diagnosis. No `eval` anywhere. |
 | Progress | `src/progress/` | Data model v1, mastery rules, review schedule. |
 | Storage | `src/storage/` | `persistence.ts`: localStorage cache always; claude.ai `db` per-user subtree when available; serialised, debounced writes; attempt history chunked (400 per document). `validate.ts`: validation, migrations hook, merge, export format. |
@@ -30,13 +30,13 @@
 - **Everything bundled (KaTeX included):** lessons work when external sites are down; only fonts come from Google, with system fallbacks.
 - **Hash routing with plain names** (`#hs-forces`): the only form that survives in an Artifact link, and it gives reliable Back/Forward.
 - **No AI tutor:** a canned chat box would be misleading. Instead, “Copy question & context” copies text to the clipboard and sends nothing.
-- **Simulations scoped honestly:** the circuit lab supports only six fixed configurations; the protection lab is a conceptual scenario model with stated, unverified, round numbers.
+- **Simulations scoped honestly:** the circuit lab supports only six fixed configurations; the Kirchhoff lab only the two-source, three-branch network; the fault board one fault at a time with lamps as fixed resistances; the voltage-drop lab is resistance-only and labelled as not a cable-selection tool; the protection lab is a conceptual scenario model with stated, unverified, round numbers.
 - **Comma always decimal:** the only unambiguous rule for Bulgarian-style input; the app echoes its interpretation.
 - **Bulgarian alignment provisional** because the official documents could not be inspected; Track B preparatory until you supply your syllabus.
 
 ## 4. Content coverage
 
-See CURRICULUM.md and `docs/curriculum-map.generated.md`. Planned (not written) highlights: Track A pressure/fluids, thermal physics, waves/sound, magnetism/induction, optics, atomic/nuclear; Track B conductor resistance and voltage drop, Kirchhoff networks, instruments, capacitance/inductance, impedance and power factor, single- and three-phase, transformers, machines, earthing systems, nameplates, fault-finding, Bulgarian rules; Track C projectiles, Newtonian models, rotation, gravitation, SHM, thermodynamics, fields, induction, AC phasors, optics, optional modern physics; Maths simultaneous equations, quadratics, exponentials/logs, differential equations, complex numbers.
+See CURRICULUM.md and `docs/curriculum-map.generated.md`. Planned (not written) highlights: Track A pressure/fluids, thermal physics, waves/sound, magnetism/induction, optics, atomic/nuclear; Track B power and efficiency, capacitance, magnetism/induction, inductance, impedance and power factor, single- and three-phase, the power system, transformers, machines, earthing systems, nameplates, load estimation, relays/contactors, EV charging/storage/PV, Bulgarian rules; Track C projectiles, Newtonian models, rotation, gravitation, SHM, thermodynamics, fields, induction, AC phasors, optics, optional modern physics; Maths quadratics, exponentials/logs, differential equations, complex numbers.
 
 ## 5. Unresolved issues and known limitations
 
@@ -46,14 +46,14 @@ See CURRICULUM.md and `docs/curriculum-map.generated.md`. Planned (not written) 
 4. **No human expert review** of physics or electrical-safety content.
 5. **IEC trip characteristics** are commonly published summaries, unverified against the standards.
 6. **Bulgarian glossary** translations are not reviewed by a native-speaking subject specialist.
-7. On phones the circuit diagrams are small; the readings table carries the same numbers.
+7. On phones the circuit diagrams are small; the readings table carries the same numbers. The fault board keeps a minimum width and scrolls sideways inside its own box.
 8. The JS bundle is about 0.9 MB (0.28 MB gzipped). Acceptable for one user; code-splitting is possible later.
 9. Testing covered Chromium desktop and iPhone-sized emulation only; no screen-reader testing.
 
 ## 6. Next steps (suggested order)
 
 1. Done: cross-device progress confirmed by you; network access approved (new personal environment “PhysicsLearningApp”); sources verified; general syllabus = ДОС 071302.
-2. Write the Track B lessons the general syllabus marks as planned, in this order: circuit diagrams and symbols (РУ 3.2, 5.1, 10.x), instruments (3.3, 9.1), Kirchhoff networks (3.1), conductor resistance and illustrative voltage drop + load estimation (12.1), fault finding (9.2, 13.1), the power system (ЕРУ 4), then capacitance/inductance, impedance and power factor; plus maths units for simultaneous equations and exponentials.
+2. Done in this session: circuit diagrams, instruments, Kirchhoff’s laws (+ maths: simultaneous equations), conductors and insulators, conductor resistance and illustrative voltage drop, fault finding. Next Track B lessons, suggested order: power, efficiency and heating; load estimation (РУ 4.4, 12.1); magnetism and induction → relays/contactors (13.2); the power system (ЕРУ 4); capacitance (with a maths unit on exponentials), inductance, impedance and power factor; single- and three-phase; earthing systems; nameplates.
 3. When you choose a course, add its topics under *Your syllabus*.
 4. To inspect the MON school curricula, download the PDFs yourself and give them to a session (the site blocks automated access).
 5. Have a qualified physics teacher and a qualified electrician review the delivered lessons; record reviews in the content status.

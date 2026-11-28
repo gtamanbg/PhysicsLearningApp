@@ -28,6 +28,9 @@ All explanations, worked examples, exercises, figures and simulations in the app
 | `iec-60898-1` | IEC 60898-1: Circuit-breakers for overcurrent protection for household and similar installations | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted standard — not reproduced. | The commonly published summary characteristics used here (type B instantaneous trip between 3 and 5 × In; conventional tripping current 1.45 × In) are general knowledge and were NOT checked against the standard text. |
 | `iec-61008-1` | IEC 61008-1: Residual current operated circuit-breakers without integral overcurrent protection (RCCBs) | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted standard — not reproduced. | Commonly published characteristics (must operate at IΔn; must not operate below 0.5 IΔn; general-type maximum break times 300 ms at IΔn and 40 ms at 5 IΔn) are general knowledge, NOT checked against the standard text. |
 | `iec-60364` | IEC 60364 series: Low-voltage electrical installations (incl. Part 4-41: protection against electric shock) | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted standard — not reproduced. | Referred to only for the general concepts “basic protection”, “fault protection”, “automatic disconnection of supply” and “additional protection by RCD”. National adoption in Bulgaria (БДС) and its exact requirements were NOT verified. |
+| `iec-60617` | IEC 60617: Graphical symbols for diagrams | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid database standard) | Copyrighted — not reproduced; the app draws its own symbols in the common IEC style. | Named only. Symbol shapes follow general European teaching practice and were not checked against the standard. |
+| `en-60445` | EN 60445 (IEC 60445): Identification of equipment terminals, conductor terminations and conductors | CENELEC / IEC; adopted in Bulgaria as a БДС EN standard | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only. The colours used (L brown/black/grey, N blue, PE green-and-yellow) are the widely published harmonised convention, not checked against the text. |
+| `iec-61010-1` | IEC 61010-1: Safety requirements for electrical equipment for measurement, control and laboratory use | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only, as the origin of measurement categories CAT II–IV. Category descriptions are the widely published summary. |
 | `iec-60479-1` | IEC 60479-1 (IEC TS 60479-1): Effects of current on human beings and livestock | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted. | Mentioned only as the reference where body-impedance and current-effect data are defined. The app gives qualitative statements and deliberately avoids quoting threshold tables. |
 | `bg-mon` | Учебни програми по физика и астрономия (Ministry of Education and Science, Bulgaria) | Министерство на образованието и науката (МОН) | — | https://www.mon.bg | attempted 2026-11-28: the site refused automated requests (HTTP 403) | Official publication. | NOT INSPECTED (site refused automated access). Track A alignment therefore remains provisional. |
 | `bg-sppoo-2024` | Списък на професиите за професионално образование и обучение (СППОО), approved by Order РД09-2230/09.08.2024; amended by Order РД09-30/08.01.2026 | Министерство на образованието и науката; published by НАПОО | — | https://www.navet.government.bg/bg/spisak-na-profesiite-za-poo/ | 2026-11-28 | Official publication. | Read 2026-11-28: profession 071302 „Електрически инсталации“ in field 0713 „Електротехника и енергетика“, qualification levels II and III (НКР/ЕКР 3 and 4); unchanged in the 2026 amendment. The former code 522010 „Електротехник“ belongs to the superseded list. |
@@ -66,9 +69,36 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `osx-up2` — Chapter 9 “Current and Resistance”, sections 9.3 “Resistivity and Resistance”, 9.4 “Ohm’s Law” and 9.5 “Electrical Energy and Power”. *Used for:* Distinction between the definition R = V/I and ohmic behaviour.
 - `phet` — Ohm’s Law simulation (optional external activity, link only). *Used for:* Optional external visualisation.
 
+### Conductors, insulators and the effect of temperature (`el-conductors-insulators`)
+- `osx-cp2e` — Chapter 20 “Electric Current, Resistance, and Ohm’s Law”, section 20.3 “Resistance and Resistivity” (resistivity and temperature-coefficient tables; temperature variation). *Used for:* Resistivity values, α values, the linear temperature model, the filament example idea.
+- `osx-up2` — Chapter 9 “Current and Resistance”, section 9.3 “Resistivity and Resistance”. *Used for:* Microscopic picture of conduction and temperature dependence.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1) and ЕРУ 12 (РУ 12.1). *Used for:* Scope: resistance among the basic quantities; conductor calculations.
+
+### Conductor resistance and illustrative voltage drop (`el-conductor-resistance`)
+- `osx-cp2e` — Chapter 20, section 20.3 “Resistance and Resistivity”. *Used for:* R = ρL/A, resistivity values, temperature coefficient.
+- `bg-dos-071302` — Section 3.2, ЕРУ 12, РУ 12.1. *Used for:* Scope: calculations of loads and conductor cross-sections (here only the physics and arithmetic).
+- `iec-60364` — Parts on selection of wiring systems (named only; not consulted). *Used for:* Identifying that real cable selection follows separate normative procedures. No requirement is quoted.
+
 ### Series and parallel circuits with simulated measurements (`el-series-parallel`)
 - `osx-cp2e` — Chapter 21 “Circuits and DC Instruments”, sections 21.1 “Resistors in Series and Parallel”, 21.3 “Kirchhoff’s Rules”, 21.4 “DC Voltmeters and Ammeters”. *Used for:* Series/parallel rules, Kirchhoff’s laws, meter connection and loading.
 - `phet` — Circuit Construction Kit: DC (optional external activity, link only). *Used for:* Optional free-form exploration beyond this lesson’s scoped simulator.
+
+### Kirchhoff’s laws for networks with more than one source (`el-kirchhoff`)
+- `osx-cp2e` — Chapter 21 “Circuits and DC Instruments”, section 21.3 “Kirchhoff’s Rules”. *Used for:* The two rules, sign conventions, worked approach.
+- `osx-up2` — Chapter 10 “Direct-Current Circuits”, section 10.3 “Kirchhoff’s Rules”. *Used for:* Systematic method and independence of equations.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3, РУ 3.1. *Used for:* Scope: Ohm’s and Kirchhoff’s laws; circuits with one and more loads.
+
+### Reading circuit diagrams: symbols, connections and drawing types (`el-circuit-diagrams`)
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.2), ЕРУ 5 (РУ 5.1) and ЕРУ 10 (РУ 10.1–10.4). *Used for:* Scope: symbols, schematic and structural diagrams, installation plans.
+- `osx-cp2e` — Chapter 21 “Circuits and DC Instruments”, section 21.1 “Resistors in Series and Parallel”. *Used for:* Reducing networks read from a diagram.
+- `iec-60617` — Graphical symbols for diagrams — named only; not consulted. *Used for:* Origin of the European symbol conventions.
+- `en-60445` — Identification of conductors by colours — named only; not consulted. *Used for:* Origin of the harmonised colour convention.
+
+### Measuring instruments: how they work and how they mislead (simulated) (`el-instruments`)
+- `osx-cp2e` — Chapter 21 “Circuits and DC Instruments”, section 21.4 “DC Voltmeters and Ammeters”. *Used for:* Galvanometer-based meters, shunts, multipliers, loading.
+- `osx-up2` — Chapter 10 “Direct-Current Circuits”, section 10.4 “Electrical Measuring Instruments”. *Used for:* Meter resistance and its effect on measurements.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.3) and ЕРУ 9 (РУ 9.1, 9.3). *Used for:* Scope: instrument principles, ranges, accuracy, measurement of V, I, R, P and energy.
+- `iec-61010-1` — Measurement categories — named only; not consulted. *Used for:* Origin of the CAT II/III/IV classification.
 
 ### Alternating current: frequency, amplitude, phase and RMS (`el-ac-rms`)
 - `osx-cp2e` — Chapter 20, section 20.5 “Alternating Current versus Direct Current” (RMS values, average power). *Used for:* RMS definition and AC power for resistive loads.
@@ -80,6 +110,11 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `iec-60898-1` — Type B time–current characteristic — commonly published summary only. *Used for:* Illustrative MCB trip thresholds.
 - `iec-61008-1` — Operating characteristics of general-type RCCBs — commonly published summary only. *Used for:* Illustrative RCD operating thresholds.
 - `iec-60479-1` — Effects of current on human beings — cited as the reference, not quoted. *Used for:* Pointer for body-current effects.
+
+### Fault finding by reasoning: simulated scenarios (`el-fault-finding`)
+- `osx-cp2e` — Chapter 21, sections 21.1 “Resistors in Series and Parallel” and 21.4 “DC Voltmeters and Ammeters”. *Used for:* Series–parallel behaviour and voltmeter use underlying the fault rules.
+- `bg-dos-071302` — Section 3.2, ЕРУ 9 (РУ 9.1, 9.2) and ЕРУ 13 (РУ 13.1). *Used for:* Scope: checking by measurement, locating faults, diagnosing installations.
+- `iec-61010-1` — Measurement categories (named only; standard not consulted). *Used for:* Pointing out that instruments must suit the circuit they are used on.
 
 ### Motion with calculus: velocity and acceleration as derivatives (`col-calculus-motion`)
 - `osx-up1` — Chapter 3 “Motion Along a Straight Line”, sections 3.2 “Instantaneous Velocity and Speed”, 3.3 “Average and Instantaneous Acceleration” and 3.6 “Finding Velocity and Displacement from Acceleration”. *Used for:* Calculus definitions; integration of acceleration with initial conditions.
@@ -109,6 +144,9 @@ All explanations, worked examples, exercises, figures and simulations in the app
 ### Rearranging formulas and solving equations (`math-rearranging`)
 - `osx-algtrig2e` — Chapter 2 “Equations and Inequalities”, sections on linear equations and models. *Used for:* Solving linear equations; formula rearrangement.
 
+### Simultaneous linear equations (`math-simultaneous`)
+- `osx-algtrig2e` — Chapter 11 “Systems of Equations and Inequalities”, section 11.1 “Systems of Linear Equations: Two Variables”. *Used for:* Substitution, elimination, inconsistent and dependent systems.
+
 ### Coordinates, graphs, functions and slope (`math-graphs-slope`)
 - `osx-algtrig2e` — Chapter 4 “Linear Functions”, sections on linear functions and their graphs (slope, intercept). *Used for:* Slope and linear-function conventions.
 
@@ -129,4 +167,3 @@ All explanations, worked examples, exercises, figures and simulations in the app
 
 ### Integrals as accumulation (`math-integrals`)
 - `osx-calc1` — Chapter 5 “Integration”, sections 5.1 “Approximating Areas”, 5.2 “The Definite Integral”, 5.3 “The Fundamental Theorem of Calculus”. *Used for:* Riemann sums, definite integral and the fundamental theorem.
-

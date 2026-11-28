@@ -5,7 +5,7 @@ A private, interactive learning site for one adult learner: three connected phys
 - **Hosted (private):** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 — a claude.ai Artifact that only its owner can open (requires signing in to claude.ai). Nobody else can open it unless the owner shares it from the page’s Share menu.
 - **Local:** see below. Works offline except for the optional Google Fonts (system fonts are used instead).
 
-First release: 12 learner-ready physics lessons, 13 maths units, 12 interactive simulators, the full curriculum map (91 further items planned and clearly marked), the national electrician standard (ДОС 071302) mapped as a general syllabus, a bilingual EN/BG glossary of 123 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
+Current release: 18 learner-ready physics lessons (6 high-school, 10 electrician, 2 college), 14 maths units, 17 interactive simulators, the full curriculum map (84 further items planned and clearly marked), the national electrician standard (ДОС 071302) mapped as a general syllabus, a bilingual EN/BG glossary of 150 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
 
 ## Run locally
 
@@ -61,13 +61,13 @@ This writes `dist-artifact/physics-workbench.html` (a single 1.2 MB page with al
 
 ```
 src/content/      curriculum data (typed): lessons/, math/, curriculum.ts (map, routes), glossary, formulas, sources, diagnostic
-src/models/       pure physics/maths models (kinematics, forces, circuits solver, AC, protection scenarios)
+src/models/       pure physics/maths models (kinematics, forces, circuits solver, two-source network, instruments, conductors, fault board, AC, protection scenarios)
 src/grading/      number + unit parsing, dimensional analysis, numeric/multi-step/MCQ grading, cautious diagnosis
 src/progress/     data model, mastery rules, spaced review
 src/storage/      persistence (localStorage + claude.ai per-user db), validation, export/import, merge
 src/app/          router, state actions, rule-based recommendations, app shell
 src/ui/           components (safe markup renderer, exercises), figures (SVG), interactives, pages
-scripts/          validate-content.ts, build-artifact.mjs, gen-curriculum.ts
+scripts/          validate-content.ts, build-artifact.mjs, gen-curriculum.ts, gen-sources.ts (regenerates CONTENT_SOURCES.md)
 tests/unit/       Vitest: grading, models with independent fixtures, progress/storage/content consistency
 tests/e2e/        Playwright acceptance script + results.json + screenshots
 ```
@@ -76,4 +76,4 @@ See **CURRICULUM.md**, **CONTENT_SOURCES.md**, **TEST_REPORT.md** and **PROJECT_
 
 ## Important limits
 
-Simulations and calculations only. This site is not an electrical qualification and does not authorise anyone to work on electrical installations. It has not been reviewed by a qualified human educator or electrician. Its Bulgarian curriculum alignment is provisional: the official documents could not be inspected while it was built.
+Simulations and calculations only. This site is not an electrical qualification and does not authorise anyone to work on electrical installations. It has not been reviewed by a qualified human educator or electrician. Track A’s alignment with the Bulgarian school curricula is provisional (the МОН site refused automated access); Track B is mapped to the national electrician standard ДОС 071302, covering only its physics. Voltage-drop and conductor calculations are illustrative and are not a cable-selection method.

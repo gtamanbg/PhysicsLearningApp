@@ -7,10 +7,10 @@ Date: 2026-11-28. Environment: Linux container, Node 22, Chromium via the pre-in
 | Check | Command | Result |
 |---|---|---|
 | TypeScript typecheck | `npm run typecheck` | **passed** (0 errors) |
-| Content validator | `npm run validate` | **passed**: 25 written items (12 lessons, 13 maths units), 87 planned; 0 errors, 0 warnings (now 91 planned; also checks the ДОС 071302 syllabus mapping links) |
-| Unit tests (Vitest) | `npm test` | **72 / 72 passed** |
-| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **39 / 39 passed** |
-| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot |
+| Content validator | `npm run validate` | **passed**: 32 written items (18 lessons, 14 maths units), 84 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
+| Unit tests (Vitest) | `npm test` | **79 / 79 passed** |
+| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **43 / 43 passed** |
+| Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px |
 | Artifact fragment smoke test | wrapped `dist-artifact/physics-workbench.html` loaded in Chromium | **passed** (renders, 53 KaTeX formulas on the AC lesson, no errors) |
 | Hosted privacy: unauthenticated request | `curl https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2` | HTTP 200 with a 41 KB generic “Claude Artifact” shell containing **none** of the app’s content (no lesson text, no inlined fonts, no app code). Consistent with sign-in being required; see “not tested” for the remaining gap. |
 
@@ -32,9 +32,13 @@ Expected values are literals computed by hand, not by the code under test:
 - Spring k = 200 N/m: 0→0.1 m = 1 J, 0.1→0.2 m = 3 J; midpoint Riemann sum exact for a line; left sums converge to 9 m for v = 2t on [0, 3].
 - Protection model: L–case fault 287.5 A → magnetic MCB trip + RCD trip; broken PE + person ≈ 153 mA → RCD only; L–N through a person → RCD does not trip; 5 mA leakage → no trip; overload → thermal trip.
 - Boundary / invalid cases: R = 0 and zero-resistance parallel branches throw; crate lift-off detected; empty, non-numeric, mixed-separator and ambiguous numbers rejected; °C and unknown units rejected; missing units are format requests, not wrong attempts.
+- Instruments: 12 V on a 1 MΩ + 1 MΩ divider read by a 10 MΩ meter → **5.714 V** (true 6 V, −4.76 %); 12 V / 6 Ω with a 0.5 Ω ammeter → 1.846 A, 0.923 V burden; shunt for 1 mA/50 Ω → 1 A: 0.05005 Ω; multiplier for 10 V: 9950 Ω; ±(0.5 % + 2 digits) at 230.0 V, 0.1 V resolution → ±1.35 V.
+- Kirchhoff two-source network: E₁ 12 V/2 Ω, E₂ 6 V/3 Ω, R₃ 6 Ω → **V_A = 8 V, I₁ = 2 A, I₂ = −0.667 A, I₃ = 1.333 A**, source 2 absorbs 4 W; 10 V/1 Ω, 5 V/1 Ω, 2 Ω → 6 V, 4 A, −1 A, 3 A.
+- Conductors: 20 m of 2.5 mm² Cu → 0.1376 Ω; d = 1.78 mm → 2.488 mm²; 4.80 Ω at 20 °C → 5.830 Ω at 75 °C; 8.00 → 9.25 Ω ⇒ 40.06 K rise; 16 A over 25 m of 2.5 mm² Cu (two-wire) → 0.344 Ω loop, **5.504 V (2.393 %)**, 88.06 W; 6.577 V at 70 °C.
+- Fault board (12 V; L1 4 Ω; L2 = L3 = 8 Ω): healthy 1.5 A, C at 6 V; L2 open → 1 A, C at 8 V, L1 dim, L3 bright; high-resistance joint (8 Ω) → 0.75 A, 6 V and 4.5 W at the joint; return conductor open → 12 V from D to N, 0 V across the lamps; fuse open → 12 V across the fuse; battery reads 12 V under every fault.
 - Content self-consistency: every numerical answer key (and 4 seeds of every parameterised item) is accepted by the grader with both a decimal point and a decimal comma.
 
-**Bugs found by these tests and fixed:** (1) the overload scenario used 22 A on a 16 A breaker — inside the 1.13–1.45 × In band where tripping is not guaranteed — while the text claimed a thermal trip; changed to 25 A. (2) The unit parser swallowed the space after an exponent (“m^2/(s^2 K)”).
+**Bugs found by these tests and fixed:** (3) In this session, writing the Kirchhoff lab test exposed an error in the lesson: it claimed that raising E₂ to 8 V (the node voltage) would stop the current through source 2, but the node voltage rises with E₂; the current is zero only at E₂ = 9 V. The worked-example check, a practice item and the lab explanation were corrected. (4) The lab displayed floating-point residue (−5.92×10⁻¹⁶ A) instead of 0 A. (5) At 375 px width the storage badge widened the page; fixed, and a 360 px check was added. Earlier: (1) the overload scenario used 22 A on a 16 A breaker — inside the 1.13–1.45 × In band where tripping is not guaranteed — while the text claimed a thermal trip; changed to 25 A. (2) The unit parser swallowed the space after an exponent (“m^2/(s^2 K)”).
 
 ## End-to-end tests
 
@@ -67,6 +71,10 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] Motion lab: Play/Pause present, time slider moves the object; reduced motion hides Play
 - [x] Keyboard: slider responds to arrow keys; Enter submits an answer
 - [x] Keyboard: skip link moves focus to the main content
+- [x] Meter-loading lab: 10 MΩ meter on a 1 MΩ + 1 MΩ divider reads 5.714 V
+- [x] Kirchhoff lab: default network gives V_A = 8 V and source 2 absorbing; E₂ = 9 V gives I₂ = 0
+- [x] Voltage-drop lab: 16 A, 25 m, 2,5 mm² Cu → 5.5 V; doubling length doubles the drop
+- [x] Fault finder: probes give readings, a wrong diagnosis is rejected and the right one accepted
 - [x] progress, notes and bookmarks survive a reload
 - [x] export produces a versioned JSON file
 - [x] invalid import is rejected without changing progress
@@ -74,11 +82,11 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] spaced review: an imported due item can be reviewed and rescheduled
 - [x] general electrician syllabus (ДОС 071302) is mapped and can be copied into my syllabus
 - [x] diagnostic accepts “I do not know” and separates maths from physics
-- [x] mobile: no horizontal scrolling on key pages; menu button works
+- [x] mobile: no horizontal scrolling on key pages (390 and 360 px); menu button works
 - [x] dark colour scheme renders lesson and figures with theme tokens
 - [x] no unexpected console errors during the whole run
 
-Screenshots: `tests/e2e/screenshots/` (mobile menu, mobile circuit lab, dark-theme figure).
+Screenshots: `tests/e2e/screenshots/` (mobile menu, mobile circuit lab, dark-theme figure, syllabus, fault finder).
 
 ## Found and fixed during visual QA
 

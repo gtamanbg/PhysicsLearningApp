@@ -1,4 +1,4 @@
-Written: 12 physics lessons, 13 mathematics units. Planned: 91 items.
+Written: 18 physics lessons, 14 mathematics units. Planned: 84 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -104,17 +104,17 @@ Written: 12 physics lessons, 13 mathematics units. Planned: 91 items.
 |---|---|---|---|---|
 | `hs-electrical-quantities` | Charge, current, voltage and resistance (shared with Track A) | learner-ready | hs-measurement, math-rearranging | math-proportionality, hs-work-energy-power |
 | `el-ohms-law-power` | Ohm’s law, its limits, and electrical power | learner-ready | hs-electrical-quantities, math-proportionality, math-rearranging | — |
-| `el-conductors-insulators` | Conductors, insulators and temperature effects | planned | el-ohms-law-power | — |
-| `el-conductor-resistance` | Conductor resistance and illustrative voltage drop | planned | el-conductors-insulators, math-geometry | — |
+| `el-conductors-insulators` | Conductors, insulators and the effect of temperature | learner-ready | el-ohms-law-power | math-powers |
+| `el-conductor-resistance` | Conductor resistance and illustrative voltage drop | learner-ready | el-conductors-insulators, math-geometry | math-units, math-proportionality |
 
 **Circuits and measurement** `el-m2`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `el-series-parallel` | Series and parallel circuits with simulated measurements | learner-ready | el-ohms-law-power, math-fractions-ratios | — |
-| `el-kirchhoff` | Kirchhoff’s laws | planned | el-series-parallel | math-simultaneous |
-| `el-instruments` | Measuring instruments (simulated) | planned | el-series-parallel | — |
-| `el-circuit-diagrams` | Reading circuit diagrams | planned | el-series-parallel | — |
+| `el-kirchhoff` | Kirchhoff’s laws for networks with more than one source | learner-ready | el-series-parallel, math-simultaneous | el-circuit-diagrams |
+| `el-instruments` | Measuring instruments: how they work and how they mislead (simulated) | learner-ready | el-series-parallel | el-circuit-diagrams |
+| `el-circuit-diagrams` | Reading circuit diagrams: symbols, connections and drawing types | learner-ready | el-series-parallel | hs-electrical-quantities |
 | `el-power-efficiency` | Power, efficiency and heating | planned | el-ohms-law-power | — |
 
 **Capacitance, magnetism and inductance** `el-m3`
@@ -151,7 +151,7 @@ Written: 12 physics lessons, 13 mathematics units. Planned: 91 items.
 | `el-protection` | Protective principles: earthing, bonding, overcurrent and residual-current protection | learner-ready | el-series-parallel, el-ac-rms | — |
 | `el-earthing-systems` | Earthing systems (conceptual) | planned | el-protection | — |
 | `el-nameplates` | Device nameplates and ratings | planned | el-ohms-law-power, el-ac-rms | — |
-| `el-fault-finding` | Simulated fault scenarios | planned | el-protection, el-series-parallel | — |
+| `el-fault-finding` | Fault finding by reasoning: simulated scenarios | learner-ready | el-protection, el-series-parallel | el-instruments, el-circuit-diagrams, el-kirchhoff |
 | `el-regulations-bg` | Bulgarian rules and your course syllabus | planned | el-protection | — |
 
 **Loads, control and modern installations (conceptual)** `el-m7`
@@ -297,7 +297,7 @@ Written: 12 physics lessons, 13 mathematics units. Planned: 91 items.
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `math-simultaneous` | Simultaneous linear equations | planned | math-rearranging | — |
+| `math-simultaneous` | Simultaneous linear equations | learner-ready | math-rearranging | math-graphs-slope |
 | `math-quadratics` | Quadratic equations | planned | math-rearranging, math-powers | — |
 | `math-exp-log` | Exponential and logarithmic functions | planned | math-powers, math-graphs-slope | — |
 
@@ -313,5 +313,5 @@ Written: 12 physics lessons, 13 mathematics units. Planned: 91 items.
 ### Recommended routes
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
-- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-series-parallel → math-graphs-slope → math-geometry → math-trig → math-sine → el-ac-rms → el-protection
+- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work
