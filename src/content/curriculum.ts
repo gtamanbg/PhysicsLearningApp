@@ -195,8 +195,8 @@ export const ROUTES: Route[] = [
   },
   {
     id: 'route-electrician', title: 'Electrician-preparation route',
-    summary: 'Only the foundations electrical work needs, without first finishing unrelated school topics (motion, forces). Ends with protective principles.',
-    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'math-proportionality', 'math-rearranging', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-series-parallel', 'math-graphs-slope', 'math-geometry', 'math-trig', 'math-sine', 'el-ac-rms', 'el-protection'],
+    summary: 'Only the foundations electrical work needs, without first finishing unrelated school topics (motion, forces): quantities and Ohm’s law, conductors, circuits, diagrams, instruments, Kirchhoff’s laws, AC, protection, and simulated fault finding.',
+    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'math-proportionality', 'math-rearranging', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-conductors-insulators', 'math-geometry', 'el-conductor-resistance', 'el-series-parallel', 'el-circuit-diagrams', 'el-instruments', 'math-simultaneous', 'el-kirchhoff', 'math-graphs-slope', 'math-trig', 'math-sine', 'el-ac-rms', 'el-protection', 'el-fault-finding'],
   },
   {
     id: 'route-college', title: 'Calculus-based college path',

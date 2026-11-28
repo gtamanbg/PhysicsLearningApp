@@ -39,7 +39,9 @@ export function FaultFinderLab() {
     <Lab title="Fault finder: a simulated 12 V training board" onReset={newFault} wide
       assumptions={['A simulated extra-low-voltage (12 V DC) board with exactly one hidden fault. Lamps are fixed resistances (L1 4 Ω, L2 and L3 8 Ω each); the switch is closed; ideal battery and voltmeter.', 'Brightness is judged from each lamp’s power compared with a healthy board.', 'On real installations, live testing is done only by qualified persons or under supervision, with suitable test equipment and procedures. Nothing here is a procedure for live mains work. Simulation only.']}>
       <div class="stack">
-        <FaultBoard looks={looks} probes={{ red, black }} showLooks />
+        <div style={{ overflowX: 'auto' }} tabIndex={0} aria-label="Training board diagram (scrolls sideways on narrow screens)">
+          <div style={{ minWidth: '540px' }}><FaultBoard looks={looks} probes={{ red, black }} showLooks /></div>
+        </div>
         <div class="lab-body">
           <div class="controls">
             <Select id="ff-red" label="Red probe (+)" value={red} options={nodeOpts} onChange={setRed} />

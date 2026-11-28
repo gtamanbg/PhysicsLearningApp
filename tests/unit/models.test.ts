@@ -184,3 +184,87 @@ describe('protection scenarios (conceptual model)', () => {
     expect(r.residual).toBeCloseTo(0.005, 9); expect(r.rcd).toBe('no-trip');
   });
 });
+
+describe('instrument models (hand-calculated fixtures)', () => {
+  it('voltmeter loading on a 1 MΩ + 1 MΩ divider', async () => {
+    const { dividerReading } = await import('../../src/models/instruments');
+    const d = dividerReading(12, 1e6, 1e6, 10e6);
+    expect(d.trueV).toBeCloseTo(6, 10);
+    expect(d.measured).toBeCloseTo(5.7143, 3); // 12 × 0.90909 / 1.90909 MΩ
+    expect(d.errorPct).toBeCloseTo(-4.762, 2);
+  });
+  it('ammeter burden, shunt, multiplier and digital uncertainty', async () => {
+    const m = await import('../../src/models/instruments');
+    const a = m.ammeterReading(12, 6, 0.5);
+    expect(a.measured).toBeCloseTo(1.84615, 4);
+    expect(a.burdenV).toBeCloseTo(0.92308, 4);
+    expect(m.shuntFor(0.001, 50, 1)).toBeCloseTo(0.05005, 5);
+    expect(m.multiplierFor(0.001, 50, 10)).toBeCloseTo(9950, 6);
+    expect(m.readingUncertainty(230, 0.5, 2, 0.1).u).toBeCloseTo(1.35, 10);
+  });
+});
+
+describe('two-source network (Kirchhoff)', () => {
+  it('E1 12 V/2 Ω, E2 6 V/3 Ω, R3 6 Ω', async () => {
+    const { twoSourceNetwork } = await import('../../src/models/circuits');
+    const n = twoSourceNetwork(12, 2, 6, 3, 6);
+    expect(n.VA).toBeCloseTo(8, 10);
+    expect(n.I1).toBeCloseTo(2, 10);
+    expect(n.I2).toBeCloseTo(-0.66667, 4);
+    expect(n.I3).toBeCloseTo(1.33333, 4);
+    expect(n.P1).toBeCloseTo(24, 10);
+    expect(n.P2).toBeCloseTo(-4, 10); // source 2 absorbs 4 W
+  });
+  it('E1 10 V/1 Ω, E2 5 V/1 Ω, R3 2 Ω (practice item kl-q4)', async () => {
+    const { twoSourceNetwork } = await import('../../src/models/circuits');
+    const n = twoSourceNetwork(10, 1, 5, 1, 2);
+    expect([n.VA, n.I1, n.I2, n.I3].map((x) => Number(x.toFixed(10)))).toEqual([6, 4, -1, 3]);
+  });
+});
+
+describe('conductor models', () => {
+  it('resistance, area and temperature', async () => {
+    const c = await import('../../src/models/conductors');
+    expect(c.wireResistance(1.72e-8, 20, 2.5)).toBeCloseTo(0.1376, 6);
+    expect(c.areaFromDiameter(1.78)).toBeCloseTo(2.48846, 4);
+    expect(c.resistanceAt(4.8, 0.0039, 75)).toBeCloseTo(5.8296, 6);
+    expect(c.riseFromResistance(8, 9.25, 0.0039)).toBeCloseTo(40.064, 2);
+  });
+  it('two-wire voltage drop: 16 A, 25 m, 2.5 mm² copper', async () => {
+    const c = await import('../../src/models/conductors');
+    const d20 = c.twoWireDrop({ material: c.MATERIALS.cu, lengthM: 25, areaMm2: 2.5, current: 16 });
+    expect(d20.Rloop).toBeCloseTo(0.344, 6);
+    expect(d20.dV).toBeCloseTo(5.504, 6);
+    expect(d20.percent).toBeCloseTo(2.3930, 3);
+    expect(d20.Ploss).toBeCloseTo(88.064, 4);
+    const d70 = c.twoWireDrop({ material: c.MATERIALS.cu, lengthM: 25, areaMm2: 2.5, current: 16, tempC: 70 });
+    expect(d70.dV).toBeCloseTo(6.5773, 3); // 5.504 × 1.195
+  });
+});
+
+describe('fault-finding board', () => {
+  it('healthy board and single faults', async () => {
+    const f = await import('../../src/models/faultboard');
+    const h = f.solveBoard('none');
+    expect(h.I).toBeCloseTo(1.5, 10);
+    expect(h.V.C).toBeCloseTo(6, 10);
+    expect(h.V.D).toBe(0);
+    const l2 = f.solveBoard('l2-open');
+    expect(l2.I).toBeCloseTo(1, 10);
+    expect(l2.V.C).toBeCloseTo(8, 10);
+    expect(f.lampLook(l2.lamps.L1.P, h.lamps.L1.P)).toBe('dim'); // 4 W vs 9 W
+    expect(f.lampLook(l2.lamps.L2.P, h.lamps.L2.P)).toBe('off');
+    expect(f.lampLook(l2.lamps.L3.P, h.lamps.L3.P)).toBe('bright'); // 8 W vs 4.5 W
+    const j = f.solveBoard('joint-high');
+    expect(j.I).toBeCloseTo(0.75, 10);
+    expect(j.joint.V).toBeCloseTo(6, 10);
+    expect(j.joint.P).toBeCloseTo(4.5, 10);
+    const w = f.solveBoard('return-open');
+    expect(f.meterReading(w, 'D', 'N')).toBe(12);
+    expect(f.meterReading(w, 'C', 'D')).toBe(0);
+    expect(f.meterReading(f.solveBoard('fuse-open'), 'P', 'A')).toBe(12);
+    const l1 = f.solveBoard('l1-open');
+    expect([l1.V["B'"], l1.V.C]).toEqual([12, 0]);
+    for (const fault of f.FAULTS) expect(f.meterReading(f.solveBoard(fault.id), 'P', 'N')).toBe(12);
+  });
+});

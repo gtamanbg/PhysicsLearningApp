@@ -300,3 +300,8 @@ svg.plot, .lab svg, .figure-body svg, .example svg { max-width: 100%; height: au
 
 .chip[data-status="outside"] { border-color: var(--muted); color: var(--muted); background: var(--surface-2); }
 details > summary { cursor: pointer; }
+
+/* narrow phones (≤ 420 px): keep the storage badge from widening the page */
+@media (max-width: 420px) {
+  .storage-pill { display: inline-block; max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }
+}

@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(25\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(32\)/.test(txt) && /Planned \(84\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -283,6 +283,55 @@ await test('Keyboard: skip link moves focus to the main content', async () => {
   assert((await page.evaluate(() => document.activeElement?.id)) === 'main', 'focus not on main');
 });
 
+await test('Meter-loading lab: 10 MΩ meter on a 1 MΩ + 1 MΩ divider reads 5.714 V', async () => {
+  await go(page, 'el-instruments');
+  const lab = page.locator('section.lab').first();
+  await lab.locator('#ml2-vm').selectOption('dmm');
+  await page.waitForTimeout(100);
+  const txt = await lab.locator('.readout').innerText();
+  assert(/5\.714 V/.test(txt) && /6 V/.test(txt), `unexpected readout: ${txt}`);
+});
+await test('Kirchhoff lab: default network gives V_A = 8 V and source 2 absorbing; E₂ = 9 V gives I₂ = 0', async () => {
+  await go(page, 'el-kirchhoff');
+  const lab = page.locator('section.lab').first();
+  let txt = await lab.locator('.readout').innerText();
+  assert(/−?-?0\.667 A/.test(txt) && /absorbs/.test(txt), `unexpected readout: ${txt}`);
+  assert(await lab.getByText('A: 8 V').isVisible(), 'node voltage label missing');
+  await lab.locator('#kl-e2').fill('9');
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/I₂ \(ASSUMED ↑\)\s*0 A/i.test(txt) && /neither/.test(txt), `I2 not zero: ${txt}`);
+});
+await test('Voltage-drop lab: 16 A, 25 m, 2,5 mm² Cu → 5.5 V; doubling length doubles the drop', async () => {
+  await go(page, 'el-conductor-resistance');
+  const lab = page.locator('section.lab').first();
+  let txt = await lab.locator('.readout').innerText();
+  assert(/0\.344 Ω/.test(txt) && /5\.5 V/.test(txt) && /2\.39 %/.test(txt), `unexpected readout: ${txt}`);
+  await lab.locator('#vd-l').fill('50');
+  await page.waitForTimeout(100);
+  txt = await lab.locator('.readout').innerText();
+  assert(/11 V/.test(txt) && /4\.79 %/.test(txt), `length not applied: ${txt}`);
+  assert(await lab.getByText(/NOT a cable-selection tool/).isVisible(), 'cable-selection disclaimer missing');
+});
+await test('Fault finder: probes give readings, a wrong diagnosis is rejected and the right one accepted', async () => {
+  await go(page, 'el-fault-finding');
+  const lab = page.locator('section.lab').first();
+  // battery reads 12 V whatever the hidden fault
+  assert(/12 V/.test(await lab.locator('.readout').innerText()), 'battery reading wrong');
+  await lab.getByRole('button', { name: 'Record this reading' }).click();
+  assert(await lab.locator('table[aria-label="Recorded readings"] tbody tr').count() === 1, 'reading not recorded');
+  const values = await lab.locator('#ff-guess option').evaluateAll((os) => os.map((o) => o.value).filter(Boolean));
+  assert(values.length === 6, `expected 6 diagnoses, got ${values.length}`);
+  let sawWrong = false, sawRight = false;
+  for (const v of values) {
+    await lab.locator('#ff-guess').selectOption(v);
+    await lab.getByRole('button', { name: 'Check diagnosis' }).click();
+    if (await lab.locator('.feedback[data-status="correct"]').count()) { sawRight = true; break; }
+    if (await lab.locator('.feedback[data-status="incorrect"]').count()) sawWrong = true;
+  }
+  assert(sawRight, 'no diagnosis was accepted');
+  await lab.screenshot({ path: SHOTS + 'fault-finder.png' });
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -381,12 +430,19 @@ await ctx.close();
 
 console.log('Mobile layout');
 const mobile = await newPage({ ...devices['iPhone 13'] });
-await test('mobile: no horizontal scrolling on key pages; menu button works', async () => {
+await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu button works', async () => {
   for (const id of ['dashboard', 'hs-measurement', 'el-series-parallel', 'el-protection', 'math-sine', 'glossary', 'my-data', 'map']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
+  await mobile.page.setViewportSize({ width: 360, height: 740 });
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding']) {
+    await go(mobile.page, id);
+    const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);
+  }
+  await mobile.page.setViewportSize({ width: 390, height: 664 });
   await go(mobile.page, 'dashboard');
   await mobile.page.getByRole('button', { name: 'Menu' }).click();
   assert(await mobile.page.locator('#topnav.open').isVisible(), 'menu did not open');

@@ -10,7 +10,10 @@ export function KirchhoffLab() {
   const [R1, setR1] = useState(2), [R2, setR2] = useState(3), [R3, setR3] = useState(6);
   const [revealed, setRevealed] = useState(false);
   const reset = () => { setE1(12); setE2(6); setR1(2); setR2(3); setR3(6); setRevealed(false); };
-  const n = twoSourceNetwork(E1, R1, E2, R2, R3);
+  const raw = twoSourceNetwork(E1, R1, E2, R2, R3);
+  // clean floating-point residue (e.g. 1e-16 A) so a zero current displays as 0
+  const z = (x: number) => (Math.abs(x) < 1e-9 ? 0 : x);
+  const n = { ...raw, I1: z(raw.I1), I2: z(raw.I2), I3: z(raw.I3), P1: z(raw.P1), P2: z(raw.P2) };
   const arrow = (x: number, I: number, upIsPositive: boolean) => {
     const up = (I >= 0) === upIsPositive;
     return Math.abs(I) < 1e-9 ? null : <Arrow x1={x - 18} y1={up ? 150 : 110} x2={x - 18} y2={up ? 110 : 150} color="var(--accent)" w={2.5} />;
@@ -29,7 +32,7 @@ export function KirchhoffLab() {
         </div>
         <div class="stack">
           <Predict id="kl-pred" question="with E₁ = 12 V, R₁ = 2 Ω, E₂ = 6 V, R₂ = 3 Ω and R₃ = 6 Ω, does source 2 deliver energy or absorb it?" options={[{ value: 'deliver', label: 'It delivers energy, like any source' }, { value: 'absorb', label: 'It absorbs energy: current is pushed backwards through it' }, { value: 'none', label: 'No current flows through it' }]} answer="absorb"
-            explain="Node A settles at 8 V, above E₂ = 6 V, so current flows from A down through R₂ into source 2’s + terminal: I₂ = (6 − 8)/3 ≈ −0.67 A. Source 2 is being charged. Raise E₂ to 8 V and its current becomes zero." revealed={revealed} onReveal={() => setRevealed(true)} />
+            explain="Node A settles at 8 V, above E₂ = 6 V, so current flows from A down through R₂ into source 2’s + terminal: I₂ = (6 − 8)/3 ≈ −0.67 A. Source 2 is being charged. Raising E₂ also raises node A, so I₂ only reaches zero at E₂ = 9 V — try it." revealed={revealed} onReveal={() => setRevealed(true)} />
           <Svg w={460} h={260} label={`Network: E1 ${E1} V with R1 ${R1} ohm, E2 ${E2} V with R2 ${R2} ohm, R3 ${R3} ohm, all between node A at ${dnum(n.VA)} V and node B at 0 V. Currents: I1 ${dnum(n.I1)} A, I2 ${dnum(n.I2)} A, I3 ${dnum(n.I3)} A.`}>
             <Wire pts={[[60, 40], [400, 40]]} /><Wire pts={[[60, 230], [400, 230]]} />
             <Wire pts={[[60, 40], [60, 55]]} /><Resistor x={60} y={85} o="v" label="R₁" value={`${R1} Ω`} /><Wire pts={[[60, 115], [60, 150]]} /><Cell x={60} y={180} label={`${E1} V`} /><Wire pts={[[60, 210], [60, 230]]} />

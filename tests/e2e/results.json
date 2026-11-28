@@ -1,17 +1,17 @@
 {
-  "when": "2026-11-28T21:03:43.042Z",
-  "passed": 39,
+  "when": "2026-11-28T21:51:21.154Z",
+  "passed": 43,
   "failed": 0,
   "results": [
     {
       "name": "dashboard loads with recommendation and honest storage notice",
       "status": "passed",
-      "ms": 534
+      "ms": 481
     },
     {
       "name": "track overview opens: track-hs",
       "status": "passed",
-      "ms": 314
+      "ms": 312
     },
     {
       "name": "track overview opens: track-el",
@@ -21,47 +21,47 @@
     {
       "name": "track overview opens: track-col",
       "status": "passed",
-      "ms": 311
+      "ms": 310
     },
     {
       "name": "track overview opens: track-math",
       "status": "passed",
-      "ms": 309
+      "ms": 310
     },
     {
       "name": "every delivered lesson and maths unit renders without TeX errors",
       "status": "passed",
-      "ms": 7847
+      "ms": 7882
     },
     {
       "name": "planned content is labelled and has no exercises",
       "status": "passed",
-      "ms": 310
+      "ms": 309
     },
     {
       "name": "curriculum map distinguishes written and planned items",
       "status": "passed",
-      "ms": 308
+      "ms": 309
     },
     {
       "name": "search finds Bulgarian glossary terms (Cyrillic)",
       "status": "passed",
-      "ms": 523
+      "ms": 526
     },
     {
       "name": "browser back navigation returns to the previous page",
       "status": "passed",
-      "ms": 938
+      "ms": 940
     },
     {
       "name": "prerequisite warning shown; follow maths link; return to the same lesson section",
       "status": "passed",
-      "ms": 2177
+      "ms": 2287
     },
     {
       "name": "“Continue anyway” dismisses the warning without locking",
       "status": "passed",
-      "ms": 256
+      "ms": 280
     },
     {
       "name": "correct, incorrect (diagnosed) and decimal-comma answers",
@@ -71,127 +71,147 @@
     {
       "name": "equivalent units accepted (21,6 MJ for 6 kWh); missing unit is a format request",
       "status": "passed",
-      "ms": 431
+      "ms": 456
     },
     {
       "name": "incompatible unit is marked wrong with explanation",
       "status": "passed",
-      "ms": 462
+      "ms": 472
     },
     {
       "name": "progressive hints are recorded as hinted support",
       "status": "passed",
-      "ms": 498
+      "ms": 505
     },
     {
       "name": "revealing the solution shows the full solution and marks support as revealed",
       "status": "passed",
-      "ms": 292
+      "ms": 281
     },
     {
       "name": "multi-step item locates the first differing step",
       "status": "passed",
-      "ms": 411
+      "ms": 490
     },
     {
       "name": "assessment mode hides feedback until the set is finished",
       "status": "passed",
-      "ms": 566
+      "ms": 618
     },
     {
       "name": "readiness check records a pass and the unit shows as provisionally mastered",
       "status": "passed",
-      "ms": 580
+      "ms": 667
     },
     {
       "name": "parameterised “New numbers” keeps earlier attempts",
       "status": "passed",
-      "ms": 590
+      "ms": 612
     },
     {
       "name": "Ohm lab: changing V updates current, power and the graph label together",
       "status": "passed",
-      "ms": 419
+      "ms": 422
     },
     {
       "name": "Circuit lab: open R2 in series → full source voltage across R2",
       "status": "passed",
-      "ms": 420
+      "ms": 422
     },
     {
       "name": "Prediction must be locked in before the explanation appears",
       "status": "passed",
-      "ms": 90
+      "ms": 89
     },
     {
       "name": "Sine/RMS lab: formula and numerical RMS agree after changing amplitude",
       "status": "passed",
-      "ms": 469
+      "ms": 473
     },
     {
       "name": "Protection lab: L–N contact through a person does not trip the RCD",
       "status": "passed",
-      "ms": 396
+      "ms": 408
     },
     {
       "name": "Motion lab: Play/Pause present, time slider moves the object; reduced motion hides Play",
       "status": "passed",
-      "ms": 1351
+      "ms": 1373
     },
     {
       "name": "Keyboard: slider responds to arrow keys; Enter submits an answer",
       "status": "passed",
-      "ms": 400
+      "ms": 425
     },
     {
       "name": "Keyboard: skip link moves focus to the main content",
       "status": "passed",
-      "ms": 709
+      "ms": 747
+    },
+    {
+      "name": "Meter-loading lab: 10 MΩ meter on a 1 MΩ + 1 MΩ divider reads 5.714 V",
+      "status": "passed",
+      "ms": 445
+    },
+    {
+      "name": "Kirchhoff lab: default network gives V_A = 8 V and source 2 absorbing; E₂ = 9 V gives I₂ = 0",
+      "status": "passed",
+      "ms": 442
+    },
+    {
+      "name": "Voltage-drop lab: 16 A, 25 m, 2,5 mm² Cu → 5.5 V; doubling length doubles the drop",
+      "status": "passed",
+      "ms": 428
+    },
+    {
+      "name": "Fault finder: probes give readings, a wrong diagnosis is rejected and the right one accepted",
+      "status": "passed",
+      "ms": 851
     },
     {
       "name": "progress, notes and bookmarks survive a reload",
       "status": "passed",
-      "ms": 1058
+      "ms": 1173
     },
     {
       "name": "export produces a versioned JSON file",
       "status": "passed",
-      "ms": 748
+      "ms": 734
     },
     {
       "name": "invalid import is rejected without changing progress",
       "status": "passed",
-      "ms": 173
+      "ms": 176
     },
     {
       "name": "reset needs typed confirmation, then import restores the data",
       "status": "passed",
-      "ms": 1224
+      "ms": 1308
     },
     {
       "name": "spaced review: an imported due item can be reviewed and rescheduled",
       "status": "passed",
-      "ms": 672
+      "ms": 681
     },
     {
       "name": "general electrician syllabus (ДОС 071302) is mapped and can be copied into my syllabus",
       "status": "passed",
-      "ms": 491
+      "ms": 554
     },
     {
       "name": "diagnostic accepts “I do not know” and separates maths from physics",
       "status": "passed",
-      "ms": 431
+      "ms": 448
     },
     {
-      "name": "mobile: no horizontal scrolling on key pages; menu button works",
+      "name": "mobile: no horizontal scrolling on key pages (390 and 360 px); menu button works",
       "status": "passed",
-      "ms": 3552
+      "ms": 4802
     },
     {
       "name": "dark colour scheme renders lesson and figures with theme tokens",
       "status": "passed",
-      "ms": 667
+      "ms": 704
     },
     {
       "name": "no unexpected console errors during the whole run",
