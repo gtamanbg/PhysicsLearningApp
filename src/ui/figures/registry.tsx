@@ -1,10 +1,10 @@
 import type { ComponentType } from 'preact';
 import { AreaScale, PowersScale, PrefixLadder, RulerReading } from './measurement';
-import { BalanceFig, FractionBars, GeometryShapes, NumberLine, ProportionGraphs, RiemannFig, RightTriangle, SecantTangent, SineAnnotated, SlopeTriangle, UnitCircle, VectorComponentsFig } from './math';
+import { BalanceFig, FractionBars, GeometryShapes, NumberLine, ProportionGraphs, RiemannFig, RightTriangle, SecantTangent, SineAnnotated, SlopeTriangle, TwoLines, UnitCircle, VectorComponentsFig } from './math';
 import { EnergyTransfer, FbdCrate, IvCurves, KinematicsStack, ProtectionDiagram, SpringWork, VtArea, XtWalk } from './physics';
 import { CircuitLegend, SimpleCircuit, TwoResistors } from './circuits';
 import { ClampMeter, MeterInternals } from './instruments';
-import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet } from './diagrams';
+import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
  * Figure registry: content refers to figures by id. The validator reads the
@@ -28,6 +28,7 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'secant-tangent': SecantTangent,
   'riemann': RiemannFig,
   'proportion-graphs': ProportionGraphs,
+  'two-lines': TwoLines,
   'xt-walk': XtWalk,
   'vt-area': VtArea,
   'fbd-crate': FbdCrate,
@@ -44,6 +45,7 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'diagram-types': DiagramTypes,
   'conductor-colours': ConductorColours,
   'node-circuit': NodeCircuit,
+  'two-source-circuit': TwoSourceCircuit,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

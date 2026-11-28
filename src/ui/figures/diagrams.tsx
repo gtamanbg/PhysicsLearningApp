@@ -185,3 +185,27 @@ export function NodeCircuit({ values = true }: { values?: boolean }) {
     </Svg>
   );
 }
+
+/** Two-source, three-branch network with assumed current directions (Kirchhoff lesson). */
+export function TwoSourceCircuit({ E1 = 12, R1 = 2, E2 = 6, R2 = 3, R3 = 6 }: { E1?: number; R1?: number; E2?: number; R2?: number; R3?: number }) {
+  const acc = { fill: 'var(--accent)', fontSize: '12px', fontFamily: 'var(--font-ui)', fontWeight: 700 } as const;
+  const arr = (x: number, up: boolean) => (
+    <g style={{ stroke: 'var(--accent)', strokeWidth: 2.5, fill: 'none' }}>
+      <line x1={x - 18} y1={up ? 150 : 110} x2={x - 18} y2={up ? 110 : 150} />
+      <polyline points={up ? `${x - 24},${118} ${x - 18},${108} ${x - 12},${118}` : `${x - 24},${142} ${x - 18},${152} ${x - 12},${142}`} />
+    </g>
+  );
+  return (
+    <Svg w={460} h={260} label={`Network: E1 ${E1} V with R1 ${R1} ohm on the left, E2 ${E2} V with R2 ${R2} ohm in the middle, R3 ${R3} ohm on the right, all between node A (top) and node B (bottom). Both sources have their positive terminal towards A. Assumed directions: I1 and I2 upward into A, I3 downward through R3.`}>
+      <Wire pts={[[60, 40], [400, 40]]} /><Wire pts={[[60, 230], [400, 230]]} />
+      <Wire pts={[[60, 40], [60, 55]]} /><Resistor x={60} y={85} o="v" label="R₁" value={`${R1} Ω`} /><Wire pts={[[60, 115], [60, 150]]} /><Cell x={60} y={180} label={`${E1} V`} /><Wire pts={[[60, 210], [60, 230]]} />
+      <Wire pts={[[230, 40], [230, 55]]} /><Resistor x={230} y={85} o="v" label="R₂" value={`${R2} Ω`} /><Wire pts={[[230, 115], [230, 150]]} /><Cell x={230} y={180} label={`${E2} V`} /><Wire pts={[[230, 210], [230, 230]]} />
+      <Wire pts={[[400, 40], [400, 105]]} /><Resistor x={400} y={135} o="v" label="R₃" value={`${R3} Ω`} /><Wire pts={[[400, 165], [400, 230]]} />
+      <Dot x={230} y={40} /><Dot x={230} y={230} />
+      <text x={236} y={30} style={acc}>A</text><text x={236} y={250} style={acc}>B</text>
+      {arr(60, true)}{arr(230, true)}{arr(400, false)}
+      <text x={14} y={134} style={acc}>I₁</text><text x={184} y={134} style={acc}>I₂</text><text x={416} y={200} style={acc}>I₃</text>
+      <text x={250} y={255} style={Tm}>arrows = assumed directions</text>
+    </Svg>
+  );
+}

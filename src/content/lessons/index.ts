@@ -7,10 +7,11 @@ import { elSeriesParallel, elAcRms, elProtection } from './electric-trade';
 import { colCalculusMotion, colVariableForceWork } from './college';
 import { elCircuitDiagrams } from './el-diagrams';
 import { elInstruments } from './el-instruments';
+import { elKirchhoff } from './el-kirchhoff';
 
 /** Delivered physics lessons, in curriculum order. */
 export const LESSONS: Lesson[] = [
   hsMeasurement, hsSpeedGraphs, hsAcceleration, hsForces, hsWorkEnergyPower, hsElectricalQuantities,
-  elOhmsLaw, elSeriesParallel, elCircuitDiagrams, elInstruments, elAcRms, elProtection,
+  elOhmsLaw, elSeriesParallel, elKirchhoff, elCircuitDiagrams, elInstruments, elAcRms, elProtection,
   colCalculusMotion, colVariableForceWork,
 ];

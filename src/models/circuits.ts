@@ -76,3 +76,17 @@ export const CONFIGS: Record<string, { label: string; net: Net; ids: string[]; d
   parallel3: { label: 'Three in parallel', net: { par: [{ r: 'R1' }, { r: 'R2' }, { r: 'R3' }] }, ids: ['R1', 'R2', 'R3'], description: 'Three resistors in parallel.' },
   mixed: { label: 'R1 + (R2 ∥ R3)', net: { series: [{ r: 'R1' }, { par: [{ r: 'R2' }, { r: 'R3' }] }] }, ids: ['R1', 'R2', 'R3'], description: 'R1 in series with the parallel pair R2 ∥ R3.' },
 };
+
+/**
+ * Two-source network: branch 1 = source E1 with R1, branch 2 = source E2 with
+ * R2, branch 3 = R3; all three branches connected between node A (top) and
+ * node B (bottom, reference 0 V). Ideal sources, + terminal towards A.
+ * Currents are defined as flowing UP each source branch into A (I1, I2) and
+ * DOWN through R3 (I3). A negative value means the opposite direction.
+ */
+export function twoSourceNetwork(E1: number, R1: number, E2: number, R2: number, R3: number) {
+  if (R1 <= 0 || R2 <= 0 || R3 <= 0) throw new RangeError('resistances must be positive');
+  const VA = (E1 / R1 + E2 / R2) / (1 / R1 + 1 / R2 + 1 / R3);
+  const I1 = (E1 - VA) / R1, I2 = (E2 - VA) / R2, I3 = VA / R3;
+  return { VA, I1, I2, I3, P1: E1 * I1, P2: E2 * I2 };
+}

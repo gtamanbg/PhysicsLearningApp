@@ -217,3 +217,18 @@ export function ProportionGraphs() {
     </svg>
   );
 }
+
+/** Two straight lines and their intersection: the solution of a 2×2 linear system. */
+export function TwoLines({ a1 = 1, b1 = 1, c1 = 5, a2 = 2, b2 = -1, c2 = 1 }: { a1?: number; b1?: number; c1?: number; a2?: number; b2?: number; c2?: number }) {
+  // lines a x + b y = c, drawn as y = (c − a x)/b
+  const det = a1 * b2 - a2 * b1;
+  const x = (c1 * b2 - c2 * b1) / det, y = (a1 * c2 - a2 * c1) / det;
+  const f1 = (t: number) => (c1 - a1 * t) / b1, f2 = (t: number) => (c2 - a2 * t) / b2;
+  const lab = (a: number, b: number, c: number) => `${a === 1 ? '' : a}x ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}y = ${c}`;
+  return (
+    <Plot title={`Lines ${lab(a1, b1, c1)} and ${lab(a2, b2, c2)} cross at (${x}, ${y})`} x={{ min: -1, max: 6, label: 'x' }} y={{ min: -2, max: 7, label: 'y' }}
+      series={[{ points: sample(f1, -1, 6, 2) }, { points: sample(f2, -1, 6, 2), color: 'var(--el)', dash: '7 4' }]}
+      markers={[{ x, y, label: `solution (${x}, ${y})`, color: 'var(--ink)', dy: -10 }]}
+      legend={[{ label: lab(a1, b1, c1), color: 'var(--accent)' }, { label: lab(a2, b2, c2), color: 'var(--el)', dash: '7 4' }]} />
+  );
+}

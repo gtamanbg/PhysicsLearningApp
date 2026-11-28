@@ -134,7 +134,6 @@ export const PLANNED: PlannedNode[] = [
   // Track B
   P('el-conductors-insulators', 'el', 'el-m1', 'Conductors, insulators and temperature effects', 'Resistivity of materials, why copper, how resistance changes with temperature, insulation as a material property.', ['el-ohms-law-power']),
   P('el-conductor-resistance', 'el', 'el-m1', 'Conductor resistance and illustrative voltage drop', 'R = ρL/A, cross-sectional area in mm², illustrative voltage-drop arithmetic — explicitly NOT a cable-selection procedure.', ['el-conductors-insulators', 'math-geometry']),
-  P('el-kirchhoff', 'el', 'el-m2', 'Kirchhoff’s laws', 'Junction and loop rules at an appropriate level; solving a two-loop network.', ['el-series-parallel'], ['math-simultaneous']),
   P('el-power-efficiency', 'el', 'el-m2', 'Power, efficiency and heating', 'Joule heating, efficiency of devices, energy costs.', ['el-ohms-law-power']),
   P('el-capacitance', 'el', 'el-m3', 'Capacitance', 'Storing charge and energy; capacitor safety (stored energy).', ['el-series-parallel'], ['math-exp-log']),
   P('el-magnetism-induction', 'el', 'el-m3', 'Magnetism and induction for electricians', 'Fields of currents, electromagnets, Faraday’s law qualitatively.', ['el-ohms-law-power']),
@@ -185,7 +184,6 @@ export const PLANNED: PlannedNode[] = [
   P('col-relativity-intro', 'col', 'col-m13', 'Special relativity (optional introduction)', 'Postulates, time dilation — beyond typical first-year scope.', ['col-momentum-collisions'], [], { optional: true }),
   P('col-quantum-intro', 'col', 'col-m13', 'Quantum physics (optional introduction)', 'Photons, wave–particle duality, energy levels.', ['col-wave-optics'], [], { optional: true }),
   // Math
-  P('math-simultaneous', 'math', 'math-m5', 'Simultaneous linear equations', 'Two equations in two unknowns by substitution and elimination (used for Kirchhoff’s laws).', ['math-rearranging']),
   P('math-quadratics', 'math', 'math-m5', 'Quadratic equations', 'Factorising and the quadratic formula (used for kinematics problems with two times).', ['math-rearranging', 'math-powers']),
   P('math-exp-log', 'math', 'math-m5', 'Exponential and logarithmic functions', 'Growth, decay, half-life, time constants; logarithms as inverse functions.', ['math-powers', 'math-graphs-slope']),
   P('math-diff-eq', 'math', 'math-m6', 'Introductory differential equations', 'dy/dt = −ky and the oscillator equation as models; checking solutions.', ['math-derivatives', 'math-exp-log']),
