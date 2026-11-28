@@ -58,8 +58,8 @@ export function BalanceFig({ left = '3x + 2', right = '14', step = 'subtract 2 f
       <line x1={110} y1={70} x2={110} y2={110} style={S} /><line x1={410} y1={70} x2={410} y2={110} style={S} />
       <path d="M50,110 h120 l-15,22 h-90 z" style={{ fill: 'var(--accent-weak)', stroke: 'var(--accent)', strokeWidth: 2 }} />
       <path d="M350,110 h120 l-15,22 h-90 z" style={{ fill: 'var(--accent-weak)', stroke: 'var(--accent)', strokeWidth: 2 }} />
-      <text x={110} y={102} text-anchor="middle" style={{ ...T, fontSize: '16px', fontFamily: 'var(--font-mono)' }}>{left}</text>
-      <text x={410} y={102} text-anchor="middle" style={{ ...T, fontSize: '16px', fontFamily: 'var(--font-mono)' }}>{right}</text>
+      <text x={110} y={127} text-anchor="middle" style={{ ...T, fontSize: '15px', fontFamily: 'var(--font-mono)' }}>{left}</text>
+      <text x={410} y={127} text-anchor="middle" style={{ ...T, fontSize: '15px', fontFamily: 'var(--font-mono)' }}>{right}</text>
       <text x={260} y={30} text-anchor="middle" style={T}>{step}</text>
       <text x={260} y={50} text-anchor="middle" style={Tm}>whatever you do to one pan, do to the other</text>
     </svg>
@@ -91,9 +91,9 @@ export function SlopeTriangle({ x1 = 1, y1 = 2, x2 = 5, y2 = 10, xLabel = 'x', y
 export function GeometryShapes() {
   return (
     <svg viewBox="0 0 620 200" width={620} height={200} role="img" aria-label="Four shapes: a rectangle of length l and width w with area l times w; a triangle of base b and height h with area one half b h; a circle of radius r with area pi r squared; and a wire as a cylinder of length L with circular cross-section of diameter d, volume equal to cross-section area times L.">
-      <rect x={20} y={50} width={110} height={70} style={{ ...S, fill: 'var(--accent-weak)' }} />
-      <text x={75} y={140} text-anchor="middle" style={T}>l</text><text x={10} y={90} style={T}>w</text>
-      <text x={75} y={175} text-anchor="middle" style={{ ...T, fontFamily: 'var(--font-mono)' }}>A = l·w</text>
+      <rect x={30} y={50} width={100} height={70} style={{ ...S, fill: 'var(--accent-weak)' }} />
+      <text x={80} y={140} text-anchor="middle" style={T}>l</text><text x={22} y={90} text-anchor="end" style={T}>w</text>
+      <text x={80} y={175} text-anchor="middle" style={{ ...T, fontFamily: 'var(--font-mono)' }}>A = l·w</text>
       <path d="M160,120 L270,120 L230,50 Z" style={{ ...S, fill: 'var(--accent-weak)' }} />
       <line x1={230} y1={50} x2={230} y2={120} style={{ ...S, strokeDasharray: '4 3', strokeWidth: 1.5 }} />
       <text x={215} y={140} text-anchor="middle" style={T}>b</text><text x={236} y={92} style={T}>h</text>
@@ -104,7 +104,7 @@ export function GeometryShapes() {
       <ellipse cx={440} cy={85} rx={10} ry={22} style={{ ...S, fill: 'var(--accent-weak)' }} />
       <line x1={440} y1={63} x2={590} y2={63} style={S} /><line x1={440} y1={107} x2={590} y2={107} style={S} />
       <path d="M590,63 a10,22 0 0,1 0,44" style={S} />
-      <text x={418} y={90} text-anchor="end" style={T}>d</text><text x={515} y={56} text-anchor="middle" style={T}>L</text>
+      <text x={424} y={90} text-anchor="end" style={T}>d</text><text x={515} y={56} text-anchor="middle" style={T}>L</text>
       <text x={515} y={160} text-anchor="middle" style={{ ...T, fontFamily: 'var(--font-mono)' }}>A = π d²/4</text>
       <text x={515} y={178} text-anchor="middle" style={{ ...T, fontFamily: 'var(--font-mono)' }}>V = A·L</text>
     </svg>
@@ -143,21 +143,21 @@ export function UnitCircle({ angle = 50 }: { angle?: number }) {
       <circle cx={px} cy={py} r={5} style={{ fill: 'var(--ink)' }} />
       <path d={`M${cx + 28},${cy} A28,28 0 0,0 ${cx + 28 * Math.cos(th)},${cy - 28 * Math.sin(th)}`} style={{ ...S, stroke: 'var(--accent)' }} />
       <text x={cx + 32} y={cy - 8} style={{ ...T, fontSize: '12px' }}>θ</text>
-      <text x={px + 6} y={(py + cy) / 2} style={{ ...T, fill: 'var(--el)' }}>sin θ = {Math.sin(th).toFixed(2)}</text>
+      <text x={px + 10} y={(py + cy) / 2} style={{ ...T, fill: 'var(--el)' }}>sin θ = {Math.sin(th).toFixed(2)}</text>
       <text x={(cx + px) / 2} y={cy + 18} text-anchor="middle" style={{ ...T, fill: 'var(--hs)' }}>cos θ = {Math.cos(th).toFixed(2)}</text>
-      <text x={cx + R + 4} y={cy - 4} style={Tm}>1</text><text x={(cx + px) / 2 - 10} y={(cy + py) / 2 - 6} text-anchor="end" style={Tm}>radius 1</text>
+      <text x={cx + R + 4} y={cy - 4} style={Tm}>1</text>
     </svg>
   );
 }
 
 /** Vector with its x and y components. */
 export function VectorComponentsFig({ mag = 50, angle = 30, unit = 'N', name = 'F' }: { mag?: number; angle?: number; unit?: string; name?: string }) {
-  const th = (angle * Math.PI) / 180, k = 4, ox = 60, oy = 210;
+  const th = (angle * Math.PI) / 180, k = 4, ox = 80, oy = 210;
   const ex = ox + mag * Math.cos(th) * k, ey = oy - mag * Math.sin(th) * k;
   return (
-    <svg viewBox="0 0 330 240" width={330} height={240} role="img" aria-label={`Vector ${name} of ${mag} ${unit} at ${angle} degrees above the x-axis, with x-component ${(mag * Math.cos(th)).toFixed(1)} ${unit} and y-component ${(mag * Math.sin(th)).toFixed(1)} ${unit}.`}>
-      <line x1={40} x2={310} y1={oy} y2={oy} style={{ ...S, strokeWidth: 1 }} /><line x1={ox} x2={ox} y1={10} y2={230} style={{ ...S, strokeWidth: 1 }} />
-      <text x={305} y={oy - 6} text-anchor="end" style={Tm}>x</text><text x={ox + 6} y={20} style={Tm}>y</text>
+    <svg viewBox="0 0 350 240" width={350} height={240} role="img" aria-label={`Vector ${name} of ${mag} ${unit} at ${angle} degrees above the x-axis, with x-component ${(mag * Math.cos(th)).toFixed(1)} ${unit} and y-component ${(mag * Math.sin(th)).toFixed(1)} ${unit}.`}>
+      <line x1={50} x2={340} y1={oy} y2={oy} style={{ ...S, strokeWidth: 1 }} /><line x1={ox} x2={ox} y1={10} y2={230} style={{ ...S, strokeWidth: 1 }} />
+      <text x={335} y={oy - 6} text-anchor="end" style={Tm}>x</text><text x={ox + 6} y={20} style={Tm}>y</text>
       <line x1={ex} y1={ey} x2={ex} y2={oy} style={{ stroke: 'var(--muted)', strokeDasharray: '4 3' }} />
       <Arrow x1={ox} y1={oy} x2={ex} y2={oy} color="var(--hs)" />
       <Arrow x1={ox} y1={oy} x2={ox} y2={ey} color="var(--el)" />
@@ -179,9 +179,7 @@ export function SineAnnotated({ amp = 325, f = 50, unit = 'V', showRms = false }
       x={{ min: 0, max: 2 * tms, label: 'time t (ms)' }} y={{ min: -amp * 1.25, max: amp * 1.25, label: `voltage (${unit})` }}
       series={[{ points: sample((t) => amp * Math.sin(2 * Math.PI * f * t / 1000), 0, 2 * tms, 300) }]}
       hlines={[{ y: amp, label: `peak +${amp} ${unit}` }, { y: -amp, label: `−${amp} ${unit}` }, ...(showRms ? [{ y: rms, label: `RMS ${rms.toFixed(0)} ${unit}`, color: 'var(--el)', dash: '8 4' }] : [])]}
-      vlines={[{ x: tms, label: `T = ${tms} ms` }]}>
-      {(sx, sy) => <g><line x1={sx(0)} y1={sy(-amp * 1.12)} x2={sx(tms)} y2={sy(-amp * 1.12)} style={{ stroke: 'var(--ink)', strokeWidth: 1.5 }} /><text x={sx(tms / 2)} y={sy(-amp * 1.12) - 5} text-anchor="middle" style={T}>one period T = 1/f</text></g>}
-    </Plot>
+      vlines={[{ x: tms, label: `one period T = 1/f = ${tms} ms` }]} />
   );
 }
 
@@ -205,7 +203,7 @@ export function RiemannFig({ n = 6 }: { n?: number }) {
   return (
     <Plot title={`Area under v(t) = 1 + 0.5t from 0 to 4 approximated by ${n} rectangles: ${sum.toFixed(2)}`} x={{ min: 0, max: 4.5, label: 'time t (s)' }} y={{ min: 0, max: 3.5, label: 'velocity v (m/s)' }}
       areas={rects.map((r) => ({ points: r, opacity: 0.3 }))} series={[{ points: sample(f, 0, 4.5) }, ...rects.map((r) => ({ points: r, color: 'var(--ink)', width: 1 }))]}>
-      {(sx, sy) => <text x={sx(2)} y={sy(0.6)} text-anchor="middle" style={T}>sum of {n} rectangle areas = {sum.toFixed(2)} m</text>}
+      {(sx, sy) => <text x={sx(0.1)} y={sy(3.25)} style={{ ...T, fontWeight: 700 }}>sum of {n} strip areas = {sum.toFixed(2)} m</text>}
     </Plot>
   );
 }

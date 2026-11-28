@@ -37,9 +37,9 @@ export function VtArea({ v0 = 0, a = 2, t1 = 3 }: { v0?: number; a?: number; t1?
       markers={[{ x: t1, y: v1, label: `(${t1} s, ${v1} m/s)`, anchor: 'end', dy: -10 }]}>
       {(sx, sy) => (
         <g>
-          <text x={sx(t1 * 0.62)} y={sy(v1 * 0.25)} text-anchor="middle" style={{ ...T, fontWeight: 700 }}>area = {x} m</text>
-          <text x={sx(t1 * 0.62)} y={sy(v1 * 0.25) + 16} text-anchor="middle" style={Tm}>= displacement</text>
-          <text x={sx(t1 * 0.25)} y={sy(v0 + a * t1 * 0.25) - 12} style={{ ...T, fill: 'var(--accent)' }}>slope = a = {a} m/s²</text>
+          <text x={sx(t1 * 0.7)} y={sy(Math.max(v0, v1) * 0.14)} text-anchor="middle" style={{ ...T, fontWeight: 700 }}>area = {x} m</text>
+          <text x={sx(t1 * 0.7)} y={sy(Math.max(v0, v1) * 0.14) + 15} text-anchor="middle" style={Tm}>= displacement</text>
+          <text x={sx(t1 * 0.42) - 6} y={sy(v0 + a * t1 * 0.42) - 10} text-anchor="end" style={{ ...T, fill: 'var(--accent)' }}>slope = a = {a} m/s²</text>
         </g>
       )}
     </Plot>
@@ -76,7 +76,7 @@ export function FbdCrate({ angle = 30, labels = true }: { angle?: number; labels
 export function EnergyTransfer({ input = 1000, useful = 850, what = 'electric kettle', usefulLabel = 'heating the water', wasteLabel = 'heating the kettle body and the air' }: { input?: number; useful?: number; what?: string; usefulLabel?: string; wasteLabel?: string }) {
   const W = 560, bw = 440, l = 60, u = (useful / input) * bw;
   return (
-    <svg viewBox={`0 0 ${W} 170`} width={W} height={170} role="img" aria-label={`Energy transfer for an ${what}: ${input} J of electrical energy in; ${useful} J useful (${usefulLabel}); ${input - useful} J dissipated (${wasteLabel}). Efficiency ${((useful / input) * 100).toFixed(0)} percent.`}>
+    <svg viewBox={`0 0 ${W} 180`} width={W} height={180} role="img" aria-label={`Energy transfer for an ${what}: ${input} J of electrical energy in; ${useful} J useful (${usefulLabel}); ${input - useful} J dissipated (${wasteLabel}). Efficiency ${((useful / input) * 100).toFixed(0)} percent.`}>
       <text x={l} y={24} style={{ ...T, fontWeight: 700 }}>{what}: {input} J of electrical energy in</text>
       <rect x={l} y={36} width={bw} height={30} style={{ fill: 'var(--surface-2)', stroke: 'var(--ink)' }} />
       <rect x={l} y={36} width={u} height={30} style={{ fill: 'var(--accent)', fillOpacity: 0.55 }} />
@@ -86,7 +86,8 @@ export function EnergyTransfer({ input = 1000, useful = 850, what = 'electric ke
       <text x={l + u + (bw - u) / 2} y={88} text-anchor="middle" style={T}>{input - useful} J</text>
       <text x={l + u + (bw - u) / 2} y={104} text-anchor="middle" style={Tm}>dissipated</text>
       <text x={l} y={135} style={T}>efficiency = useful ÷ input = {useful}/{input} = {((useful / input) * 100).toFixed(0)} %</text>
-      <text x={l} y={156} style={Tm}>dissipated energy: {wasteLabel}. Energy is conserved; it is the useful share that is less than 100 %.</text>
+      <text x={l} y={154} style={Tm}>dissipated energy: {wasteLabel}.</text>
+      <text x={l} y={168} style={Tm}>Energy is conserved; it is the useful share that is less than 100 %.</text>
     </svg>
   );
 }
@@ -104,10 +105,11 @@ export function IvCurves({ R = 40 }: { R?: number }) {
 /** Stacked x(t), v(t), a(t) for constant acceleration, aligned in time. */
 export function KinematicsStack({ x0 = 0, v0 = 0, a = 2, tmax = 4 }: { x0?: number; v0?: number; a?: number; tmax?: number }) {
   const xs = (t: number) => x0 + v0 * t + 0.5 * a * t * t, vs = (t: number) => v0 + a * t;
-  const xm = Math.max(...[0, tmax].map(xs)) * 1.1 + 1, vm = Math.max(Math.abs(vs(0)), Math.abs(vs(tmax))) * 1.2 + 1;
+  const xsamp = sample(xs, 0, tmax, 100).map((p) => p[1]);
+  const xlo = Math.min(0, ...xsamp), xm = Math.max(...xsamp) * 1.1 + 1, vm = Math.max(Math.abs(vs(0)), Math.abs(vs(tmax))) * 1.2 + 1;
   return (
     <svg viewBox="0 0 520 660" width={520} height={660} role="img" aria-label={`Three aligned graphs for constant acceleration ${a} m/s² starting from x0 = ${x0} m and v0 = ${v0} m/s: position is a parabola, velocity a straight line of slope ${a}, acceleration a horizontal line at ${a}.`}>
-      <g><Plot width={520} height={220} title="position x(t)" x={{ min: 0, max: tmax, label: 'time t (s)' }} y={{ min: Math.min(0, xs(tmax)), max: xm, label: 'x (m)' }} series={[{ points: sample(xs, 0, tmax) }]} /></g>
+      <g><Plot width={520} height={220} title="position x(t)" x={{ min: 0, max: tmax, label: 'time t (s)' }} y={{ min: xlo, max: xm, label: 'x (m)' }} series={[{ points: sample(xs, 0, tmax) }]} /></g>
       <g transform="translate(0,220)"><Plot width={520} height={220} title="velocity v(t) = dx/dt" x={{ min: 0, max: tmax, label: 'time t (s)' }} y={{ min: Math.min(0, -vm), max: vm, label: 'v (m/s)' }} series={[{ points: sample(vs, 0, tmax, 2), color: 'var(--hs)' }]} /></g>
       <g transform="translate(0,440)"><Plot width={520} height={220} title="acceleration a(t) = dv/dt" x={{ min: 0, max: tmax, label: 'time t (s)' }} y={{ min: Math.min(0, a * 1.5), max: Math.max(a * 1.5, 1), label: 'a (m/s²)' }} series={[{ points: [[0, a], [tmax, a]], color: 'var(--el)' }]} /></g>
     </svg>
@@ -157,7 +159,7 @@ export function ProtectionDiagram({ fault = 'none' as 'none' | 'l-case', peBroke
       {/* appliance */}
       <rect x={470} y={45} width={150} height={115} rx={6} style={{ fill: 'var(--surface-2)', stroke: 'var(--ink)', strokeWidth: 3 }} />
       <text x={545} y={36} text-anchor="middle" style={{ ...T, fontWeight: 700 }}>Class I appliance</text>
-      <text x={545} y={152} text-anchor="middle" style={Tm}>metal case</text>
+      <text x={478} y={152} style={Tm}>metal case</text>
       <rect x={500} y={85} width={60} height={20} style={{ fill: 'var(--surface)', stroke: 'var(--ink)' }} />
       <text x={530} y={99} text-anchor="middle" style={Tm}>heater</text>
       <line x1={470} y1={70} x2={500} y2={95} style={S} /><line x1={470} y1={130} x2={500} y2={95} style={S} />
@@ -167,8 +169,8 @@ export function ProtectionDiagram({ fault = 'none' as 'none' | 'l-case', peBroke
       <line x1={50} y1={210} x2={50} y2={260} style={{ ...S, stroke: 'var(--ok)' }} />
       <line x1={30} y1={260} x2={70} y2={260} style={{ ...S, stroke: 'var(--ok)' }} /><line x1={36} y1={268} x2={64} y2={268} style={{ ...S, stroke: 'var(--ok)' }} /><line x1={42} y1={276} x2={58} y2={276} style={{ ...S, stroke: 'var(--ok)' }} />
       <text x={78} y={268} style={Tm}>main earthing terminal and earth</text>
-      <text x={10} y={310} style={Tm}>Conceptual only — not a wiring diagram. Real arrangements depend on the earthing system (TN-C-S, TT …) and Bulgarian rules.</text>
-      <text x={10} y={325} style={Tm}>PE drawn dashed green (real PE insulation is green-and-yellow).</text>
+      <text x={10} y={300} style={Tm}>Conceptual only — not a wiring diagram. Real arrangements depend on the earthing</text>
+      <text x={10} y={314} style={Tm}>system (TN-C-S, TT …) and on Bulgarian rules. PE drawn dashed green (real PE is green-and-yellow).</text>
     </svg>
   );
 }

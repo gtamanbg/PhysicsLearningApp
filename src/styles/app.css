@@ -288,3 +288,12 @@ textarea { width: 100%; min-height: 110px; padding: 8px 10px; border: 1px solid 
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 :root[data-motion="reduce"] * { animation: none !important; transition: none !important; }
+
+/* every generated SVG scales down to its container; the viewBox keeps proportions */
+svg.plot, .lab svg, .figure-body svg, .example svg { max-width: 100%; height: auto; }
+.lab-body > .stack { min-width: 0; }
+
+.lab-wide .lab-body { grid-template-columns: minmax(0, 1fr); }
+.lab-wide .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px 18px; align-items: start; }
+/* KaTeX draws radicals and some delimiters with internal SVGs that must keep KaTeX's own sizing */
+.lab .katex svg, .figure-body .katex svg, .example .katex svg { max-width: none; height: inherit; }

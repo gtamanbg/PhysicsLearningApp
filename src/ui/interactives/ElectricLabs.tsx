@@ -66,7 +66,7 @@ export function CircuitLab({ config: initial = 'series2' }: { config?: string })
     ? { q: 'in the parallel circuit, R2 breaks open. What happens to the current through R1?', ans: 'same', opts: [{ value: 'up', label: 'It increases' }, { value: 'same', label: 'It stays the same' }, { value: 'zero', label: 'It drops to zero' }], ex: 'R1 still has the full source voltage across it, so $I_1 = V/R_1$ is unchanged. Only the total current falls. Set R2 to “open” and compare.' }
     : { q: 'in the series circuit, R2 breaks open. What does a voltmeter across R2 read?', ans: 'full', opts: [{ value: 'zero', label: '0 V, because no current flows' }, { value: 'full', label: 'The full source voltage' }, { value: 'half', label: 'Half the source voltage' }], ex: 'No current flows, so R1 drops no voltage ($V = IR = 0$). The whole source voltage appears across the gap at R2. This is why an open fault can show a “surprising” full voltage. Set R2 to “open” and look.' };
   return (
-    <Lab title="Series and parallel circuit lab (simulated meters)" onReset={reset}
+    <Lab wide title="Series and parallel circuit lab (simulated meters)" onReset={reset}
       assumptions={['Supports ONLY these fixed configurations: one, two or three resistors in series, in parallel, and R1 + (R2 ∥ R3). It is not a general circuit simulator.', 'Ideal DC source and wires; ideal meters (ammeter 0 Ω, voltmeter ∞) unless a meter mistake is chosen.', 'Faults: “open” = broken (∞ Ω), “short” = bypassed (0 Ω). A short across the ideal source makes the model fail (infinite current); real circuits are limited by the source and protective devices.', 'Simulation only — never test for faults on energised installations.']}>
       <div class="lab-body">
         <div class="controls">
@@ -199,7 +199,7 @@ export function ProtectionLab() {
   const rcdAns = r.rcd === 'trip' ? 'yes' : 'no';
   const mA = (i: number) => (i < 1 ? `${(i * 1000).toFixed(0)} mA` : `${dnum(i)} A`);
   return (
-    <Lab title="Protective devices: simulated fault scenarios" onReset={reset}
+    <Lab wide title="Protective devices: simulated fault scenarios" onReset={reset}
       assumptions={['ONE single-phase final circuit (230 V, 50 Hz) in a TN-type system with a separate protective conductor, feeding one Class I appliance. Values are illustrative round numbers.', 'MCB: type B, 16 A (thermal trip above about 1.45 × In, instantaneous at 5 × In and above). RCD: 30 mA general type (must trip at 30 mA; must not trip below 15 mA; the model treats the band between as “no trip”).', 'Body + contact resistance assumed 1500 Ω. Real values vary widely with path, moisture and contact area. The numbers are for comparison only.', 'This is a conceptual model, not a design or verification tool, and not instruction for real work. Never create faults or touch conductors on real installations.']}>
       <div class="lab-body">
         <div class="controls">
@@ -207,12 +207,12 @@ export function ProtectionLab() {
           <label class="small" style={{ display: 'flex', gap: '8px' }}><input type="checkbox" checked={rcd} onChange={() => { setRcd(!rcd); setRevealed(false); }} /> RCD (30 mA) installed</label>
           <label class="small" style={{ display: 'flex', gap: '8px' }}><input type="checkbox" checked={pe} onChange={() => { setPe(!pe); setRevealed(false); }} /> Protective conductor (PE) intact</label>
           {fault === 'l-case' && <label class="small" style={{ display: 'flex', gap: '8px' }}><input type="checkbox" checked={person} onChange={() => { setPerson(!person); setRevealed(false); }} /> A person is touching the case</label>}
-          <Readout items={[{ label: 'line current', value: mA(r.iLine) }, { label: 'neutral current', value: mA(r.iNeutral) }, { label: 'PE current', value: mA(r.iPE) }, { label: 'residual (L − N)', value: mA(r.residual) }, { label: 'through a person', value: r.iBody ? mA(r.iBody) : '0' }, { label: 'case voltage', value: r.touchVoltage ? `≈${dnum(r.touchVoltage)} V` : '0 V' }]} />
         </div>
         <div class="stack">
           <Predict key={`${fault}-${rcd}-${pe}-${person}`} id={`pl-${fault}`} question={`in this scenario (${SCENARIOS.find((s) => s.value === fault)!.label.toLowerCase()}${rcd ? '' : ', no RCD'}${pe ? '' : ', PE broken'}), will the RCD trip?`}
             options={[{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }]} answer={rcd ? rcdAns : 'no'} explain={rcd ? `${r.rcd === 'trip' ? 'Yes' : 'No'}: the residual current is ${mA(r.residual)}${r.rcd === 'trip' ? ', at or above 30 mA' : ', below the RCD’s operating level'}.` : 'No RCD is installed, so nothing can respond to residual current.'} revealed={revealed} onReveal={() => setRevealed(true)} />
           <div class="figure-body"><ProtectionDiagram fault={fault === 'l-case' ? 'l-case' : 'none'} peBroken={!pe} /></div>
+          {revealed && <Readout items={[{ label: 'line current', value: mA(r.iLine) }, { label: 'neutral current', value: mA(r.iNeutral) }, { label: 'PE current', value: mA(r.iPE) }, { label: 'residual (L − N)', value: mA(r.residual) }, { label: 'through a person', value: r.iBody ? mA(r.iBody) : '0' }, { label: 'case voltage', value: r.touchVoltage ? `≈${dnum(r.touchVoltage)} V` : '0 V' }]} />}
           {revealed && (
             <div class={`notice ${r.hazard === 'none' ? 'ok' : r.hazard === 'fire' ? 'warn' : 'bad'}`} role="status">
               <strong>{r.outcome}</strong>

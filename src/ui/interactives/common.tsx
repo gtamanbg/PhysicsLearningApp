@@ -2,9 +2,9 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { Inline } from '../components/Markup';
 
-export function Lab({ title, onReset, children, assumptions, extraHead }: { title: string; onReset: () => void; children: ComponentChildren; assumptions: string[]; extraHead?: ComponentChildren }) {
+export function Lab({ title, onReset, children, assumptions, extraHead, wide }: { title: string; onReset: () => void; children: ComponentChildren; assumptions: string[]; extraHead?: ComponentChildren; wide?: boolean }) {
   return (
-    <section class="lab" aria-label={`Interactive: ${title}`}>
+    <section class={`lab${wide ? ' lab-wide' : ''}`} aria-label={`Interactive: ${title}`}>
       <header>
         <strong>{title}</strong>
         <div class="btn-row">

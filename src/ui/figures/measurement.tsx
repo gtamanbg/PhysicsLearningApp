@@ -87,7 +87,7 @@ export function PowersScale() {
       {items.map((it, i) => (
         <g key={it.t}>
           <circle cx={sx(it.e)} cy={60} r={4} style={{ fill: 'var(--accent)' }} />
-          <text x={sx(it.e)} y={i % 2 ? 44 : 30} text-anchor="middle" style={{ ...fillInk, fontSize: '11px' }}>{it.t}</text>
+          <text x={sx(it.e)} y={i % 2 ? 44 : 30} text-anchor={i === 0 ? 'start' : i === items.length - 1 ? 'end' : 'middle'} style={{ ...fillInk, fontSize: '11px' }}>{it.t}</text>
         </g>
       ))}
       <text x={W / 2} y={112} text-anchor="middle" style={{ ...muted, fontSize: '11px' }}>each tick is ×10 — equal steps are equal ratios</text>
