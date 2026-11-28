@@ -38,8 +38,8 @@ export function KirchhoffLab() {
             <Dot x={230} y={40} /><Dot x={230} y={230} />
             <text x={236} y={30} style={{ fill: 'var(--accent)', fontWeight: 700, fontSize: '13px' }}>A: {dnum(n.VA)} V</text><text x={236} y={250} style={{ fill: 'var(--accent)', fontWeight: 700, fontSize: '13px' }}>B: 0 V</text>
             {arrow(60, n.I1, true)}{arrow(230, n.I2, true)}{arrow(400, n.I3, false)}
-            <text x={8} y={134} style={{ fill: 'var(--accent)', fontSize: '12px' }}>{dnum(Math.abs(n.I1))} A</text>
-            <text x={178} y={134} style={{ fill: 'var(--accent)', fontSize: '12px' }}>{dnum(Math.abs(n.I2))} A</text>
+            <text x={34} y={134} text-anchor="end" style={{ fill: 'var(--accent)', fontSize: '12px' }}>{dnum(Math.abs(n.I1))} A</text>
+            <text x={204} y={134} text-anchor="end" style={{ fill: 'var(--accent)', fontSize: '12px' }}>{dnum(Math.abs(n.I2))} A</text>
             <text x={420} y={200} style={{ fill: 'var(--accent)', fontSize: '12px' }}>{dnum(Math.abs(n.I3))} A</text>
           </Svg>
           <Readout items={[{ label: 'I₁ (assumed ↑)', value: `${dnum(n.I1)} A` }, { label: 'I₂ (assumed ↑)', value: `${dnum(n.I2)} A` }, { label: 'I₃ (assumed ↓)', value: `${dnum(n.I3)} A` }, { label: 'source 1', value: role(n.P1) }, { label: 'source 2', value: role(n.P2) }]} />

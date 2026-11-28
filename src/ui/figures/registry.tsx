@@ -4,6 +4,7 @@ import { BalanceFig, FractionBars, GeometryShapes, NumberLine, ProportionGraphs,
 import { EnergyTransfer, FbdCrate, IvCurves, KinematicsStack, ProtectionDiagram, SpringWork, VtArea, XtWalk } from './physics';
 import { CircuitLegend, SimpleCircuit, TwoResistors } from './circuits';
 import { ClampMeter, MeterInternals } from './instruments';
+import { ResistivityScale, WireGeometry } from './conductors';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -46,6 +47,8 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'conductor-colours': ConductorColours,
   'node-circuit': NodeCircuit,
   'two-source-circuit': TwoSourceCircuit,
+  'resistivity-scale': ResistivityScale,
+  'wire-geometry': WireGeometry,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

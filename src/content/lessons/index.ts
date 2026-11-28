@@ -8,10 +8,11 @@ import { colCalculusMotion, colVariableForceWork } from './college';
 import { elCircuitDiagrams } from './el-diagrams';
 import { elInstruments } from './el-instruments';
 import { elKirchhoff } from './el-kirchhoff';
+import { elConductorsInsulators, elConductorResistance } from './el-conductors';
 
 /** Delivered physics lessons, in curriculum order. */
 export const LESSONS: Lesson[] = [
   hsMeasurement, hsSpeedGraphs, hsAcceleration, hsForces, hsWorkEnergyPower, hsElectricalQuantities,
-  elOhmsLaw, elSeriesParallel, elKirchhoff, elCircuitDiagrams, elInstruments, elAcRms, elProtection,
+  elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elKirchhoff, elCircuitDiagrams, elInstruments, elAcRms, elProtection,
   colCalculusMotion, colVariableForceWork,
 ];

@@ -132,8 +132,6 @@ export const PLANNED: PlannedNode[] = [
   P('hs-nuclear', 'hs', 'hs-m11', 'Radioactivity and nuclear energy', 'Decay, half-life, fission and fusion — conceptual, no practical activities.', ['hs-atoms', 'math-exp-log']),
   P('hs-quantum-intro', 'hs', 'hs-m11', 'Introducing quantum ideas (extension)', 'Photons and the photoelectric effect, qualitatively.', ['hs-atoms'], [], { optional: true }),
   // Track B
-  P('el-conductors-insulators', 'el', 'el-m1', 'Conductors, insulators and temperature effects', 'Resistivity of materials, why copper, how resistance changes with temperature, insulation as a material property.', ['el-ohms-law-power']),
-  P('el-conductor-resistance', 'el', 'el-m1', 'Conductor resistance and illustrative voltage drop', 'R = ρL/A, cross-sectional area in mm², illustrative voltage-drop arithmetic — explicitly NOT a cable-selection procedure.', ['el-conductors-insulators', 'math-geometry']),
   P('el-power-efficiency', 'el', 'el-m2', 'Power, efficiency and heating', 'Joule heating, efficiency of devices, energy costs.', ['el-ohms-law-power']),
   P('el-capacitance', 'el', 'el-m3', 'Capacitance', 'Storing charge and energy; capacitor safety (stored energy).', ['el-series-parallel'], ['math-exp-log']),
   P('el-magnetism-induction', 'el', 'el-m3', 'Magnetism and induction for electricians', 'Fields of currents, electromagnets, Faraday’s law qualitatively.', ['el-ohms-law-power']),
