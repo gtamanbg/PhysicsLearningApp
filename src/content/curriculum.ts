@@ -149,7 +149,6 @@ export const PLANNED: PlannedNode[] = [
   P('el-ev-storage-res', 'el', 'el-m7', 'EV charging, batteries and small renewable systems', 'Energy, power and efficiency of chargers, battery storage and photovoltaics; stored-energy hazards (ДОС 071302, РУ 4.5).', ['el-power-efficiency', 'el-capacitance']),
   P('el-earthing-systems', 'el', 'el-m6', 'Earthing systems (conceptual)', 'TN-C, TN-C-S, TN-S and TT systems and how they change fault paths.', ['el-protection']),
   P('el-nameplates', 'el', 'el-m6', 'Device nameplates and ratings', 'Reading rated voltage, current, power, IP and protection-class markings.', ['el-ohms-law-power', 'el-ac-rms']),
-  P('el-fault-finding', 'el', 'el-m6', 'Simulated fault scenarios', 'Reasoning from symptoms to causes in simulated circuits.', ['el-protection', 'el-series-parallel']),
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
   // Track C
   P('col-dimensional-analysis', 'col', 'col-m1', 'Dimensional analysis and estimation', 'Checking and guessing relationships from units; Fermi estimates.', ['hs-measurement']),

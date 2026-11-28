@@ -141,6 +141,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   T('voltage-drop', 'voltage drop (in a cable)', 'пад на напрежение', 'Part of the supply voltage lost across the resistance of the conductors, ΔV = I·R_loop.', { where: ['el-conductor-resistance'] }),
   T('loop-resistance', 'loop resistance (of a circuit’s conductors)', 'съпротивление на контура (на проводниците)', 'Total resistance of the conductors the current flows out and back through; for a two-wire circuit 2ρL/A.', { where: ['el-conductor-resistance'] }),
   T('current-carrying-capacity', 'current-carrying capacity', 'допустимо токово натоварване', 'Largest continuous current a cable can carry without exceeding its permitted temperature; depends on installation conditions and is taken from normative tables.', { where: ['el-conductor-resistance'] }),
+  T('high-resistance-joint', 'high-resistance joint', 'лош контакт (връзка с повишено съпротивление)', 'A connection (loose, corroded or damaged) with abnormal resistance; it drops voltage and heats at I²R while current flows.', { where: ['el-fault-finding'] }),
+  T('half-split-method', 'half-split method', 'метод на последователното разполовяване', 'Fault-finding strategy: test at a point that divides the remaining possibilities roughly in half, then repeat on the half that contains the fault.', { where: ['el-fault-finding'] }),
   // maths
   T('ratio', 'ratio', 'отношение', 'A comparison of two quantities by division.', { where: ['math-fractions-ratios'] }),
   T('percentage', 'percentage', 'процент', 'A ratio expressed per hundred.', { where: ['math-fractions-ratios'] }),

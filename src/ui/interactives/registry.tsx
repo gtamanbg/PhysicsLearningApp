@@ -6,6 +6,7 @@ import { AccumulationLab, TangentLab } from './CalculusLabs';
 import { MeterLoadingLab } from './InstrumentLabs';
 import { KirchhoffLab } from './KirchhoffLab';
 import { ResistanceTemperatureLab, VoltageDropLab } from './ConductorLabs';
+import { FaultFinderLab } from './FaultFinderLab';
 
 /**
  * Interactive registry: content refers to interactives by id. The validator
@@ -29,4 +30,5 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'kirchhoff-lab': KirchhoffLab,
   'resistance-temperature-lab': ResistanceTemperatureLab,
   'voltage-drop-lab': VoltageDropLab,
+  'fault-finder-lab': FaultFinderLab,
 };

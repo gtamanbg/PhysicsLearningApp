@@ -5,6 +5,7 @@ import { EnergyTransfer, FbdCrate, IvCurves, KinematicsStack, ProtectionDiagram,
 import { CircuitLegend, SimpleCircuit, TwoResistors } from './circuits';
 import { ClampMeter, MeterInternals } from './instruments';
 import { ResistivityScale, WireGeometry } from './conductors';
+import { FaultBoard } from './faults';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -49,6 +50,7 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'two-source-circuit': TwoSourceCircuit,
   'resistivity-scale': ResistivityScale,
   'wire-geometry': WireGeometry,
+  'fault-board': FaultBoard,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

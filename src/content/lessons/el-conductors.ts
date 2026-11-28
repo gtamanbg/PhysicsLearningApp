@@ -29,7 +29,7 @@ export const elConductorsInsulators: Lesson = {
     question: 'A filament lamp draws about 0.26 A when it is glowing. Why can the current at the instant you switch it on be more than ten times larger?',
     body: [
       r`The {l:el-ohms-law-power|Ohm’s law lesson} treated resistance as fixed and introduced $R = \rho L/A$. Two facts were set aside there. Materials differ enormously: copper and PVC are ten-to-the-twenty-odd times apart, which is what makes a cable possible at all. And the resistance of a metal changes with temperature, sometimes dramatically.`,
-      r`The electrician standard lists the properties and uses of conductor, insulating and semiconductor materials among the basic knowledge (ДОС 071302, ЕРУ 3). This lesson explains the physics behind those properties.`,
+      r`In the electrician standard this supports the outcomes on basic electrical quantities and laws (ДОС 071302, РУ 3.1) and on conductor calculations (РУ 12.1). It explains the physics behind the materials an electrician works with every day.`,
     ],
   },
   sections: [
@@ -166,7 +166,7 @@ export const elConductorsInsulators: Lesson = {
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 20 “Electric Current, Resistance, and Ohm’s Law”, section 20.3 “Resistance and Resistivity” (resistivity and temperature-coefficient tables; temperature variation)', usedFor: 'Resistivity values, α values, the linear temperature model, the filament example idea.' },
     { source: 'osx-up2', locator: 'Chapter 9 “Current and Resistance”, section 9.3 “Resistivity and Resistance”', usedFor: 'Microscopic picture of conduction and temperature dependence.' },
-    { source: 'bg-dos-071302', locator: 'Section 3.2, ЕРУ 3 (материали в електротехниката)', usedFor: 'Scope: conductor, insulating and semiconductor materials.' },
+    { source: 'bg-dos-071302', locator: 'Section 3.2, ЕРУ 3 (РУ 3.1) and ЕРУ 12 (РУ 12.1)', usedFor: 'Scope: resistance among the basic quantities; conductor calculations.' },
   ],
   glossary: ['resistivity', 'conductor', 'insulator', 'semiconductor', 'temperature-coefficient', 'thermistor', 'insulation-resistance', 'leakage-current', 'dielectric-strength'],
   formulas: ['f-resistivity', 'f-resistance-temperature'],
