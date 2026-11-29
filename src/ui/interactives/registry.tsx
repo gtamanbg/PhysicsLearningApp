@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { OrbitLab, RollingLab, ShmEnergyLab, SkaterLab, StandingWaveLab } from './RotationLabs';
 import { BankedCurveLab, DragLab, EnergyDiagramLab, InclinePulleyLab } from './DynamicsLabs';
 import { DotCrossLab } from './VectorLab3D';
 import { ConversionExplorer } from './ConversionExplorer';
@@ -86,4 +87,9 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'drag-lab': DragLab,
   'banked-curve-lab': BankedCurveLab,
   'energy-diagram-lab': EnergyDiagramLab,
+  'rolling-lab': RollingLab,
+  'skater-lab': SkaterLab,
+  'orbit-lab': OrbitLab,
+  'shm-energy-lab': ShmEnergyLab,
+  'standing-wave-lab': StandingWaveLab,
 };

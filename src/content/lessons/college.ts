@@ -159,7 +159,7 @@ export const colCalculusMotion: Lesson = {
     { id: 'hs-acceleration', relation: 'foundation', note: 'The school-level version with straight-line graphs.' },
     { id: 'hs-speed-graphs', relation: 'foundation', note: 'Velocity as slope of the x–t graph.' },
     { id: 'col-projectiles', relation: 'extension', note: 'The same method applied to each component in two dimensions.' },
-    { id: 'col-shm', relation: 'extension', note: 'Planned: when a depends on x, the result is a differential equation (oscillations).' },
+    { id: 'col-shm', relation: 'extension', note: 'When a depends on x, the result is a differential equation (oscillations).' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 3 “Motion Along a Straight Line”, sections 3.2 “Instantaneous Velocity and Speed”, 3.3 “Average and Instantaneous Acceleration” and 3.6 “Finding Velocity and Displacement from Acceleration”', usedFor: 'Calculus definitions; integration of acceleration with initial conditions.' },

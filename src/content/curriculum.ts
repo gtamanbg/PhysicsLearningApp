@@ -101,12 +101,6 @@ export const PLANNED: PlannedNode[] = [
   // Track B
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
   // Track C
-  P('col-rotation', 'col', 'col-m5', 'Rotational kinematics', 'Angular quantities, radians, rolling.', ['col-calculus-motion', 'math-trig']),
-  P('col-torque', 'col', 'col-m5', 'Torque and moment of inertia', 'Rotational form of Newton’s second law.', ['col-rotation', 'col-newton-models']),
-  P('col-angular-momentum', 'col', 'col-m5', 'Angular momentum', 'Conservation of angular momentum.', ['col-torque']),
-  P('col-gravitation', 'col', 'col-m6', 'Gravitation and orbits', 'Inverse-square law, gravitational potential energy, circular orbits.', ['col-circular-dynamics', 'col-potential-energy']),
-  P('col-shm', 'col', 'col-m7', 'Simple harmonic motion', 'The oscillator differential equation and its sine solution.', ['col-potential-energy', 'math-diff-eq', 'math-sine']),
-  P('col-waves', 'col', 'col-m7', 'Mechanical waves', 'Wave functions, speed on a string, superposition.', ['col-shm']),
   P('col-first-law', 'col', 'col-m8', 'First law of thermodynamics', 'Work in gas processes as an integral; internal energy.', ['math-integrals', 'hs-gases']),
   P('col-kinetic-theory', 'col', 'col-m8', 'Kinetic theory of gases', 'Pressure and temperature from molecular motion.', ['col-first-law']),
   P('col-second-law', 'col', 'col-m8', 'Second law and entropy', 'Heat engines, efficiency limits, entropy.', ['col-first-law', 'math-exp-log']),
@@ -138,6 +132,6 @@ export const ROUTES: Route[] = [
   {
     id: 'route-college', title: 'Calculus-based college path',
     summary: 'For revisiting mechanics with derivatives and integrals. Assumes the school motion and energy lessons (or equivalent knowledge).',
-    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-forces', 'col-newton-models', 'math-diff-eq', 'col-friction-drag', 'col-circular-dynamics', 'hs-work-energy-power', 'col-variable-force-work', 'col-potential-energy', 'col-momentum-collisions'],
+    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-trig', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-forces', 'col-newton-models', 'math-diff-eq', 'col-friction-drag', 'col-circular-dynamics', 'hs-work-energy-power', 'col-variable-force-work', 'col-potential-energy', 'col-momentum-collisions', 'col-rotation', 'col-torque', 'col-angular-momentum', 'col-gravitation', 'math-sine', 'col-shm', 'col-waves'],
   },
 ];

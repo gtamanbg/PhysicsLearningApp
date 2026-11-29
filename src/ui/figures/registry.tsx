@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { GravityWell, InertiaShapes, RadianFig, ShmCircle, TorqueFig, TravellingWave } from './col3';
 import { BankedCurveFig, Collision2DFig, DragCurves, EnergyDiagramFig, ImpulseFig, InclinePulleyFig } from './col2';
 import { DotProjection, PowerLawPlot, RangeVsAngle, RelativeVelocityFig, Vector3D } from './col1';
 import { AreaScale, PowersScale, PrefixLadder, RulerReading } from './measurement';
@@ -139,4 +140,10 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'energy-diagram': EnergyDiagramFig,
   'impulse-graph': ImpulseFig,
   'collision-2d': Collision2DFig,
+  'radian': RadianFig,
+  'inertia-shapes': InertiaShapes,
+  'torque': TorqueFig,
+  'gravity-well': GravityWell,
+  'shm-circle': ShmCircle,
+  'travelling-wave': TravellingWave,
 };

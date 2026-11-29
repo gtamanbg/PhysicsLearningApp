@@ -161,7 +161,7 @@ export const colNewtonModels: Lesson = {
   connections: [
     { id: 'hs-forces', relation: 'foundation', note: 'Newton’s laws and free-body diagrams for one body.' },
     { id: 'col-friction-drag', relation: 'extension', note: 'Friction and speed-dependent drag in the same framework.' },
-    { id: 'col-torque', relation: 'extension', note: 'Planned: pulleys with mass need rotational dynamics.' },
+    { id: 'col-torque', relation: 'extension', note: 'Pulleys with mass need rotational dynamics.' },
     { id: 'math-simultaneous', relation: 'foundation', note: 'Solving the coupled equations.' },
   ],
   sources: [
@@ -492,8 +492,8 @@ export const colCircularDynamics: Lesson = {
   },
   connections: [
     { id: 'hs-circular-motion', relation: 'foundation', note: 'Centripetal acceleration and force.' },
-    { id: 'col-gravitation', relation: 'extension', note: 'Planned: orbits as circular motion under gravity.' },
-    { id: 'col-rotation', relation: 'extension', note: 'Planned: angular quantities for rotating bodies.' },
+    { id: 'col-gravitation', relation: 'extension', note: 'Orbits as circular motion under gravity.' },
+    { id: 'col-rotation', relation: 'extension', note: 'Angular quantities for rotating bodies.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 4 “Motion in Two and Three Dimensions”, section 4.4 “Uniform and Nonuniform Circular Motion”; Chapter 6 “Applications of Newton’s Laws”, section 6.3 “Centripetal Force”', usedFor: 'Centripetal acceleration by differentiation, banked curves, vertical circles.' },
@@ -650,8 +650,8 @@ export const colPotentialEnergy: Lesson = {
   connections: [
     { id: 'col-variable-force-work', relation: 'foundation', note: 'Work as an integral of force.' },
     { id: 'hs-energy-conservation', relation: 'foundation', note: 'Energy conservation with mgh and ½mv².' },
-    { id: 'col-gravitation', relation: 'extension', note: 'Planned: gravitational potential energy −GMm/r.' },
-    { id: 'col-shm', relation: 'extension', note: 'Planned: small oscillations about a stable minimum.' },
+    { id: 'col-gravitation', relation: 'extension', note: 'Gravitational potential energy −GMm/r.' },
+    { id: 'col-shm', relation: 'extension', note: 'Small oscillations about a stable minimum.' },
     { id: 'col-potential', relation: 'parallel', note: 'Planned: electric potential, the same idea per unit charge.' },
   ],
   sources: [
@@ -821,7 +821,7 @@ export const colMomentumCollisions: Lesson = {
   },
   connections: [
     { id: 'hs-momentum', relation: 'foundation', note: 'Momentum, average impulse, 1D conservation.' },
-    { id: 'col-angular-momentum', relation: 'extension', note: 'Planned: the rotational analogue.' },
+    { id: 'col-angular-momentum', relation: 'extension', note: 'The rotational analogue.' },
     { id: 'col-kinetic-theory', relation: 'application', note: 'Planned: gas pressure from molecular impulses.' },
     { id: 'math-integrals', relation: 'foundation', note: 'Impulse as an integral.' },
   ],

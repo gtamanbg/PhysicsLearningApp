@@ -1,4 +1,5 @@
 import type { Lesson } from '../types';
+import { colRotation, colTorque, colAngularMomentum, colGravitation, colShm, colWaves } from './col-rotation-waves';
 import { colNewtonModels, colFrictionDrag, colCircularDynamics, colPotentialEnergy, colMomentumCollisions } from './col-dynamics';
 import { colDimensionalAnalysis, colVectors, colProjectiles, colRelativeMotion } from './col-tools-kinematics';
 import { hsMeasurement } from './hs-measurement';
@@ -35,5 +36,5 @@ import { hsUncertainty, hsDensity, hsScalarsVectors, hsFreeFall, hsProjectiles }
 export const LESSONS: Lesson[] = [
   hsMeasurement, hsUncertainty, hsDensity, hsScalarsVectors, hsSpeedGraphs, hsAcceleration, hsFreeFall, hsProjectiles, hsForces, hsFriction, hsEquilibrium, hsGravitation, hsCircularMotion, hsWorkEnergyPower, hsEnergyConservation, hsMomentum, hsSimpleMachines, hsPressure, hsFluidPressure, hsBuoyancy, hsTemperatureHeat, hsHeatTransfer, hsGases, hsThermodynamicsIntro, hsOscillations, hsWaves, hsSound, hsChargeField, hsElectricalQuantities, hsSimpleCircuits, hsHouseholdEnergy, hsMagnetism, hsInduction, hsLightReflection, hsRefraction, hsLenses, hsAtoms, hsNuclear, hsQuantumIntro,
   elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elPowerEfficiency, elLoadEstimation, elKirchhoff, elCircuitDiagrams, elInstruments, elMagnetismInduction, elInductance, elCapacitance, elAcRms, elImpedance, elPowerFactor, elPhasors, elTransformers, elEnergySystem, elSinglePhase, elThreePhase, elGeneratorsMotors, elProtection, elEarthingSystems, elFaultFinding, elNameplates, elAutomationBasics, elEvStorageRes,
-  colCalculusMotion, colDimensionalAnalysis, colVectors, colProjectiles, colRelativeMotion, colNewtonModels, colFrictionDrag, colCircularDynamics, colVariableForceWork, colPotentialEnergy, colMomentumCollisions,
+  colCalculusMotion, colDimensionalAnalysis, colVectors, colProjectiles, colRelativeMotion, colNewtonModels, colFrictionDrag, colCircularDynamics, colVariableForceWork, colPotentialEnergy, colMomentumCollisions, colRotation, colTorque, colAngularMomentum, colGravitation, colShm, colWaves,
 ];

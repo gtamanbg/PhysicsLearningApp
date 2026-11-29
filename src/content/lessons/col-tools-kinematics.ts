@@ -165,7 +165,7 @@ export const colDimensionalAnalysis: Lesson = {
   connections: [
     { id: 'hs-measurement', relation: 'foundation', note: 'Units and dimensional consistency.' },
     { id: 'hs-uncertainty', relation: 'foundation', note: 'Order-of-magnitude estimates.' },
-    { id: 'col-waves', relation: 'application', note: 'Planned: the string-wave speed √(F_T/μ) derived from Newton’s laws.' },
+    { id: 'col-waves', relation: 'application', note: 'The string-wave speed √(F_T/μ) derived from Newton’s laws.' },
     { id: 'math-exp-log', relation: 'foundation', note: 'Log–log plots.' },
   ],
   sources: [
@@ -342,7 +342,7 @@ export const colVectors: Lesson = {
   connections: [
     { id: 'math-vectors', relation: 'foundation', note: 'Two-dimensional components.' },
     { id: 'col-projectiles', relation: 'application', note: 'Position, velocity and acceleration as vectors.' },
-    { id: 'col-torque', relation: 'application', note: 'Planned: torque as a cross product.' },
+    { id: 'col-torque', relation: 'application', note: 'Torque as a cross product.' },
     { id: 'col-magnetic-force', relation: 'application', note: 'Planned: F = qv × B.' },
     { id: 'col-variable-force-work', relation: 'parallel', note: 'Work as a dot product, generalised to an integral along a path.' },
   ],

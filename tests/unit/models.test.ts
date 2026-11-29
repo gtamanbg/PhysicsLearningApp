@@ -852,3 +852,49 @@ describe('college dynamics', () => {
     expect(m.centreOfMass([2, 3], [0, 5])).toBeCloseTo(3, 12);
   });
 });
+
+describe('college rotation, gravitation, oscillations and waves', () => {
+  it('rotation and rolling', async () => {
+    const m = await import('../../src/models/col3');
+    const s = m.rollDown(0.4, 20, 2);
+    expect(s.a).toBeCloseTo(2.3966, 3);
+    expect(s.v).toBeCloseTo(3.0961, 3);
+    expect(s.t).toBeCloseTo(1.2919, 3);
+    expect(m.pointMassesI([2, 3], [0.5, 0.2])).toBeCloseTo(0.62, 12);
+    expect(m.parallelAxis(m.rodCentreI(1.2, 0.9), 1.2, 0.45)).toBeCloseTo(0.324, 12);
+    const at = m.atwoodPulley(3, 5, 0.01, 0.1);
+    expect(at.a).toBeCloseTo(2.18, 3);
+    expect(at.T2 - at.T1).toBeCloseTo((0.01 * at.a) / 0.01, 9);
+    const sk = m.skater(4, 2 * Math.PI, 1.6);
+    expect(sk.w2 / (2 * Math.PI)).toBeCloseTo(2.5, 12);
+    expect(sk.K2 / sk.K1).toBeCloseTo(2.5, 12);
+  });
+  it('gravitation and orbits', async () => {
+    const m = await import('../../src/models/col3');
+    expect(m.escapeSpeed(5.97e24, 6.37e6)).toBeCloseTo(11185, -1);
+    expect(m.orbitalPeriod(1.2742e7)).toBeCloseTo(14318, -1);
+    const r0 = 6.771e6, vc = Math.sqrt((6.674e-11 * 5.97e24) / r0);
+    const circ = m.orbitFrom(r0, vc);
+    expect(circ.e).toBeCloseTo(0, 6);
+    expect(circ.T / 60).toBeCloseTo(92.4, 0);
+    expect(m.orbitFrom(r0, Math.SQRT2 * vc * 1.001).bound).toBe(false);
+    const ell = m.orbitFrom(r0, 1.2 * vc);
+    expect(ell.bound).toBe(true);
+    expect(ell.rPeri).toBeCloseTo(r0, -1);
+    // numeric integration conserves the apoapsis distance to within 0.5 %
+    const path = m.orbitPath(r0, 1.2 * vc, ell.T, 5.97e24, 20000);
+    const rmax = Math.max(...path.map(([x, y]) => Math.hypot(x, y)));
+    expect(Math.abs(rmax - ell.rApo) / ell.rApo).toBeLessThan(0.005);
+  });
+  it('SHM and waves', async () => {
+    const m = await import('../../src/models/col3');
+    const s = m.shmMotion(0.5, 20, 0.1);
+    expect(s.T).toBeCloseTo(0.99346, 4);
+    expect(s.K(s.T / 4) + s.U(s.T / 4)).toBeCloseTo(0.1, 9);
+    const d = m.shmMotion(0.5, 20, 0.1, 0.5);
+    expect(d.x(4 * s.T) ** 2).toBeLessThan(0.01);
+    expect(m.stringWaveSpeed(70, 0.001)).toBeCloseTo(264.575, 2);
+    expect(m.harmonic(1, 0.65, 264.575).f).toBeCloseTo(203.5, 1);
+    expect(m.wavePower(0.1, 2 * Math.PI * 60, 0.005, 40)).toBeCloseTo(7.106, 2);
+  });
+});
