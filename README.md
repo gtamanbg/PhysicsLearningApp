@@ -5,7 +5,7 @@ A private, interactive learning site for one adult learner: three connected phys
 - **Hosted (private):** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 — a claude.ai Artifact that only its owner can open (requires signing in to claude.ai). Nobody else can open it unless the owner shares it from the page’s Share menu.
 - **Local:** see below. Works offline except for the optional Google Fonts (system fonts are used instead).
 
-Current release: 33 learner-ready physics lessons (6 high-school, 25 electrician, 2 college), 15 maths units, 31 interactive simulators, the full curriculum map (68 further items planned and clearly marked), the national electrician standard (ДОС 071302) mapped as a general syllabus, a bilingual EN/BG glossary of 260 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
+Current release: 35 learner-ready physics lessons (6 high-school, 27 electrician, 2 college), 15 maths units, 33 interactive simulators, the full curriculum map (66 further items planned and clearly marked), the national electrician standard (ДОС 071302) mapped as a general syllabus, a bilingual EN/BG glossary of 278 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
 
 ## Run locally
 
@@ -61,7 +61,7 @@ This writes `dist-artifact/physics-workbench.html` (a single 1.2 MB page with al
 
 ```
 src/content/      curriculum data (typed): lessons/, math/, curriculum.ts (map, routes), glossary, formulas, sources, diagnostic
-src/models/       pure physics/maths models (kinematics, forces, circuits solver, two-source network, instruments, conductors, fault board, energy chains and load profiles, magnetic fields and induction, start/stop control logic, RL circuits, transformers and transmission, a one-day grid balance, single- and three-phase supply with phasors and broken-neutral voltages, rotating fields and motors, earthing-system fault loops, capacitors, impedance, power factor and complex phasors, AC, protection scenarios)
+src/models/       pure physics/maths models (kinematics, forces, circuits solver, two-source network, instruments, conductors, fault board, energy chains and load profiles, magnetic fields and induction, start/stop control logic, RL circuits, transformers and transmission, a one-day grid balance, single- and three-phase supply with phasors and broken-neutral voltages, rotating fields and motors, earthing-system fault loops, capacitors, impedance, power factor and complex phasors, fault levels, batteries, EV charging and PV, AC, protection scenarios)
 src/grading/      number + unit parsing, dimensional analysis, numeric/multi-step/MCQ grading, cautious diagnosis
 src/progress/     data model, mastery rules, spaced review
 src/storage/      persistence (localStorage + claude.ai per-user db), validation, export/import, merge

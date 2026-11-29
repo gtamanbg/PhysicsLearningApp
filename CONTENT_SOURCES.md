@@ -30,6 +30,9 @@ All explanations, worked examples, exercises, figures and simulations in the app
 | `iec-60364` | IEC 60364 series: Low-voltage electrical installations (incl. Part 4-41: protection against electric shock) | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted standard — not reproduced. | Referred to only for the general concepts “basic protection”, “fault protection”, “automatic disconnection of supply” and “additional protection by RCD”. National adoption in Bulgaria (БДС) and its exact requirements were NOT verified. |
 | `iec-60617` | IEC 60617: Graphical symbols for diagrams | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid database standard) | Copyrighted — not reproduced; the app draws its own symbols in the common IEC style. | Named only. Symbol shapes follow general European teaching practice and were not checked against the standard. |
 | `en-60445` | EN 60445 (IEC 60445): Identification of equipment terminals, conductor terminations and conductors | CENELEC / IEC; adopted in Bulgaria as a БДС EN standard | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only. The colours used (L brown/black/grey, N blue, PE green-and-yellow) are the widely published harmonised convention, not checked against the text. |
+| `iec-60529` | IEC 60529: Degrees of protection provided by enclosures (IP Code) | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only. The IP digit meanings used are the widely published summary; not checked against the standard text. |
+| `iec-61140` | IEC 61140: Protection against electric shock — Common aspects for installation and equipment | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only, as the origin of protection classes 0, I, II, III; descriptions are the widely published summary. |
+| `iec-61851-1` | IEC 61851-1: Electric vehicle conductive charging system — General requirements | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only, as the origin of the charging-mode names (Modes 1–4). No requirements quoted. |
 | `iec-60038` | IEC 60038: IEC standard voltages | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only, as the origin of the nominal 230/400 V low-voltage system, which is widely published. No tolerances or other values are quoted from it. |
 | `iec-60947-4-1` | IEC 60947-4-1: Low-voltage switchgear and controlgear — Contactors and motor-starters | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only, as the origin of contactor utilisation categories (e.g. AC-1, AC-3), whose names are widely published. No ratings or definitions are quoted from it. |
 | `iec-61010-1` | IEC 61010-1: Safety requirements for electrical equipment for measurement, control and laboratory use | International Electrotechnical Commission | — | https://webstore.iec.ch | not consulted (paid standard) | Copyrighted — not reproduced. | Named only, as the origin of measurement categories CAT II–IV. Category descriptions are the widely published summary. |
@@ -193,11 +196,24 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `bg-dos-071302` — Section 3.2, ЕРУ 9 (РУ 9.1, 9.2) and ЕРУ 13 (РУ 13.1). *Used for:* Scope: checking by measurement, locating faults, diagnosing installations.
 - `iec-61010-1` — Measurement categories (named only; standard not consulted). *Used for:* Pointing out that instruments must suit the circuit they are used on.
 
+### Rating plates and markings: what the numbers and symbols mean (`el-nameplates`)
+- `iec-60529` — Degrees of protection provided by enclosures (IP code), named only. *Used for:* IP digit meanings as widely published; no text quoted.
+- `iec-61140` — Protection against electric shock — protection classes, named only. *Used for:* Classes I, II, III as widely described; no requirements quoted.
+- `iec-60898-1` — Circuit-breaker markings (named only). *Used for:* Characteristic, rated current and boxed breaking capacity as commonly marked.
+- `osx-cp2e` — Chapter 23, sections 23.7 “Transformers” and 23.8 “Electrical Safety: Systems and Devices”. *Used for:* Transformer basics; insulation and protective devices.
+- `bg-dos-071302` — Section 3.2, ЕРУ 5 (РУ 5.2) and ЕРУ 12 (РУ 12.3). *Used for:* Scope: technical documentation; selecting components.
+
 ### Relays, contactors and control circuits (`el-automation-basics`)
 - `osx-cp2e` — Chapter 22, sections 22.2 “Ferromagnets and Electromagnets” and 22.11 “More Applications of Magnetism”; Chapter 23, section 23.8 “Electrical Safety: Systems and Devices”. *Used for:* Electromagnets and their applications; safety devices context.
 - `iec-60947-4-1` — Utilisation categories for contactors (named only; standard not consulted). *Used for:* Naming the AC-1 and AC-3 categories as examples. No ratings are quoted.
 - `en-60445` — Terminal identification (named only). *Used for:* Pointing to the conventions behind A1–A2 and contact numbering; drawings and data sheets are the authority.
 - `bg-dos-071302` — Section 3.2, ЕРУ 13, РУ 13.2. *Used for:* Scope: automation, signalling and control systems (here only physics and circuit logic).
+
+### EV charging, batteries and photovoltaic systems (`el-ev-storage-res`)
+- `osx-cp2e` — Chapter 21, section 21.2 “Electromotive Force: Terminal Voltage”; Chapter 20, section 20.4 “Electric Power and Energy”. *Used for:* Batteries, internal resistance, energy and power.
+- `osx-up2` — Chapter 9, section 9.5 “Electrical Energy and Power”. *Used for:* Energy and power arithmetic.
+- `iec-61851-1` — EV conductive charging system — charging modes, named only. *Used for:* Names of charging modes 2, 3 and 4. No requirements quoted.
+- `bg-dos-071302` — Section 3.2, ЕРУ 4 (РУ 4.5). *Used for:* Scope: the energy transition and its impact on the power system.
 
 ### Motion with calculus: velocity and acceleration as derivatives (`col-calculus-motion`)
 - `osx-up1` — Chapter 3 “Motion Along a Straight Line”, sections 3.2 “Instantaneous Velocity and Speed”, 3.3 “Average and Instantaneous Acceleration” and 3.6 “Finding Velocity and Displacement from Acceleration”. *Used for:* Calculus definitions; integration of acceleration with initial conditions.

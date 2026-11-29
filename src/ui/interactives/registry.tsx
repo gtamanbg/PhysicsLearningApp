@@ -13,6 +13,7 @@ import { GridBalanceLab, RLLab, TransformerLab } from './PowerSystemLabs';
 import { SocketTesterLab, ThreePhaseLab } from './SupplyLabs';
 import { EarthingLab, MotorLab } from './MachineLabs';
 import { ImpedanceLab, PowerFactorLab, RCLab } from './ReactiveLabs';
+import { EvPvLab, RatingLab } from './RatingLabs';
 
 /**
  * Interactive registry: content refers to interactives by id. The validator
@@ -51,4 +52,6 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'rc-lab': RCLab,
   'impedance-lab': ImpedanceLab,
   'power-factor-lab': PowerFactorLab,
+  'rating-lab': RatingLab,
+  'ev-pv-lab': EvPvLab,
 };

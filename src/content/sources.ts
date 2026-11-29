@@ -69,6 +69,18 @@ export const SOURCES: Source[] = [
     accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only. The colours used (L brown/black/grey, N blue, PE green-and-yellow) are the widely published harmonised convention, not checked against the text.',
   },
   {
+    id: 'iec-60529', title: 'IEC 60529: Degrees of protection provided by enclosures (IP Code)', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
+    accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only. The IP digit meanings used are the widely published summary; not checked against the standard text.',
+  },
+  {
+    id: 'iec-61140', title: 'IEC 61140: Protection against electric shock — Common aspects for installation and equipment', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
+    accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only, as the origin of protection classes 0, I, II, III; descriptions are the widely published summary.',
+  },
+  {
+    id: 'iec-61851-1', title: 'IEC 61851-1: Electric vehicle conductive charging system — General requirements', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
+    accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only, as the origin of the charging-mode names (Modes 1–4). No requirements quoted.',
+  },
+  {
     id: 'iec-60038', title: 'IEC 60038: IEC standard voltages', author: 'International Electrotechnical Commission', url: 'https://webstore.iec.ch',
     accessed: 'not consulted (paid standard)', license: 'Copyrighted — not reproduced.', verification: 'Named only, as the origin of the nominal 230/400 V low-voltage system, which is widely published. No tolerances or other values are quoted from it.',
   },

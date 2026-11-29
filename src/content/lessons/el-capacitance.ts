@@ -154,7 +154,7 @@ export const elCapacitance: Lesson = {
     { id: 'el-impedance', relation: 'application', note: 'Capacitive reactance in AC circuits.' },
     { id: 'el-power-factor', relation: 'application', note: 'Capacitors correct power factor.' },
     { id: 'col-capacitance', relation: 'extension', note: 'Planned: capacitance from electric fields with calculus.' },
-    { id: 'el-ev-storage-res', relation: 'extension', note: 'Planned: energy storage in installations.' },
+    { id: 'el-ev-storage-res', relation: 'extension', note: 'energy storage in installations.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 19, sections 19.5 “Capacitors and Dielectrics”, 19.6 “Capacitors in Series and Parallel”, 19.7 “Energy Stored in Capacitors”; Chapter 21, section 21.6 “DC Circuits Containing Resistors and Capacitors”', usedFor: 'Capacitance, dielectrics, combinations, stored energy, RC charging and discharging.' },

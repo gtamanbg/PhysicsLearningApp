@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(48\)/.test(txt) && /Planned \(68\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(50\)/.test(txt) && /Planned \(66\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -516,6 +516,36 @@ await test('Phasor lab: complex Z and I in rectangular and polar form; parallel 
   txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
   assert(/Z \(POLAR\)\s+\S+ ∠ [−-]\S+° Ω/i.test(txt), `parallel RC should be capacitive: ${txt}`);
 });
+await test('Rating lab: 630 kVA, u_k 6 % → about 15 kA; a 6 kA breaker is insufficient, 25 kA is enough; IP decoder', async () => {
+  await go(page, 'el-nameplates');
+  const lab = page.locator('section.lab').first();
+  let txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/909 A/.test(txt) && /15\.2 kA/.test(txt), `unexpected readout: ${txt}`);
+  assert(await lab.locator('.feedback[data-status="incorrect"]').isVisible(), '6 kA should be flagged as insufficient');
+  await lab.locator('#rl-icn').selectOption('25');
+  await page.waitForTimeout(100);
+  assert(await lab.locator('.feedback[data-status="correct"]').isVisible(), '25 kA should be adequate');
+  await lab.locator('#rl-mode').selectOption('ip');
+  await lab.locator('#rl-d1').selectOption('6');
+  await lab.locator('#rl-d2').selectOption('5');
+  await page.waitForTimeout(100);
+  txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/dust-tight/.test(txt) && /water jets/.test(txt), `IP65 decode wrong: ${txt}`);
+});
+await test('EV/PV lab: 36 kWh at 11 kW → 3 h 38 min, 15.9 A per phase; a battery raises PV self-consumption', async () => {
+  await go(page, 'el-ev-storage-res');
+  const lab = page.locator('section.lab').first();
+  let txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/40 kWh/.test(txt) && /3 h 38 min/.test(txt) && /15\.9 A/.test(txt), `unexpected readout: ${txt}`);
+  await lab.locator('#ev-mode').selectOption('pv');
+  await page.waitForTimeout(100);
+  const sc = async () => Number(((await lab.locator('.readout').innerText()).replace(/\n/g, ' ').match(/SELF-CONSUMPTION[^0-9]*([\d.]+) %/i) ?? [])[1]);
+  const before = await sc();
+  await lab.locator('#pv-bat').fill('10');
+  await page.waitForTimeout(100);
+  const after = await sc();
+  assert(after > before + 10, `self-consumption should rise with a battery: ${before} → ${after}`);
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -621,7 +651,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex', 'el-nameplates', 'el-ev-storage-res']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

@@ -162,7 +162,7 @@ export const elEnergySystem: Lesson = {
     { id: 'el-load-estimation', relation: 'parallel', note: 'Load profiles: the demand side of the balance.' },
     { id: 'el-three-phase', relation: 'extension', note: 'three-phase supply and 230/400 V.' },
     { id: 'el-generators-motors', relation: 'extension', note: 'how generators work.' },
-    { id: 'el-ev-storage-res', relation: 'extension', note: 'Planned: EV charging, batteries and PV at installation level.' },
+    { id: 'el-ev-storage-res', relation: 'extension', note: 'EV charging, batteries and PV at installation level.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 7, section 7.9 “World Energy Use”; Chapter 23, sections 23.5 “Electric Generators” and 23.7 “Transformers”', usedFor: 'Energy sources, generators, transmission at high voltage.' },

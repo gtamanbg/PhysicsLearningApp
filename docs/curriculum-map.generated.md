@@ -1,4 +1,4 @@
-Written: 33 physics lessons, 15 mathematics units. Planned: 68 items.
+Written: 35 physics lessons, 15 mathematics units. Planned: 66 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -150,7 +150,7 @@ Written: 33 physics lessons, 15 mathematics units. Planned: 68 items.
 |---|---|---|---|---|
 | `el-protection` | Protective principles: earthing, bonding, overcurrent and residual-current protection | learner-ready | el-series-parallel, el-ac-rms | — |
 | `el-earthing-systems` | Earthing systems: TN-S, TN-C, TN-C-S, TT and IT | learner-ready | el-protection, el-single-phase | el-three-phase, el-fault-finding, el-energy-system |
-| `el-nameplates` | Device nameplates and ratings | planned | el-ohms-law-power, el-ac-rms | — |
+| `el-nameplates` | Rating plates and markings: what the numbers and symbols mean | learner-ready | el-ohms-law-power, el-ac-rms | el-protection, el-generators-motors, el-transformers, el-power-factor, el-three-phase |
 | `el-fault-finding` | Fault finding by reasoning: simulated scenarios | learner-ready | el-protection, el-series-parallel | el-instruments, el-circuit-diagrams, el-kirchhoff |
 | `el-regulations-bg` | Bulgarian rules and your course syllabus | planned | el-protection | — |
 
@@ -160,7 +160,7 @@ Written: 33 physics lessons, 15 mathematics units. Planned: 68 items.
 |---|---|---|---|---|
 | `el-load-estimation` | Loads, load profiles and load estimation (illustrative) | learner-ready | el-series-parallel, el-power-efficiency | el-protection, math-graphs-slope |
 | `el-automation-basics` | Relays, contactors and control circuits | learner-ready | el-magnetism-induction | el-circuit-diagrams, el-power-efficiency, el-protection |
-| `el-ev-storage-res` | EV charging, batteries and small renewable systems | planned | el-power-efficiency, el-capacitance | — |
+| `el-ev-storage-res` | EV charging, batteries and photovoltaic systems | learner-ready | el-power-efficiency, el-capacitance | el-three-phase, el-energy-system, el-load-estimation, el-power-factor |
 
 ### Track C: First-Year College Physics (Физика за първи курс във висше училище)
 
@@ -313,5 +313,5 @@ Written: 33 physics lessons, 15 mathematics units. Planned: 68 items.
 ### Recommended routes
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
-- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-capacitance → el-impedance → el-power-factor → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-generators-motors → el-earthing-systems → el-fault-finding
+- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-capacitance → el-impedance → el-power-factor → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-generators-motors → el-earthing-systems → el-nameplates → el-ev-storage-res → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work

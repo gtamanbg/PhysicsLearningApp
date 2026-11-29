@@ -518,3 +518,49 @@ describe('capacitance, impedance, power factor and complex phasors (hand-calcula
     expect([f(2000), f(2040.4), f(10), f(100), f(2.5), f(31.4), f(0.7), f(-50)]).toEqual(['2000', '2040', '10', '100', '2.5', '31.4', '0.7', '-50']);
   });
 });
+
+describe('ratings, batteries, EV charging and PV (hand-calculated fixtures)', () => {
+  it('transformer rated and short-circuit current; IP codes', async () => {
+    const m = await import('../../src/models/evpv');
+    const a = m.shortCircuitCurrent(630e3, 6);
+    expect(a.Irated).toBeCloseTo(909.33, 1);
+    expect(a.Isc).toBeCloseTo(15155.4, 0); // 909.33 × 100/6
+    expect(m.shortCircuitCurrent(400e3, 4).Isc).toBeCloseTo(14433.8, 0);
+    expect(m.shortCircuitCurrent(630e3, 6, 400, 0.05).Isc).toBeLessThan(5000); // 50 mΩ of cable dominates
+    expect(m.decodeIP('IP44')).toEqual({ solids: m.IP_SOLIDS[4], water: m.IP_WATER[4] });
+    expect(m.decodeIP('IPX4')?.solids).toBe('not stated');
+    expect(m.decodeIP('XY12')).toBeNull();
+  });
+  it('batteries and EV charging', async () => {
+    const m = await import('../../src/models/evpv');
+    expect(m.batteryEnergyKWh(51.2, 200)).toBeCloseTo(10.24, 9);
+    expect(m.batteryCurrent(5000, 51.2)).toBeCloseTo(97.656, 2);
+    expect(m.cRate(50, 100)).toBe(0.5);
+    const c = m.chargeTimeH(60, 0.2, 0.8, 11, 0.9);
+    expect(c.stored).toBeCloseTo(36, 9);
+    expect(c.fromGrid).toBeCloseTo(40, 9);
+    expect(c.hours).toBeCloseTo(3.6364, 3);
+    expect(m.chargeTimeH(60, 0.2, 0.8, 2.3, 0.9).hours).toBeCloseTo(17.391, 2);
+    expect(m.chargerCurrent(11000, 3)).toBeCloseTo(15.942, 2);
+    expect(m.chargerCurrent(22000, 3)).toBeCloseTo(31.884, 2);
+  });
+  it('PV: yield, temperature, MPP, household day energy balance', async () => {
+    const m = await import('../../src/models/evpv');
+    expect(m.pvAnnualKWh(5, 1300)).toBe(6500);
+    expect(m.pvTempFactor(65)).toBeCloseTo(0.84, 9);
+    const mpp = m.maxPowerPoint();
+    expect(mpp.V).toBeGreaterThan(30);
+    expect(mpp.V).toBeLessThan(36);
+    expect(mpp.P).toBeCloseTo(mpp.V * mpp.I, 9);
+    expect(m.pvCurrent(0)).toBeCloseTo(10 * (1 - Math.exp(-16)), 9);
+    expect(m.pvCurrent(40)).toBe(0);
+    const d0 = m.pvHouseholdDay(5, 'summer', 0);
+    expect(d0.pvTotal).toBeCloseTo((3.75 * 14 * 2) / Math.PI, 1); // ≈ 33.4 kWh
+    expect(d0.loadTotal).toBeCloseTo(14.2, 9);
+    const d = m.pvHouseholdDay(5, 'summer', 10);
+    expect(d.direct + d.toBattery + d.exported).toBeCloseTo(d.pvTotal, 9);
+    expect(d.direct + d.fromBattery + d.imported).toBeCloseTo(d.loadTotal, 9);
+    expect(d.selfConsumption).toBeGreaterThan(d0.selfConsumption);
+    expect(d.imported).toBeLessThan(d0.imported);
+  });
+});

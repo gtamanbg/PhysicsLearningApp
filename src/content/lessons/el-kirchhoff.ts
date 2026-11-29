@@ -144,7 +144,7 @@ export const elKirchhoff: Lesson = {
   connections: [
     { id: 'math-simultaneous', relation: 'foundation', note: 'Solving the resulting equations.' },
     { id: 'el-series-parallel', relation: 'foundation', note: 'Series and parallel rules are special cases.' },
-    { id: 'el-ev-storage-res', relation: 'application', note: 'Planned: batteries, chargers and PV sources sharing a network.' },
+    { id: 'el-ev-storage-res', relation: 'application', note: 'batteries, chargers and PV sources sharing a network.' },
     { id: 'col-rc-circuits', relation: 'extension', note: 'Planned college treatment with capacitors and differential equations.' },
   ],
   sources: [

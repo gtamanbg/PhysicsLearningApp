@@ -163,7 +163,7 @@ export const elGeneratorsMotors: Lesson = {
     { id: 'el-automation-basics', relation: 'application', note: 'Contactors, overload relays and reversing.' },
     { id: 'el-load-estimation', relation: 'application', note: 'Motor starting currents.' },
     { id: 'el-power-factor', relation: 'extension', note: 'why a motor’s cos φ is below 1.' },
-    { id: 'el-nameplates', relation: 'extension', note: 'Planned: rating plates of other equipment.' },
+    { id: 'el-nameplates', relation: 'extension', note: 'rating plates of other equipment.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 22, section 22.8 “Torque on a Current Loop: Motors and Meters”; Chapter 23, sections 23.5 “Electric Generators” and 23.6 “Back Emf”', usedFor: 'Motor effect and torque, rotating-coil generator emf, back-emf.' },
