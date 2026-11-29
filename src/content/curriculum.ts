@@ -98,14 +98,6 @@ const P = (id: string, track: PlannedNode['track'], module: string, title: strin
 
 export const PLANNED: PlannedNode[] = [
   // Track A
-  P('hs-oscillations', 'hs', 'hs-m7', 'Oscillations', 'Pendulums and springs; period, frequency and amplitude.', ['hs-forces', 'math-sine']),
-  P('hs-waves', 'hs', 'hs-m7', 'Waves', 'Transverse and longitudinal waves; wavelength, frequency and speed.', ['hs-oscillations']),
-  P('hs-sound', 'hs', 'hs-m7', 'Sound', 'Sound as a pressure wave; pitch, loudness, echoes.', ['hs-waves']),
-  P('hs-charge-field', 'hs', 'hs-m8', 'Electric charge and electric fields', 'Charging, Coulomb’s law qualitatively, field patterns.', ['hs-forces']),
-  P('hs-simple-circuits', 'hs', 'hs-m8', 'Simple circuits', 'Series and parallel at school level; see the electrician track for a deeper treatment.', ['hs-electrical-quantities'], ['el-series-parallel']),
-  P('hs-household-energy', 'hs', 'hs-m8', 'Electrical energy at home', 'Appliance ratings, energy bills, and saving energy.', ['hs-electrical-quantities', 'hs-work-energy-power']),
-  P('hs-magnetism', 'hs', 'hs-m9', 'Magnetism', 'Magnets, magnetic fields of currents, the motor effect.', ['hs-electrical-quantities']),
-  P('hs-induction', 'hs', 'hs-m9', 'Electromagnetic induction', 'Generators and transformers qualitatively.', ['hs-magnetism']),
   P('hs-light-reflection', 'hs', 'hs-m10', 'Light and reflection', 'Rays, the law of reflection, plane mirrors.', ['math-geometry']),
   P('hs-refraction', 'hs', 'hs-m10', 'Refraction', 'Bending of light, refractive index, total internal reflection.', ['hs-light-reflection', 'math-trig']),
   P('hs-lenses', 'hs', 'hs-m10', 'Mirrors and lenses', 'Ray diagrams, focal length, the eye and cameras.', ['hs-refraction']),
@@ -151,7 +143,7 @@ export const ROUTES: Route[] = [
   {
     id: 'route-school', title: 'High-school path',
     summary: 'The school sequence with mathematics refreshers placed just before they are first needed.',
-    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'hs-uncertainty', 'math-geometry', 'hs-density', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'hs-free-fall', 'math-trig', 'math-vectors', 'hs-scalars-vectors', 'hs-projectiles', 'hs-forces', 'hs-friction', 'hs-equilibrium', 'math-proportionality', 'hs-gravitation', 'hs-circular-motion', 'hs-work-energy-power', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-pressure', 'hs-fluid-pressure', 'hs-buoyancy', 'hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro', 'hs-electrical-quantities'],
+    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'hs-uncertainty', 'math-geometry', 'hs-density', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'hs-free-fall', 'math-trig', 'math-vectors', 'hs-scalars-vectors', 'hs-projectiles', 'hs-forces', 'hs-friction', 'hs-equilibrium', 'math-proportionality', 'hs-gravitation', 'hs-circular-motion', 'hs-work-energy-power', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-pressure', 'hs-fluid-pressure', 'hs-buoyancy', 'hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro', 'math-sine', 'hs-oscillations', 'hs-waves', 'math-exp-log', 'hs-sound', 'hs-charge-field', 'hs-electrical-quantities', 'hs-simple-circuits', 'hs-household-energy', 'hs-magnetism', 'hs-induction'],
   },
   {
     id: 'route-electrician', title: 'Electrician-preparation route',

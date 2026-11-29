@@ -13,6 +13,7 @@ import { PhasorDiagram, SinglePhaseSupply, ThreePhaseWaves } from './supply';
 import { EarthingDiagram, MotorNameplate, RotatingFieldFig } from './machines';
 import { CapacitorPlates, ComplexPlane, RightTriangle2, VIWaves } from './reactive';
 import { PvCurves, RatingLabels } from './ratings';
+import { Oscillators, WaveAnatomy, LongitudinalWave, SoundLevels, FieldLines, BarMagnet, AcGenerator, HouseholdEnergyChart } from './hs4';
 import { PressureFootprints, DepthPressure, HydraulicPress, BuoyancyFig, WaterHeatingCurve, HeatTransferModes, GasLawsPlot, HeatEngineFig } from './hs3';
 import { FrictionGraph, BalanceBeam, InverseSquare, CircularMotionFig, EnergyTrack, CollisionCarts, SimpleMachines } from './hs2';
 import { PrecisionAccuracy, DensityBlocks, VectorAdd, FreeFallStrobe, Trajectories } from './hs1';
@@ -103,6 +104,14 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'heat-transfer-modes': HeatTransferModes,
   'gas-laws': GasLawsPlot,
   'heat-engine': HeatEngineFig,
+  'oscillators': Oscillators,
+  'wave-anatomy': WaveAnatomy,
+  'longitudinal-wave': LongitudinalWave,
+  'sound-levels': SoundLevels,
+  'field-lines': FieldLines,
+  'bar-magnet': BarMagnet,
+  'ac-generator': AcGenerator,
+  'household-energy': HouseholdEnergyChart,
   'parabola': Parabola,
   'exp-decay': ExpDecayFig,
   'euler-fig': EulerFig,

@@ -529,7 +529,7 @@ export const hsGravitation: Lesson = {
     { id: 'hs-forces', relation: 'foundation', note: 'Weight W = mg as a force.' },
     { id: 'hs-free-fall', relation: 'parallel', note: 'g as the free-fall acceleration.' },
     { id: 'hs-circular-motion', relation: 'extension', note: 'Gravity provides the centripetal force for orbits.' },
-    { id: 'hs-charge-field', relation: 'parallel', note: 'Planned: the electric force follows the same inverse-square law.' },
+    { id: 'hs-charge-field', relation: 'parallel', note: 'The electric force follows the same inverse-square law.' },
     { id: 'math-powers', relation: 'foundation', note: 'Scientific notation for very large and very small numbers.' },
   ],
   sources: [
@@ -692,7 +692,7 @@ export const hsCircularMotion: Lesson = {
     { id: 'hs-gravitation', relation: 'foundation', note: 'Gravity provides the centripetal force for orbits.' },
     { id: 'hs-friction', relation: 'application', note: 'Friction keeps cars on bends.' },
     { id: 'el-generators-motors', relation: 'application', note: 'Rotor speeds, periods and rpm in rotating machines.' },
-    { id: 'hs-oscillations', relation: 'extension', note: 'Planned: circular motion seen side-on is simple harmonic motion.' },
+    { id: 'hs-oscillations', relation: 'extension', note: 'Circular motion seen side-on is simple harmonic motion.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 6 “Uniform Circular Motion and Gravitation”, sections 6.1 “Rotation Angle and Angular Velocity”, 6.2 “Centripetal Acceleration”, 6.3 “Centripetal Force” and 6.4 “Fictitious Forces and Non-inertial Frames: The Coriolis Force”', usedFor: 'Centripetal acceleration and force, fictitious forces.' },

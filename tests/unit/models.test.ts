@@ -723,3 +723,22 @@ describe('high-school fluids and thermal models', () => {
     expect(m.carnotCopHeating(308.15, 273.15)).toBeCloseTo(8.8043, 3);
   });
 });
+
+describe('high-school waves and electrostatics models', () => {
+  it('oscillators, waves and sound', async () => {
+    const m = await import('../../src/models/hs4');
+    expect(m.pendulumPeriod(1)).toBeCloseTo(2.00607, 4);
+    expect(m.springPeriod(0.5, 20)).toBeCloseTo(0.993459, 5);
+    expect(m.shm(5, 2)(1)).toBeCloseTo(-5, 12);
+    expect(m.waveSpeed(5, 0.03)).toBeCloseTo(0.15, 12);
+    expect(m.echoDistance(343, 1.2)).toBeCloseTo(205.8, 9);
+    expect(m.soundSpeedAir(20)).toBeCloseTo(343.2, 1);
+    expect(m.soundLevel(1e-6)).toBeCloseTo(60, 9);
+  });
+  it('Coulomb force and fields against hand-calculated values', async () => {
+    const m = await import('../../src/models/hs4');
+    expect(m.coulombForce(2e-6, -3e-6, 0.1)).toBeCloseTo(-5.394, 3);
+    expect(m.pointField(5e-9, 0.3)).toBeCloseTo(499.44, 1);
+    expect(m.uniformField(12, 0.004)).toBeCloseTo(3000, 9);
+  });
+});

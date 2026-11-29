@@ -146,7 +146,7 @@ export const elSeriesParallel: Lesson = {
   connections: [
     { id: 'el-protection', relation: 'application', note: 'Overload and short-circuit faults, and the devices that respond to them.' },
     { id: 'el-kirchhoff', relation: 'extension', note: 'networks that need simultaneous equations.' },
-    { id: 'hs-simple-circuits', relation: 'parallel', note: 'Planned school-level version of series and parallel circuits.' },
+    { id: 'hs-simple-circuits', relation: 'parallel', note: 'The school-level version of series and parallel circuits.' },
     { id: 'col-rc-circuits', relation: 'extension', note: 'Planned college treatment with capacitors.' },
   ],
   sources: [

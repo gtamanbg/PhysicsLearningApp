@@ -8,12 +8,12 @@ import { LatchingCircuit } from '../figures/magnetism';
 const PAIR_D = 0.006; // 6 mm between conductor centres (illustrative)
 
 /** Field of a conductor (and of a go-and-return pair), and Faraday's law for a coil. */
-export function FieldInductionLab() {
-  const [mode, setMode] = useState<'wire' | 'induction'>('wire');
+export function FieldInductionLab({ mode: initialMode = 'wire' }: { mode?: 'wire' | 'induction' }) {
+  const [mode, setMode] = useState<'wire' | 'induction'>(initialMode);
   const [I, setI] = useState(16), [rcm, setR] = useState(5), [pair, setPair] = useState(false);
   const [N, setN] = useState(100), [Acm2, setA] = useState(10), [dB, setDB] = useState(0.5), [dt, setDt] = useState(0.1);
   const [revealed, setRevealed] = useState(false);
-  const reset = () => { setMode('wire'); setI(16); setR(5); setPair(false); setN(100); setA(10); setDB(0.5); setDt(0.1); setRevealed(false); };
+  const reset = () => { setMode(initialMode); setI(16); setR(5); setPair(false); setN(100); setA(10); setDB(0.5); setDt(0.1); setRevealed(false); };
   const r = rcm / 100;
   const Bw = wireField(I, r) * 1e6, Bp = pairField(I, PAIR_D, r) * 1e6;
   const ymax = Math.max(80, wireField(I, 0.01) * 1e6 * 1.05);
