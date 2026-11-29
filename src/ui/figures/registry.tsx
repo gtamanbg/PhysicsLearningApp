@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { CarnotCycle, Microstates, WallCollision } from './col4';
 import { GravityWell, InertiaShapes, RadianFig, ShmCircle, TorqueFig, TravellingWave } from './col3';
 import { BankedCurveFig, Collision2DFig, DragCurves, EnergyDiagramFig, ImpulseFig, InclinePulleyFig } from './col2';
 import { DotProjection, PowerLawPlot, RangeVsAngle, RelativeVelocityFig, Vector3D } from './col1';
@@ -146,4 +147,7 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'gravity-well': GravityWell,
   'shm-circle': ShmCircle,
   'travelling-wave': TravellingWave,
+  'carnot-cycle': CarnotCycle,
+  'wall-collision': WallCollision,
+  'microstates': Microstates,
 };

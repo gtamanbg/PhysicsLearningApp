@@ -898,3 +898,43 @@ describe('college rotation, gravitation, oscillations and waves', () => {
     expect(m.wavePower(0.1, 2 * Math.PI * 60, 0.005, 40)).toBeCloseTo(7.106, 2);
   });
 });
+
+describe('college thermodynamics', () => {
+  it('ideal-gas processes obey the first law', async () => {
+    const m = await import('../../src/models/col4');
+    const iso = m.gasProcess('isothermal', 1, 0.025, 300, 0.05);
+    expect(iso.W).toBeCloseTo(1728.8, 0);
+    expect(iso.dU).toBeCloseTo(0, 9);
+    const adi = m.gasProcess('adiabatic', 1, 0.025, 300, 0.05);
+    expect(adi.T2).toBeCloseTo(188.99, 1);
+    expect(adi.Q).toBeCloseTo(0, 6);
+    expect(adi.W).toBeCloseTo(1384.4, 0);
+    const bar = m.gasProcess('isobaric', 1, 0.025, 300, 0.025 * 4 / 3);
+    expect(bar.T2).toBeCloseTo(400, 9);
+    expect(bar.Q).toBeCloseTo(2078.5, 0);
+    // numerical ∫p dV matches the closed-form work for the adiabat
+    let W = 0; const N = 20000;
+    for (let i = 0; i < N; i++) { const a = 0.025 + (0.025 * i) / N, b = 0.025 + (0.025 * (i + 1)) / N; W += ((adi.path(a) + adi.path(b)) / 2) * (b - a); }
+    expect(W).toBeCloseTo(adi.W, 1);
+  });
+  it('kinetic theory', async () => {
+    const m = await import('../../src/models/col4');
+    expect(m.vrms(300, 0.028014)).toBeCloseTo(516.8, 0);
+    expect(m.vrms(300, 0.004003)).toBeCloseTo(1367.2, 0);
+    expect(m.meanKE(300)).toBeCloseTo(6.2145e-21, 24);
+    // the Maxwell distribution is normalised
+    const f = m.maxwell(300, 0.028014);
+    let s = 0; for (let v = 0; v < 3000; v += 1) s += f(v + 0.5);
+    expect(s).toBeCloseTo(1, 4);
+  });
+  it('entropy', async () => {
+    const m = await import('../../src/models/col4');
+    const mix = m.mixEntropy(1, 353.15, 1, 293.15);
+    expect(mix.Tf).toBeCloseTo(323.15, 9);
+    expect(mix.s1).toBeCloseTo(-371.6, 0);
+    expect(mix.s2).toBeCloseTo(407.8, 0);
+    expect(mix.total).toBeGreaterThan(0);
+    expect(m.binom(20, 10)).toBe(184756);
+    expect(m.entropyIsothermal(1, 1, 2)).toBeCloseTo(5.763, 3);
+  });
+});

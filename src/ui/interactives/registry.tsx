@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { EntropyMixLab, MaxwellLab, PVProcessLab } from './ThermoLabs';
 import { OrbitLab, RollingLab, ShmEnergyLab, SkaterLab, StandingWaveLab } from './RotationLabs';
 import { BankedCurveLab, DragLab, EnergyDiagramLab, InclinePulleyLab } from './DynamicsLabs';
 import { DotCrossLab } from './VectorLab3D';
@@ -92,4 +93,7 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'orbit-lab': OrbitLab,
   'shm-energy-lab': ShmEnergyLab,
   'standing-wave-lab': StandingWaveLab,
+  'pv-process-lab': PVProcessLab,
+  'maxwell-lab': MaxwellLab,
+  'entropy-mix-lab': EntropyMixLab,
 };

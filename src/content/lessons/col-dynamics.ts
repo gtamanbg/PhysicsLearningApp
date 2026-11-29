@@ -822,7 +822,7 @@ export const colMomentumCollisions: Lesson = {
   connections: [
     { id: 'hs-momentum', relation: 'foundation', note: 'Momentum, average impulse, 1D conservation.' },
     { id: 'col-angular-momentum', relation: 'extension', note: 'The rotational analogue.' },
-    { id: 'col-kinetic-theory', relation: 'application', note: 'Planned: gas pressure from molecular impulses.' },
+    { id: 'col-kinetic-theory', relation: 'application', note: 'Gas pressure from molecular impulses.' },
     { id: 'math-integrals', relation: 'foundation', note: 'Impulse as an integral.' },
   ],
   sources: [
