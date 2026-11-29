@@ -58,7 +58,7 @@ for (const t of ['hs', 'el', 'col', 'math']) {
 await test('every delivered lesson and maths unit renders without TeX errors', async () => {
   const ids = await page.evaluate(() => []);
   void ids;
-  const list = ['hs-measurement', 'col-first-law', 'col-kinetic-theory', 'col-second-law', 'col-rotation', 'col-torque', 'col-angular-momentum', 'col-gravitation', 'col-shm', 'col-waves', 'col-newton-models', 'col-friction-drag', 'col-circular-dynamics', 'col-potential-energy', 'col-momentum-collisions', 'col-dimensional-analysis', 'col-vectors', 'col-projectiles', 'col-relative-motion', 'hs-uncertainty', 'hs-density', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles', 'hs-friction', 'hs-equilibrium', 'hs-gravitation', 'hs-circular-motion', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-pressure', 'hs-fluid-pressure', 'hs-buoyancy', 'hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro', 'hs-oscillations', 'hs-waves', 'hs-sound', 'hs-charge-field', 'hs-simple-circuits', 'hs-household-energy', 'hs-magnetism', 'hs-induction', 'hs-light-reflection', 'hs-refraction', 'hs-lenses', 'hs-atoms', 'hs-nuclear', 'hs-quantum-intro', 'hs-speed-graphs', 'hs-acceleration', 'hs-forces', 'hs-work-energy-power', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-series-parallel', 'el-ac-rms', 'el-protection', 'col-calculus-motion', 'col-variable-force-work', 'math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'math-proportionality', 'math-rearranging', 'math-graphs-slope', 'math-geometry', 'math-trig', 'math-vectors', 'math-sine', 'math-derivatives', 'math-integrals'];
+  const list = ['hs-measurement', 'col-electric-field', 'col-potential', 'col-capacitance', 'col-rc-circuits', 'col-magnetic-force', 'col-faraday', 'col-ac-circuits', 'col-first-law', 'col-kinetic-theory', 'col-second-law', 'col-rotation', 'col-torque', 'col-angular-momentum', 'col-gravitation', 'col-shm', 'col-waves', 'col-newton-models', 'col-friction-drag', 'col-circular-dynamics', 'col-potential-energy', 'col-momentum-collisions', 'col-dimensional-analysis', 'col-vectors', 'col-projectiles', 'col-relative-motion', 'hs-uncertainty', 'hs-density', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles', 'hs-friction', 'hs-equilibrium', 'hs-gravitation', 'hs-circular-motion', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-pressure', 'hs-fluid-pressure', 'hs-buoyancy', 'hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro', 'hs-oscillations', 'hs-waves', 'hs-sound', 'hs-charge-field', 'hs-simple-circuits', 'hs-household-energy', 'hs-magnetism', 'hs-induction', 'hs-light-reflection', 'hs-refraction', 'hs-lenses', 'hs-atoms', 'hs-nuclear', 'hs-quantum-intro', 'hs-speed-graphs', 'hs-acceleration', 'hs-forces', 'hs-work-energy-power', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-series-parallel', 'el-ac-rms', 'el-protection', 'col-calculus-motion', 'col-variable-force-work', 'math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'math-proportionality', 'math-rearranging', 'math-graphs-slope', 'math-geometry', 'math-trig', 'math-vectors', 'math-sine', 'math-derivatives', 'math-integrals'];
   for (const id of list) {
     await go(page, id);
     assert((await page.locator('.katex-error').count()) === 0, `${id}: KaTeX error`);
@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(104\)/.test(txt) && /Planned \(12\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(111\)/.test(txt) && /Planned \(5\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -732,6 +732,25 @@ await test('Thermodynamics labs: isothermal vs adiabatic work, N₂ rms speed 51
   assert(/36\.23 J\/K/.test(await ro()), `entropy: ${await ro()}`);
 });
 
+await test('EM labs: dipole midpoint 1.44×10^7 N/C, proton orbit 20.9 mm at 7.62 MHz, rod 0.08 W, RLC f₀ 50.33 Hz', async () => {
+  const labN = (n) => page.locator('section.lab').nth(n);
+  const ro = async (n = 0) => (await labN(n).locator('.readout').innerText()).replace(/\n/g, ' ');
+  await go(page, 'col-electric-field');
+  assert(/\|E\|\s+1\.44×10\^7 N\/C/.test(await ro()) && /POTENTIAL V\s+0 V/i.test(await ro()), `field: ${await ro()}`);
+  await go(page, 'col-potential');
+  assert(/POTENTIAL V\s+0 V/i.test(await ro()), `potential: ${await ro()}`);
+  await go(page, 'col-magnetic-force');
+  assert(/20\.9 mm/.test(await ro()) && /7\.62 MHz/.test(await ro()), `cyclotron: ${await ro()}`);
+  await labN(0).locator('#cy-p').selectOption('electron'); await page.waitForTimeout(100);
+  assert(/11\.4 µm/.test(await ro()), `electron: ${await ro()}`);
+  await go(page, 'col-faraday');
+  assert(/0\.4 V/.test(await ro()) && /MECHANICAL POWER FV\s+0\.08 W/i.test(await ro()) && /I²R\s+0\.08 W/i.test(await ro()), `rod: ${await ro()}`);
+  await go(page, 'col-ac-circuits');
+  const rlc = labN(1);
+  assert((await rlc.locator('svg[aria-label*="f₀ = 50.33 Hz, Q = 3.16"]').count()) === 1, 'rlc f₀ label missing');
+  assert(/\|Z\|\s+10\.01 Ω/.test(await ro(1)), `rlc: ${await ro(1)}`);
+});
+
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -837,7 +856,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex', 'el-nameplates', 'el-ev-storage-res', 'math-quadratics', 'math-exp-log', 'math-diff-eq', 'col-first-law', 'col-second-law', 'col-rotation', 'col-gravitation', 'col-shm', 'col-waves', 'col-newton-models', 'col-friction-drag', 'col-potential-energy', 'col-vectors', 'col-projectiles', 'hs-uncertainty', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles', 'hs-friction', 'hs-equilibrium', 'hs-momentum', 'hs-energy-conservation', 'hs-simple-machines', 'hs-fluid-pressure', 'hs-buoyancy', 'hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro', 'hs-oscillations', 'hs-waves', 'hs-sound', 'hs-charge-field', 'hs-household-energy', 'hs-induction', 'hs-refraction', 'hs-lenses', 'hs-atoms', 'hs-nuclear', 'hs-quantum-intro']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex', 'el-nameplates', 'el-ev-storage-res', 'math-quadratics', 'math-exp-log', 'math-diff-eq', 'col-electric-field', 'col-ac-circuits', 'col-first-law', 'col-second-law', 'col-rotation', 'col-gravitation', 'col-shm', 'col-waves', 'col-newton-models', 'col-friction-drag', 'col-potential-energy', 'col-vectors', 'col-projectiles', 'hs-uncertainty', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles', 'hs-friction', 'hs-equilibrium', 'hs-momentum', 'hs-energy-conservation', 'hs-simple-machines', 'hs-fluid-pressure', 'hs-buoyancy', 'hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro', 'hs-oscillations', 'hs-waves', 'hs-sound', 'hs-charge-field', 'hs-household-energy', 'hs-induction', 'hs-refraction', 'hs-lenses', 'hs-atoms', 'hs-nuclear', 'hs-quantum-intro']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

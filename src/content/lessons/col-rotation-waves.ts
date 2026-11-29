@@ -636,7 +636,7 @@ export const colGravitation: Lesson = {
     { id: 'hs-gravitation', relation: 'foundation', note: 'Newton’s law of gravitation and g.' },
     { id: 'col-potential-energy', relation: 'foundation', note: 'U from the work of a conservative force.' },
     { id: 'col-angular-momentum', relation: 'parallel', note: 'Kepler’s second law from conservation of L.' },
-    { id: 'col-potential', relation: 'parallel', note: 'Planned: the electric potential of a point charge has the same 1/r form.' },
+    { id: 'col-potential', relation: 'parallel', note: 'The electric potential of a point charge has the same 1/r form.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 13 “Gravitation”, sections 13.3 “Gravitational Potential Energy and Total Energy”, 13.4 “Satellite Orbits and Energy”, 13.5 “Kepler’s Laws of Planetary Motion” and 13.7 “Einstein’s Theory of Gravity”', usedFor: 'Potential energy −GMm/r, escape speed, orbital energy, Kepler III, limits.' },
@@ -801,7 +801,7 @@ export const colShm: Lesson = {
     { id: 'hs-oscillations', relation: 'foundation', note: 'Period formulas and vocabulary.' },
     { id: 'math-diff-eq', relation: 'foundation', note: 'The oscillator equation; the Euler lab.' },
     { id: 'col-waves', relation: 'extension', note: 'Oscillations travelling through a medium.' },
-    { id: 'col-ac-circuits', relation: 'parallel', note: 'Planned: LC circuits obey the same equation.' },
+    { id: 'col-ac-circuits', relation: 'parallel', note: 'LC circuits obey the same equation.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 15 “Oscillations”, sections 15.1 “Simple Harmonic Motion”, 15.2 “Energy in Simple Harmonic Motion”, 15.3 “Comparing Simple Harmonic Motion and Circular Motion”, 15.4 “Pendulums” and 15.5 “Damped Oscillations”', usedFor: 'SHM equation and solution, energy, pendulum, damping.' },

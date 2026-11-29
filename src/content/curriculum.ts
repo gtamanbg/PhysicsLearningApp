@@ -101,13 +101,6 @@ export const PLANNED: PlannedNode[] = [
   // Track B
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
   // Track C
-  P('col-electric-field', 'col', 'col-m9', 'Electric fields', 'Coulomb’s law, field of point charges and simple distributions.', ['hs-charge-field', 'col-vectors']),
-  P('col-potential', 'col', 'col-m9', 'Electric potential', 'Potential as work per charge; V from E by integration.', ['col-electric-field', 'math-integrals']),
-  P('col-capacitance', 'col', 'col-m9', 'Capacitance and dielectrics', 'Parallel-plate capacitor, energy stored.', ['col-potential']),
-  P('col-rc-circuits', 'col', 'col-m9', 'DC and RC circuits', 'Kirchhoff’s laws, charging a capacitor as a differential equation.', ['col-capacitance', 'el-series-parallel', 'math-diff-eq', 'math-exp-log']),
-  P('col-magnetic-force', 'col', 'col-m10', 'Magnetic forces and fields', 'Force on moving charges and currents; Biot–Savart and Ampère qualitatively.', ['col-electric-field', 'col-vectors']),
-  P('col-faraday', 'col', 'col-m10', 'Faraday’s law and inductance', 'Flux, induced emf, Lenz’s law, self-inductance.', ['col-magnetic-force', 'math-derivatives']),
-  P('col-ac-circuits', 'col', 'col-m11', 'AC circuits and phasors', 'Reactance, impedance, resonance with phasors and complex numbers.', ['col-faraday', 'el-ac-rms', 'math-complex']),
   P('col-geometric-optics', 'col', 'col-m12', 'Geometric optics', 'Refraction, thin-lens equation, optical instruments.', ['hs-lenses']),
   P('col-wave-optics', 'col', 'col-m12', 'Wave optics', 'Interference and diffraction.', ['col-geometric-optics', 'col-waves']),
   P('col-relativity-intro', 'col', 'col-m13', 'Special relativity (optional introduction)', 'Postulates, time dilation — beyond typical first-year scope.', ['col-momentum-collisions'], [], { optional: true }),
@@ -129,6 +122,6 @@ export const ROUTES: Route[] = [
   {
     id: 'route-college', title: 'Calculus-based college path',
     summary: 'For revisiting mechanics with derivatives and integrals. Assumes the school motion and energy lessons (or equivalent knowledge).',
-    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-trig', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-forces', 'col-newton-models', 'math-exp-log', 'math-diff-eq', 'col-friction-drag', 'col-circular-dynamics', 'hs-work-energy-power', 'col-variable-force-work', 'col-potential-energy', 'col-momentum-collisions', 'col-rotation', 'col-torque', 'col-angular-momentum', 'col-gravitation', 'math-sine', 'col-shm', 'col-waves', 'hs-gases', 'col-first-law', 'col-kinetic-theory', 'col-second-law'],
+    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-trig', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-forces', 'col-newton-models', 'math-exp-log', 'math-diff-eq', 'col-friction-drag', 'col-circular-dynamics', 'hs-work-energy-power', 'col-variable-force-work', 'col-potential-energy', 'col-momentum-collisions', 'col-rotation', 'col-torque', 'col-angular-momentum', 'col-gravitation', 'math-sine', 'col-shm', 'col-waves', 'hs-gases', 'col-first-law', 'col-kinetic-theory', 'col-second-law', 'hs-charge-field', 'col-electric-field', 'col-potential', 'col-capacitance', 'el-series-parallel', 'col-rc-circuits', 'col-magnetic-force', 'col-faraday', 'el-ac-rms', 'math-complex', 'col-ac-circuits'],
   },
 ];

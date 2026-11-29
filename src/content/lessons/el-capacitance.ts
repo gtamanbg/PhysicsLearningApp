@@ -153,7 +153,7 @@ export const elCapacitance: Lesson = {
     { id: 'el-inductance', relation: 'parallel', note: 'The magnetic counterpart: ½LI², τ = L/R.' },
     { id: 'el-impedance', relation: 'application', note: 'Capacitive reactance in AC circuits.' },
     { id: 'el-power-factor', relation: 'application', note: 'Capacitors correct power factor.' },
-    { id: 'col-capacitance', relation: 'extension', note: 'Planned: capacitance from electric fields with calculus.' },
+    { id: 'col-capacitance', relation: 'extension', note: 'Capacitance from electric fields with calculus.' },
     { id: 'el-ev-storage-res', relation: 'extension', note: 'energy storage in installations.' },
   ],
   sources: [

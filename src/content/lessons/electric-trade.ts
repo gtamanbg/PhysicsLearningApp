@@ -147,7 +147,7 @@ export const elSeriesParallel: Lesson = {
     { id: 'el-protection', relation: 'application', note: 'Overload and short-circuit faults, and the devices that respond to them.' },
     { id: 'el-kirchhoff', relation: 'extension', note: 'networks that need simultaneous equations.' },
     { id: 'hs-simple-circuits', relation: 'parallel', note: 'The school-level version of series and parallel circuits.' },
-    { id: 'col-rc-circuits', relation: 'extension', note: 'Planned college treatment with capacitors.' },
+    { id: 'col-rc-circuits', relation: 'extension', note: 'College treatment with capacitors.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 21 “Circuits and DC Instruments”, sections 21.1 “Resistors in Series and Parallel”, 21.3 “Kirchhoff’s Rules”, 21.4 “DC Voltmeters and Ammeters”', usedFor: 'Series/parallel rules, Kirchhoff’s laws, meter connection and loading.' },
@@ -290,7 +290,7 @@ export const elAcRms: Lesson = {
     { id: 'math-sine', relation: 'foundation', note: 'Amplitude, period, frequency and phase.' },
     { id: 'el-power-factor', relation: 'extension', note: 'real, reactive and apparent power.' },
     { id: 'el-three-phase', relation: 'extension', note: 'three phase-shifted voltages, 230/400 V.' },
-    { id: 'col-ac-circuits', relation: 'extension', note: 'Planned college treatment with phasors.' },
+    { id: 'col-ac-circuits', relation: 'extension', note: 'College treatment with phasors.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 20, section 20.5 “Alternating Current versus Direct Current” (RMS values, average power)', usedFor: 'RMS definition and AC power for resistive loads.' },

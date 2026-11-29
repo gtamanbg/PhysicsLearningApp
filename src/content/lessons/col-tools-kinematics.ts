@@ -343,7 +343,7 @@ export const colVectors: Lesson = {
     { id: 'math-vectors', relation: 'foundation', note: 'Two-dimensional components.' },
     { id: 'col-projectiles', relation: 'application', note: 'Position, velocity and acceleration as vectors.' },
     { id: 'col-torque', relation: 'application', note: 'Torque as a cross product.' },
-    { id: 'col-magnetic-force', relation: 'application', note: 'Planned: F = qv × B.' },
+    { id: 'col-magnetic-force', relation: 'application', note: 'F = qv × B.' },
     { id: 'col-variable-force-work', relation: 'parallel', note: 'Work as a dot product, generalised to an integral along a path.' },
   ],
   sources: [

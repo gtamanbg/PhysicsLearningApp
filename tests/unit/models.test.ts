@@ -938,3 +938,69 @@ describe('college thermodynamics', () => {
     expect(m.entropyIsothermal(1, 1, 2)).toBeCloseTo(5.763, 3);
   });
 });
+
+describe('college electromagnetism models', () => {
+  it('electric field and potential', async () => {
+    const m = await import('../../src/models/col5');
+    const dip = [{ q: 2e-6, x: 0, y: 0 }, { q: -2e-6, x: 0.1, y: 0 }];
+    const mid = m.fieldAt(dip, 0.05, 0);
+    expect(mid.E).toBeCloseTo(1.4384e7, -3);
+    expect(mid.Ex).toBeGreaterThan(0);
+    expect(mid.V).toBeCloseTo(0, 6);
+    expect(m.fieldAt(dip, -0.05, 0).V).toBeCloseTo(2.3973e5, -1);
+    // zero-field point between +4 µC and +1 µC 0.3 m apart
+    expect(m.fieldAt([{ q: 4e-6, x: 0, y: 0 }, { q: 1e-6, x: 0.3, y: 0 }], 0.2, 0).E).toBeLessThan(1e-6);
+    // E = −dV/dx numerically
+    const h = 1e-6, x = 0.13;
+    expect(-(m.fieldAt(dip, x + h, 0).V - m.fieldAt(dip, x - h, 0).V) / (2 * h)).toBeCloseTo(m.fieldAt(dip, x, 0).Ex, -2);
+    expect(m.lineChargeField(5e-9, 0.1)).toBeCloseTo(899, 6);
+    expect(m.sheetField(1e-6)).toBeCloseTo(56471.6, 0);
+    expect(m.acceleratedSpeed(1000)).toBeCloseTo(1.8755e7, -3);
+  });
+  it('capacitance and RC', async () => {
+    const m = await import('../../src/models/col5');
+    const C = m.parallelPlateC(0.01, 1e-4);
+    expect(C).toBeCloseTo(8.854e-10, 15);
+    expect(m.capEnergy(C, 100)).toBeCloseTo(4.427e-6, 9);
+    expect(m.energyDensity(1e6) * 0.01 * 1e-4).toBeCloseTo(m.capEnergy(C, 100), 12);
+    expect(m.seriesC(3, 6)).toBeCloseTo(2, 12);
+    const rc = m.rcCharging(12, 1e4, 470e-6);
+    expect(rc.tau).toBeCloseTo(4.7, 12);
+    expect(rc.i(0)).toBeCloseTo(1.2e-3, 12);
+    expect(rc.q(rc.tau * Math.log(10)) / (470e-6 * 12)).toBeCloseTo(0.9, 12);
+    // heat in R by numerical integration equals ½CE²
+    let Q = 0; const dt = rc.tau / 2000;
+    for (let t = 0; t < 20 * rc.tau; t += dt) Q += rc.i(t + dt / 2) ** 2 * 1e4 * dt;
+    expect(Q).toBeCloseTo(rc.heat, 5);
+    expect(rc.supplied).toBeCloseTo(rc.heat + rc.stored, 12);
+  });
+  it('magnetic forces and induction', async () => {
+    const m = await import('../../src/models/col5');
+    const p = m.cyclotron(m.E_CH, m.M_P, 1e6, 0.5);
+    expect(p.r).toBeCloseTo(0.020886, 5);
+    expect(p.f).toBeCloseTo(7.620e6, -3);
+    expect(m.cyclotron(m.E_CH, m.M_P, 2e6, 0.5).T).toBeCloseTo(p.T, 15);
+    expect(m.solenoidB(1000, 0.5, 2)).toBeCloseTo(5.0265e-3, 7);
+    expect(m.loopCentreB(5, 0.02)).toBeCloseTo(1.5708e-4, 8);
+    expect(m.parallelWireForce(10, 10, 0.1)).toBeCloseTo(2e-4, 12);
+    const rod = m.slidingRod(0.5, 0.2, 4, 2);
+    expect(rod.emf).toBeCloseTo(0.4, 12); expect(rod.I).toBeCloseTo(0.2, 12); expect(rod.F).toBeCloseTo(0.02, 12); expect(rod.P).toBeCloseTo(0.08, 12);
+    expect(rod.P).toBeCloseTo(rod.Pelec, 12);
+    expect(m.solenoidL(500, 1e-3, 0.5)).toBeCloseTo(6.2832e-4, 8);
+    expect(m.solenoidL(400, 2e-3, 0.25)).toBeCloseTo(1.6085e-3, 7);
+  });
+  it('series RLC', async () => {
+    const m = await import('../../src/models/col5');
+    const s = m.seriesRLC(20, 0.2, 47e-6, 50);
+    expect(s.XL).toBeCloseTo(62.83, 2);
+    expect(s.XC).toBeCloseTo(67.73, 2);
+    expect(s.Z).toBeCloseTo(20.59, 2);
+    expect(s.I).toBeCloseTo(11.17, 2);
+    expect(s.phase).toBeCloseTo(-13.76, 1);
+    const f0 = m.resonance(0.1, 100e-6);
+    expect(f0).toBeCloseTo(50.33, 2);
+    expect(m.seriesRLC(10, 0.1, 100e-6, f0).Z).toBeCloseTo(10, 9);
+    expect(m.qFactor(10, 0.1, 100e-6)).toBeCloseTo(3.1623, 4);
+    expect(m.qFactor(5, 0.2, 20e-6)).toBeCloseTo(20, 9);
+  });
+});

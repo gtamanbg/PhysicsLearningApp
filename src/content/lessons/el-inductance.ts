@@ -160,7 +160,7 @@ export const elInductance: Lesson = {
     { id: 'el-automation-basics', relation: 'application', note: 'Relay and contactor coils and their suppression.' },
     { id: 'el-transformers', relation: 'application', note: 'Mutual induction between two coils.' },
     { id: 'el-impedance', relation: 'extension', note: 'reactance and impedance in AC circuits.' },
-    { id: 'col-rc-circuits', relation: 'parallel', note: 'Planned: the same exponential behaviour in RC circuits.' },
+    { id: 'col-rc-circuits', relation: 'parallel', note: 'The same exponential behaviour in RC circuits.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 23, sections 23.9 “Inductance”, 23.10 “RL Circuits” and 23.11 “Reactance, Inductive and Capacitive”', usedFor: 'Self-inductance, energy in an inductor, RL time constant, inductive reactance.' },

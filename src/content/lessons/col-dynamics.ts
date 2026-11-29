@@ -652,7 +652,7 @@ export const colPotentialEnergy: Lesson = {
     { id: 'hs-energy-conservation', relation: 'foundation', note: 'Energy conservation with mgh and ½mv².' },
     { id: 'col-gravitation', relation: 'extension', note: 'Gravitational potential energy −GMm/r.' },
     { id: 'col-shm', relation: 'extension', note: 'Small oscillations about a stable minimum.' },
-    { id: 'col-potential', relation: 'parallel', note: 'Planned: electric potential, the same idea per unit charge.' },
+    { id: 'col-potential', relation: 'parallel', note: 'Electric potential, the same idea per unit charge.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 8 “Potential Energy and Conservation of Energy”, sections 8.1 “Potential Energy of a System”, 8.2 “Conservative and Non-Conservative Forces”, 8.3 “Conservation of Energy” and 8.4 “Potential Energy Diagrams and Stability”', usedFor: 'Conservative forces, F = −dU/dx, energy diagrams, stability.' },

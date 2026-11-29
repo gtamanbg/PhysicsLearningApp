@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { CapacitorEnergyPlot, DipoleField, ParticleInB, PotentialProfile, ResonanceCurves, RodOnRails } from './col5';
 import { CarnotCycle, Microstates, WallCollision } from './col4';
 import { GravityWell, InertiaShapes, RadianFig, ShmCircle, TorqueFig, TravellingWave } from './col3';
 import { BankedCurveFig, Collision2DFig, DragCurves, EnergyDiagramFig, ImpulseFig, InclinePulleyFig } from './col2';
@@ -150,4 +151,10 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'carnot-cycle': CarnotCycle,
   'wall-collision': WallCollision,
   'microstates': Microstates,
+  'dipole-field': DipoleField,
+  'potential-profile': PotentialProfile,
+  'capacitor-energy-plot': CapacitorEnergyPlot,
+  'particle-in-b': ParticleInB,
+  'rod-on-rails': RodOnRails,
+  'resonance-curves': ResonanceCurves,
 };

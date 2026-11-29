@@ -134,7 +134,7 @@ export const hsElectricalQuantities: Lesson = {
   connections: [
     { id: 'el-ohms-law-power', relation: 'application', note: 'Trade application: Ohm’s law, its limits, and power in loads and conductors.' },
     { id: 'el-series-parallel', relation: 'application', note: 'Simulated measurements in series and parallel circuits.' },
-    { id: 'col-potential', relation: 'extension', note: 'Planned college treatment: potential as work per charge, from the electric field.' },
+    { id: 'col-potential', relation: 'extension', note: 'College treatment: potential as work per charge, from the electric field.' },
     { id: 'hs-work-energy-power', relation: 'foundation', note: 'Energy and power in general.' },
   ],
   sources: [
@@ -296,7 +296,7 @@ export const elOhmsLaw: Lesson = {
     { id: 'hs-electrical-quantities', relation: 'foundation', note: 'The definitions of I, V, R and P.' },
     { id: 'el-series-parallel', relation: 'extension', note: 'Combining resistors; simulated measurements.' },
     { id: 'el-conductor-resistance', relation: 'extension', note: 'conductor resistance and illustrative voltage drop in more depth.' },
-    { id: 'col-rc-circuits', relation: 'extension', note: 'Planned college treatment of circuits with Kirchhoff’s laws and capacitors.' },
+    { id: 'col-rc-circuits', relation: 'extension', note: 'College treatment of circuits with Kirchhoff’s laws and capacitors.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 20, sections 20.2 “Ohm’s Law: Resistance and Simple Circuits”, 20.3 “Resistance and Resistivity” (incl. temperature variation) and 20.4 “Electric Power and Energy”', usedFor: 'Ohm’s law and its limits, resistivity values, power forms.' },

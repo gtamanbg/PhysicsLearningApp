@@ -145,7 +145,7 @@ export const elKirchhoff: Lesson = {
     { id: 'math-simultaneous', relation: 'foundation', note: 'Solving the resulting equations.' },
     { id: 'el-series-parallel', relation: 'foundation', note: 'Series and parallel rules are special cases.' },
     { id: 'el-ev-storage-res', relation: 'application', note: 'batteries, chargers and PV sources sharing a network.' },
-    { id: 'col-rc-circuits', relation: 'extension', note: 'Planned college treatment with capacitors and differential equations.' },
+    { id: 'col-rc-circuits', relation: 'extension', note: 'College treatment with capacitors and differential equations.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 21 “Circuits and DC Instruments”, section 21.3 “Kirchhoff’s Rules”', usedFor: 'The two rules, sign conventions, worked approach.' },

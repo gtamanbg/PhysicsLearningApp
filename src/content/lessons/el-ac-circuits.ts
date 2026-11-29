@@ -134,7 +134,7 @@ export const elImpedance: Lesson = {
     { id: 'el-ac-rms', relation: 'foundation', note: 'RMS values and phase.' },
     { id: 'el-power-factor', relation: 'application', note: 'Phase angle → power factor.' },
     { id: 'el-phasors', relation: 'extension', note: 'The same with complex numbers (optional).' },
-    { id: 'col-ac-circuits', relation: 'extension', note: 'Planned: AC circuits with calculus and complex numbers.' },
+    { id: 'col-ac-circuits', relation: 'extension', note: 'AC circuits with calculus and complex numbers.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 23, sections 23.11 “Reactance, Inductive and Capacitive” and 23.12 “RLC Series AC Circuits”', usedFor: 'Reactances, phase relations, series impedance, resonance.' },
@@ -415,7 +415,7 @@ export const elPhasors: Lesson = {
     { id: 'el-impedance', relation: 'foundation', note: 'Reactance and impedance.' },
     { id: 'el-power-factor', relation: 'application', note: 'Correction by adding currents.' },
     { id: 'el-three-phase', relation: 'application', note: 'Phasor sums of three-phase currents.' },
-    { id: 'col-ac-circuits', relation: 'extension', note: 'Planned: the college treatment with calculus.' },
+    { id: 'col-ac-circuits', relation: 'extension', note: 'The college treatment with calculus.' },
   ],
   sources: [
     { source: 'osx-up2', locator: 'Chapter 15 “Alternating-Current Circuits”, sections 15.2, 15.3 and 15.4', usedFor: 'Phasor representation, impedance, power in AC circuits.' },

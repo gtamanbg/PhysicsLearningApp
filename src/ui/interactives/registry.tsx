@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { CyclotronLab, FieldMapLab, MotionalEmfLab, RlcResonanceLab } from './EMLabs';
 import { EntropyMixLab, MaxwellLab, PVProcessLab } from './ThermoLabs';
 import { OrbitLab, RollingLab, ShmEnergyLab, SkaterLab, StandingWaveLab } from './RotationLabs';
 import { BankedCurveLab, DragLab, EnergyDiagramLab, InclinePulleyLab } from './DynamicsLabs';
@@ -96,4 +97,8 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'pv-process-lab': PVProcessLab,
   'maxwell-lab': MaxwellLab,
   'entropy-mix-lab': EntropyMixLab,
+  'field-map-lab': FieldMapLab,
+  'cyclotron-lab': CyclotronLab,
+  'motional-emf-lab': MotionalEmfLab,
+  'rlc-resonance-lab': RlcResonanceLab,
 };
