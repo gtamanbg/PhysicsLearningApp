@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { BlackbodyCurves, ConcaveMirror, DoubleSlitGeometry, GammaPlot, LightClock, Telescope, ThinFilm } from './col6';
 import { CapacitorEnergyPlot, DipoleField, ParticleInB, PotentialProfile, ResonanceCurves, RodOnRails } from './col5';
 import { CarnotCycle, Microstates, WallCollision } from './col4';
 import { GravityWell, InertiaShapes, RadianFig, ShmCircle, TorqueFig, TravellingWave } from './col3';
@@ -157,4 +158,11 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'particle-in-b': ParticleInB,
   'rod-on-rails': RodOnRails,
   'resonance-curves': ResonanceCurves,
+  'concave-mirror': ConcaveMirror,
+  'telescope': Telescope,
+  'double-slit': DoubleSlitGeometry,
+  'thin-film': ThinFilm,
+  'light-clock': LightClock,
+  'gamma-plot': GammaPlot,
+  'blackbody-curves': BlackbodyCurves,
 };

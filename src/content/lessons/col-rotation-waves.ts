@@ -957,7 +957,7 @@ export const colWaves: Lesson = {
     { id: 'col-shm', relation: 'foundation', note: 'Each point of the medium is a simple harmonic oscillator.' },
     { id: 'hs-waves', relation: 'foundation', note: 'v = fλ and wave types.' },
     { id: 'col-dimensional-analysis', relation: 'parallel', note: 'The same √(F/μ) found from dimensions alone.' },
-    { id: 'col-wave-optics', relation: 'extension', note: 'Planned: superposition of light waves.' },
+    { id: 'col-wave-optics', relation: 'extension', note: 'Superposition of light waves.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 16 “Waves”, sections 16.2 “Mathematics of Waves”, 16.3 “Wave Speed on a Stretched String”, 16.4 “Energy and Power of a Wave”, 16.5 “Interference of Waves” and 16.6 “Standing Waves and Resonance”', usedFor: 'Wave functions, string wave speed, power, superposition, standing waves.' },

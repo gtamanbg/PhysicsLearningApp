@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { BlackbodyLab, InterferenceLab, RelativityLab } from './ModernLabs';
 import { CyclotronLab, FieldMapLab, MotionalEmfLab, RlcResonanceLab } from './EMLabs';
 import { EntropyMixLab, MaxwellLab, PVProcessLab } from './ThermoLabs';
 import { OrbitLab, RollingLab, ShmEnergyLab, SkaterLab, StandingWaveLab } from './RotationLabs';
@@ -101,4 +102,7 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'cyclotron-lab': CyclotronLab,
   'motional-emf-lab': MotionalEmfLab,
   'rlc-resonance-lab': RlcResonanceLab,
+  'interference-lab': InterferenceLab,
+  'relativity-lab': RelativityLab,
+  'blackbody-lab': BlackbodyLab,
 };

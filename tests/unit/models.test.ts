@@ -1004,3 +1004,56 @@ describe('college electromagnetism models', () => {
     expect(m.qFactor(5, 0.2, 20e-6)).toBeCloseTo(20, 9);
   });
 });
+
+describe('college optics and modern physics models', () => {
+  it('geometric optics', async () => {
+    const m = await import('../../src/models/col6');
+    expect(m.mirror(10, 30).di).toBeCloseTo(15, 9);
+    expect(m.lensmaker(1.5, 20, -20)).toBeCloseTo(20, 9);
+    expect(m.lensmaker(1.6, 30, -30)).toBeCloseTo(25, 9);
+    const sys = m.twoLens(10, 15, 40, 15);
+    expect(sys.di1).toBeCloseTo(30, 9);
+    expect(sys.di2).toBeCloseTo(-30, 9);
+    expect(sys.m).toBeCloseTo(-6, 9);
+    expect(m.twoLens(20, 10, 80, 30).m).toBeCloseTo(2, 9);
+    expect(m.telescopeM(120, 4)).toBeCloseTo(-30, 9);
+  });
+  it('wave optics', async () => {
+    const m = await import('../../src/models/col6');
+    expect(m.fringeSpacing(600e-9, 2, 2e-4)).toBeCloseTo(6e-3, 12);
+    expect(m.gratingAngle(1e-3 / 600, 1, 589e-9)).toBeCloseTo(20.70, 2);
+    expect(m.gratingAngle(1e-3 / 600, 2, 589e-9)).toBeCloseTo(44.98, 2);
+    expect(m.gratingAngle(1e-3 / 600, 3, 589e-9)).toBeNull();
+    expect(m.arCoating(600e-9, 1.38)).toBeCloseTo(108.7e-9, 10);
+    expect(m.rayleigh(550e-9, 0.1)).toBeCloseTo(6.71e-6, 8);
+    // bright fringe at d sin θ = λ, dark at λ/2; single-slit minimum at a sin θ = λ
+    expect(m.doubleSlit(2e-4, 600e-9, Math.asin(600e-9 / 2e-4))).toBeCloseTo(1, 9);
+    expect(m.doubleSlit(2e-4, 600e-9, Math.asin(300e-9 / 2e-4))).toBeCloseTo(0, 9);
+    expect(m.singleSlit(5e-5, 600e-9, Math.asin(600e-9 / 5e-5))).toBeCloseTo(0, 9);
+    expect(m.grating(8, 2e-6, 600e-9, Math.asin(0.3))).toBeCloseTo(1, 9);
+  });
+  it('relativity', async () => {
+    const m = await import('../../src/models/col6');
+    expect(m.gamma(0.6)).toBeCloseTo(1.25, 12);
+    expect(m.gamma(0.995)).toBeCloseTo(10.01, 2);
+    expect(m.velocityAdd(0.5, 0.5)).toBeCloseTo(0.8, 12);
+    expect(m.velocityAdd(0.99, 1)).toBeCloseTo(1, 12);
+    expect(m.relKE(0.8).rel * 938.27).toBeCloseTo(625.5, 1);
+    expect(m.relKE(0.001).rel / m.relKE(0.001).classical).toBeCloseTo(1, 5);
+  });
+  it('photons and matter waves', async () => {
+    const m = await import('../../src/models/col6');
+    expect(m.wienPeak(5800) * 1e9).toBeCloseTo(499.7, 1);
+    expect(m.stefan(1000)).toBeCloseTo(56700, 6);
+    expect(m.comptonShift(180) * 1e12).toBeCloseTo(4.853, 3);
+    expect(m.deBroglieV(100) * 1e9).toBeCloseTo(0.1227, 4);
+    // Planck curve peaks where Wien says
+    const T = 4000, lp = m.wienPeak(T);
+    expect(m.planck(lp, T)).toBeGreaterThan(m.planck(lp * 0.98, T));
+    expect(m.planck(lp, T)).toBeGreaterThan(m.planck(lp * 1.02, T));
+    // ∫B dλ over all λ × π equals σT⁴
+    let s = 0; const dl = 1e-9;
+    for (let l = 50e-9; l < 200e-6; l += dl) s += m.planck(l + dl / 2, T) * dl;
+    expect((Math.PI * s) / m.stefan(T)).toBeCloseTo(1, 2);
+  });
+});

@@ -101,10 +101,6 @@ export const PLANNED: PlannedNode[] = [
   // Track B
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
   // Track C
-  P('col-geometric-optics', 'col', 'col-m12', 'Geometric optics', 'Refraction, thin-lens equation, optical instruments.', ['hs-lenses']),
-  P('col-wave-optics', 'col', 'col-m12', 'Wave optics', 'Interference and diffraction.', ['col-geometric-optics', 'col-waves']),
-  P('col-relativity-intro', 'col', 'col-m13', 'Special relativity (optional introduction)', 'Postulates, time dilation — beyond typical first-year scope.', ['col-momentum-collisions'], [], { optional: true }),
-  P('col-quantum-intro', 'col', 'col-m13', 'Quantum physics (optional introduction)', 'Photons, wave–particle duality, energy levels.', ['col-wave-optics'], [], { optional: true }),
   // Math
 ];
 
@@ -122,6 +118,6 @@ export const ROUTES: Route[] = [
   {
     id: 'route-college', title: 'Calculus-based college path',
     summary: 'For revisiting mechanics with derivatives and integrals. Assumes the school motion and energy lessons (or equivalent knowledge).',
-    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-trig', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-forces', 'col-newton-models', 'math-exp-log', 'math-diff-eq', 'col-friction-drag', 'col-circular-dynamics', 'hs-work-energy-power', 'col-variable-force-work', 'col-potential-energy', 'col-momentum-collisions', 'col-rotation', 'col-torque', 'col-angular-momentum', 'col-gravitation', 'math-sine', 'col-shm', 'col-waves', 'hs-gases', 'col-first-law', 'col-kinetic-theory', 'col-second-law', 'hs-charge-field', 'col-electric-field', 'col-potential', 'col-capacitance', 'el-series-parallel', 'col-rc-circuits', 'col-magnetic-force', 'col-faraday', 'el-ac-rms', 'math-complex', 'col-ac-circuits'],
+    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-trig', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-forces', 'col-newton-models', 'math-exp-log', 'math-diff-eq', 'col-friction-drag', 'col-circular-dynamics', 'hs-work-energy-power', 'col-variable-force-work', 'col-potential-energy', 'col-momentum-collisions', 'col-rotation', 'col-torque', 'col-angular-momentum', 'col-gravitation', 'math-sine', 'col-shm', 'col-waves', 'hs-gases', 'col-first-law', 'col-kinetic-theory', 'col-second-law', 'hs-charge-field', 'col-electric-field', 'col-potential', 'col-capacitance', 'el-series-parallel', 'col-rc-circuits', 'col-magnetic-force', 'col-faraday', 'el-ac-rms', 'math-complex', 'col-ac-circuits', 'hs-lenses', 'col-geometric-optics', 'col-wave-optics', 'col-relativity-intro', 'col-quantum-intro'],
   },
 ];

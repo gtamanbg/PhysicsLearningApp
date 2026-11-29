@@ -674,7 +674,7 @@ export const colRelativeMotion: Lesson = {
   connections: [
     { id: 'col-projectiles', relation: 'foundation', note: 'Vector kinematics.' },
     { id: 'hs-scalars-vectors', relation: 'foundation', note: 'Adding velocities head to tail.' },
-    { id: 'col-relativity-intro', relation: 'extension', note: 'Planned: what replaces velocity addition at high speeds.' },
+    { id: 'col-relativity-intro', relation: 'extension', note: 'What replaces velocity addition at high speeds.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 4 “Motion in Two and Three Dimensions”, section 4.5 “Relative Motion in One and Two Dimensions”', usedFor: 'Frames, relative position and velocity, Galilean relativity.' },
