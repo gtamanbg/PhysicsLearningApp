@@ -98,11 +98,6 @@ const P = (id: string, track: PlannedNode['track'], module: string, title: strin
 
 export const PLANNED: PlannedNode[] = [
   // Track A
-  P('hs-uncertainty', 'hs', 'hs-m1', 'Estimation, uncertainty and significant figures', 'Order-of-magnitude estimates, measurement uncertainty, precision versus accuracy, and significant figures.', ['hs-measurement']),
-  P('hs-density', 'hs', 'hs-m1', 'Density', 'Mass per unit volume, measuring density, and why ice floats.', ['hs-measurement', 'math-geometry']),
-  P('hs-scalars-vectors', 'hs', 'hs-m1', 'Scalars and vectors', 'Quantities with and without direction; adding displacements.', ['hs-measurement', 'math-vectors']),
-  P('hs-free-fall', 'hs', 'hs-m2', 'Free fall', 'Motion under gravity with and without air resistance.', ['hs-acceleration']),
-  P('hs-projectiles', 'hs', 'hs-m2', 'Projectile motion (extension)', 'Independent horizontal and vertical motion.', ['hs-free-fall', 'math-vectors'], [], { optional: true }),
   P('hs-friction', 'hs', 'hs-m3', 'Friction', 'Static and kinetic friction, and when the simple friction model fails.', ['hs-forces']),
   P('hs-equilibrium', 'hs', 'hs-m3', 'Equilibrium and moments', 'Balanced forces and turning effects; levers.', ['hs-forces']),
   P('hs-gravitation', 'hs', 'hs-m3', 'Gravitation', 'Newton’s law of gravitation; weight on other planets.', ['hs-forces', 'math-powers']),
@@ -170,7 +165,7 @@ export const ROUTES: Route[] = [
   {
     id: 'route-school', title: 'High-school path',
     summary: 'The school sequence with mathematics refreshers placed just before they are first needed.',
-    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'math-geometry', 'math-trig', 'math-vectors', 'hs-forces', 'math-proportionality', 'hs-work-energy-power', 'hs-electrical-quantities'],
+    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'hs-uncertainty', 'math-geometry', 'hs-density', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'hs-free-fall', 'math-trig', 'math-vectors', 'hs-scalars-vectors', 'hs-projectiles', 'hs-forces', 'math-proportionality', 'hs-work-energy-power', 'hs-electrical-quantities'],
   },
   {
     id: 'route-electrician', title: 'Electrician-preparation route',

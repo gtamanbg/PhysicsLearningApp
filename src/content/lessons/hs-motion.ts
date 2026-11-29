@@ -375,7 +375,7 @@ export const hsAcceleration: Lesson = {
     { id: 'hs-forces', relation: 'extension', note: 'What causes acceleration: net force, F = ma.' },
     { id: 'col-calculus-motion', relation: 'extension', note: 'College treatment: a = dv/dt, displacement as an integral, and changing acceleration.' },
     { id: 'math-integrals', relation: 'foundation', note: 'The “area under the graph” idea, made general.' },
-    { id: 'hs-free-fall', relation: 'application', note: 'Planned: constant acceleration due to gravity.' },
+    { id: 'hs-free-fall', relation: 'application', note: 'Constant acceleration due to gravity.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 2 “Kinematics”, sections 2.4 “Acceleration”, 2.5 “Motion Equations for Constant Acceleration in One Dimension” and 2.8 “Graphical Analysis of One-Dimensional Motion”', usedFor: 'Definition of acceleration, constant-acceleration equations, v–t graph interpretation.' },

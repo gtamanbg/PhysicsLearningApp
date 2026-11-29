@@ -14,6 +14,7 @@ import { SocketTesterLab, ThreePhaseLab } from './SupplyLabs';
 import { EarthingLab, MotorLab } from './MachineLabs';
 import { ImpedanceLab, PowerFactorLab, RCLab } from './ReactiveLabs';
 import { EvPvLab, RatingLab } from './RatingLabs';
+import { ProjectileLab } from './ProjectileLab';
 import { EulerLab } from './EulerLab';
 
 /**
@@ -54,6 +55,7 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'impedance-lab': ImpedanceLab,
   'power-factor-lab': PowerFactorLab,
   'rating-lab': RatingLab,
+  'projectile-lab': ProjectileLab,
   'ev-pv-lab': EvPvLab,
   'euler-lab': EulerLab,
 };

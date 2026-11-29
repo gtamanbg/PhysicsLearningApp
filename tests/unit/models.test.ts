@@ -603,3 +603,38 @@ describe('quadratics, exponentials and differential equations (hand-calculated f
     expect(Math.max(...osc.map(([, x]) => Math.abs(x)))).toBeGreaterThan(1.5);
   });
 });
+
+describe('high-school models: uncertainty, vectors, free fall, projectiles', () => {
+  it('uncertainty rules', async () => {
+    const m = await import('../../src/models/hs1');
+    const r = m.meanAndSpread([14.2, 14.5, 14.3, 14.6, 14.4]);
+    expect(r.mean).toBeCloseTo(14.4, 10);
+    expect(r.half).toBeCloseTo(0.2, 10);
+    expect(m.pctUnc([250, 1], [92, 2])).toBeCloseTo(2.5739, 3);
+    expect(m.addUnc(0.1, 0.1)).toBeCloseTo(0.2, 12);
+    expect(m.density(162, 60)).toBeCloseTo(2.7, 12);
+  });
+  it('vectors and free fall against hand-calculated values', async () => {
+    const m = await import('../../src/models/hs1');
+    expect(m.resultant(3, 4)).toBe(5);
+    expect(m.angleDeg(4, 3)).toBeCloseTo(53.1301, 4);
+    const drop = m.vertical(20, 0);
+    expect(drop.tGround).toBeCloseTo(2.0193, 4);
+    expect(Math.abs(drop.vImpact)).toBeCloseTo(19.8091, 4);
+    const up = m.vertical(0, 15);
+    expect(up.tTop).toBeCloseTo(1.5291, 4);
+    expect(up.yMax).toBeCloseTo(11.4679, 4);
+    expect(up.tGround).toBeCloseTo(3.0581, 4);
+  });
+  it('projectiles: level range, complementary angles, horizontal launch', async () => {
+    const m = await import('../../src/models/hs1');
+    expect(m.projectile(20, 30).range).toBeCloseTo(35.3119, 3);
+    expect(m.projectile(20, 60).range).toBeCloseTo(m.projectile(20, 30).range, 9);
+    expect(m.projectile(20, 30).hMax).toBeCloseTo(5.0968, 4);
+    expect(m.levelRange(25, 45)).toBeCloseTo(63.7105, 3);
+    expect(m.projectile(3, 0, 1.25).range).toBeCloseTo(1.5145, 4);
+    // launching from a height: the best angle drops below 45°
+    const best = [35, 40, 45].map((a) => m.projectile(10, a, 10).range);
+    expect(best[1]).toBeGreaterThan(best[2]);
+  });
+});

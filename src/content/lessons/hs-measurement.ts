@@ -281,7 +281,7 @@ export const hsMeasurement: Lesson = {
     { id: 'el-ohms-law-power', relation: 'application', note: 'mA, kΩ and kW in Ohm’s-law and power calculations.' },
     { id: 'el-conductor-resistance', relation: 'application', note: 'mm² → m² in conductor-resistance estimates.' },
     { id: 'col-dimensional-analysis', relation: 'extension', note: 'Planned: dimensional analysis as a tool for guessing relationships.' },
-    { id: 'hs-uncertainty', relation: 'extension', note: 'Planned: a full treatment of uncertainty and estimation.' },
+    { id: 'hs-uncertainty', relation: 'extension', note: 'A full treatment of uncertainty and estimation.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 1, section 1.2 “Physical Quantities and Units” and section 1.3 “Accuracy, Precision, and Significant Figures”', usedFor: 'Scope and conventions of SI units, prefixes and significant figures.' },
