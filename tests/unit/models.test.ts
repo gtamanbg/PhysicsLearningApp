@@ -802,3 +802,53 @@ describe('college tools and kinematics', () => {
     expect(m.relVel([0, 200, 0], [50, 0, 0])).toEqual([50, 200, 0]);
   });
 });
+
+describe('college dynamics', () => {
+  it('connected bodies', async () => {
+    const m = await import('../../src/models/col2');
+    const a = m.atwood(3, 5);
+    expect(a.a).toBeCloseTo(2.4525, 4);
+    expect(a.T).toBeCloseTo(36.7875, 4);
+    const ip = m.inclinePulley(4, 3, 30, 0.2);
+    expect(ip.a).toBeCloseTo(0.4304, 3);
+    expect(ip.T).toBeCloseTo(28.139, 2);
+    expect(m.inclinePulley(4, 1, 30, 0.8).moving).toBe(false);
+  });
+  it('drag: terminal speeds, time constant and the ODE solution', async () => {
+    const m = await import('../../src/models/col2');
+    expect(m.quadDrag(80, 1.0, 1.2, 0.7).vt).toBeCloseTo(43.227, 2);
+    const l = m.linearDrag(0.002, 0.001);
+    expect(l.tau).toBeCloseTo(2, 12);
+    expect(l.vt).toBeCloseTo(19.62, 9);
+    expect(l.v(2)).toBeCloseTo(12.402, 2);
+    // the analytic solution satisfies m dv/dt = mg − bv
+    const t = 1.3, h = 1e-5;
+    const dv = (l.v(t + h) - l.v(t - h)) / (2 * h);
+    expect(0.002 * dv).toBeCloseTo(0.002 * 9.81 - 0.001 * l.v(t), 8);
+  });
+  it('banked curve and potential-energy diagram', async () => {
+    const m = await import('../../src/models/col2');
+    const b = m.bankedCurve(100, 15, 0.5);
+    expect(b.ideal).toBeCloseTo(16.213, 2);
+    expect(b.vmax).toBeCloseTo(29.49, 1);
+    expect(b.vmin).toBe(0);
+    expect(m.bankedCurve(100, 15, 0).vmin).toBeCloseTo(b.ideal, 9);
+    const w = m.doubleWell(1, 4);
+    expect(w.U(Math.SQRT2)).toBeCloseTo(-4, 12);
+    expect(w.F(Math.SQRT2)).toBeCloseTo(0, 12);
+    const tp = m.turningPoints(w.U, -2, -2.6, 2.6);
+    expect(tp.length).toBe(4);
+    expect(tp[3]).toBeCloseTo(Math.sqrt(2 + Math.SQRT2), 3);
+  });
+  it('collisions, impulse and centre of mass', async () => {
+    const m = await import('../../src/models/col2');
+    const e = m.elastic1D(1, 4, 3, 0);
+    expect(e.u1).toBeCloseTo(-2, 12);
+    expect(e.u2).toBeCloseTo(2, 12);
+    const s = m.stick2D(1500, [20, 0], 2500, [0, 15]);
+    expect(s.speed).toBeCloseTo(12.006, 2);
+    expect(s.angle).toBeCloseTo(51.34, 1);
+    expect(m.impulse((t) => 500 * t, 0.2)).toBeCloseTo(10, 6);
+    expect(m.centreOfMass([2, 3], [0, 5])).toBeCloseTo(3, 12);
+  });
+});

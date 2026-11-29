@@ -186,7 +186,7 @@ export const hsForces: Lesson = {
   connections: [
     { id: 'hs-work-energy-power', relation: 'extension', note: 'Forces acting through distances transfer energy (work).' },
     { id: 'hs-friction', relation: 'extension', note: 'A closer look at friction models and their limits.' },
-    { id: 'col-newton-models', relation: 'extension', note: 'Planned college treatment: systems of objects, constraints and tension.' },
+    { id: 'col-newton-models', relation: 'extension', note: 'College treatment: systems of objects, constraints and tension.' },
     { id: 'el-transformers', relation: 'parallel', note: 'Magnetic forces between currents follow the same third-law pattern.' },
   ],
   sources: [

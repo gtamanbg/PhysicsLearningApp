@@ -101,11 +101,6 @@ export const PLANNED: PlannedNode[] = [
   // Track B
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
   // Track C
-  P('col-newton-models', 'col', 'col-m3', 'Newtonian models', 'Free-body diagrams with constraints, systems of objects, tension.', ['hs-forces', 'col-vectors']),
-  P('col-friction-drag', 'col', 'col-m3', 'Friction and drag', 'Drag forces and terminal speed via a differential-equation model.', ['col-newton-models', 'math-diff-eq']),
-  P('col-circular-dynamics', 'col', 'col-m3', 'Circular motion dynamics', 'Centripetal force, banked curves.', ['col-newton-models']),
-  P('col-potential-energy', 'col', 'col-m4', 'Potential energy and conservation', 'Conservative forces, F = −dU/dx, energy diagrams.', ['col-variable-force-work', 'math-derivatives']),
-  P('col-momentum-collisions', 'col', 'col-m4', 'Momentum and collisions', 'Impulse as an integral; elastic and inelastic collisions.', ['col-newton-models', 'math-integrals']),
   P('col-rotation', 'col', 'col-m5', 'Rotational kinematics', 'Angular quantities, radians, rolling.', ['col-calculus-motion', 'math-trig']),
   P('col-torque', 'col', 'col-m5', 'Torque and moment of inertia', 'Rotational form of Newton’s second law.', ['col-rotation', 'col-newton-models']),
   P('col-angular-momentum', 'col', 'col-m5', 'Angular momentum', 'Conservation of angular momentum.', ['col-torque']),
@@ -143,6 +138,6 @@ export const ROUTES: Route[] = [
   {
     id: 'route-college', title: 'Calculus-based college path',
     summary: 'For revisiting mechanics with derivatives and integrals. Assumes the school motion and energy lessons (or equivalent knowledge).',
-    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-work-energy-power', 'col-variable-force-work'],
+    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-forces', 'col-newton-models', 'math-diff-eq', 'col-friction-drag', 'col-circular-dynamics', 'hs-work-energy-power', 'col-variable-force-work', 'col-potential-energy', 'col-momentum-collisions'],
   },
 ];

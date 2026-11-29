@@ -517,7 +517,7 @@ export const colProjectiles: Lesson = {
     { id: 'hs-projectiles', relation: 'foundation', note: 'The algebra-based treatment.' },
     { id: 'col-calculus-motion', relation: 'foundation', note: 'One-dimensional calculus kinematics.' },
     { id: 'col-relative-motion', relation: 'extension', note: 'The same motion seen from a moving frame.' },
-    { id: 'col-friction-drag', relation: 'extension', note: 'Planned: what drag does to the trajectory.' },
+    { id: 'col-friction-drag', relation: 'extension', note: 'What drag does to the trajectory.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 4 “Motion in Two and Three Dimensions”, sections 4.1 “Displacement and Velocity Vectors”, 4.2 “Acceleration Vector” and 4.3 “Projectile Motion”', usedFor: 'Vector kinematics, projectile equations, trajectory, range.' },

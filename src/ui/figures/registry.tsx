@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { BankedCurveFig, Collision2DFig, DragCurves, EnergyDiagramFig, ImpulseFig, InclinePulleyFig } from './col2';
 import { DotProjection, PowerLawPlot, RangeVsAngle, RelativeVelocityFig, Vector3D } from './col1';
 import { AreaScale, PowersScale, PrefixLadder, RulerReading } from './measurement';
 import { BalanceFig, FractionBars, GeometryShapes, NumberLine, ProportionGraphs, RiemannFig, RightTriangle, SecantTangent, SineAnnotated, SlopeTriangle, TwoLines, UnitCircle, VectorComponentsFig } from './math';
@@ -132,4 +133,10 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'dot-projection': DotProjection,
   'relative-velocity': RelativeVelocityFig,
   'range-vs-angle': RangeVsAngle,
+  'incline-pulley': InclinePulleyFig,
+  'drag-curves': DragCurves,
+  'banked-curve': BankedCurveFig,
+  'energy-diagram': EnergyDiagramFig,
+  'impulse-graph': ImpulseFig,
+  'collision-2d': Collision2DFig,
 };

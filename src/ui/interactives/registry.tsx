@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { BankedCurveLab, DragLab, EnergyDiagramLab, InclinePulleyLab } from './DynamicsLabs';
 import { DotCrossLab } from './VectorLab3D';
 import { ConversionExplorer } from './ConversionExplorer';
 import { EnergyMeterLab, ForceLab, MotionLab, ProportionLab, VectorLab } from './MechanicsLabs';
@@ -81,4 +82,8 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'ev-pv-lab': EvPvLab,
   'euler-lab': EulerLab,
   'dot-cross-lab': DotCrossLab,
+  'incline-pulley-lab': InclinePulleyLab,
+  'drag-lab': DragLab,
+  'banked-curve-lab': BankedCurveLab,
+  'energy-diagram-lab': EnergyDiagramLab,
 };
