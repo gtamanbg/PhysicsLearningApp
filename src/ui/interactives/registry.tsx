@@ -15,6 +15,7 @@ import { EarthingLab, MotorLab } from './MachineLabs';
 import { ImpedanceLab, PowerFactorLab, RCLab } from './ReactiveLabs';
 import { EvPvLab, RatingLab } from './RatingLabs';
 import { ProjectileLab } from './ProjectileLab';
+import { RefractionLab, LensLab, DecayLab, PhotoelectricLab } from './OpticsLabs';
 import { OscillationLab, WaveLab, CoulombLab } from './WaveLabs';
 import { PressureDepthLab, BuoyancyLab, CalorimetryLab, InsulationLab, GasLab, HeatEngineLab } from './ThermalLabs';
 import { FrictionLab, MomentLab, CollisionLab, RampEnergyLab } from './MechanicsLabs2';
@@ -72,6 +73,10 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'oscillation-lab': OscillationLab,
   'wave-lab': WaveLab,
   'coulomb-lab': CoulombLab,
+  'refraction-lab': RefractionLab,
+  'lens-lab': LensLab,
+  'decay-lab': DecayLab,
+  'photoelectric-lab': PhotoelectricLab,
   'ev-pv-lab': EvPvLab,
   'euler-lab': EulerLab,
 };

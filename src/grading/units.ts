@@ -36,6 +36,7 @@ const BASE: Record<string, UnitDef> = {
   mol: { factor: 1, dims: d(0, 0, 0, 0, 0, 1), prefix: false, name: 'mole' },
   N: { factor: 1, dims: d(1, 1, -2), prefix: true, name: 'newton' },
   J: { factor: 1, dims: d(2, 1, -2), prefix: true, name: 'joule' },
+  eV: { factor: 1.602176634e-19, dims: d(2, 1, -2), prefix: true, name: 'electronvolt' }, // keV, MeV accepted
   W: { factor: 1, dims: d(2, 1, -3), prefix: true, name: 'watt' },
   Wh: { factor: 3600, dims: d(2, 1, -2), prefix: true, name: 'watt-hour' },
   VA: { factor: 1, dims: d(2, 1, -3), prefix: true, name: 'volt-ampere' },
@@ -50,6 +51,8 @@ const BASE: Record<string, UnitDef> = {
   C: { factor: 1, dims: d(0, 0, 1, 1), prefix: true, name: 'coulomb' },
   Ah: { factor: 3600, dims: d(0, 0, 1, 1), prefix: true, name: 'ampere-hour' },
   Hz: { factor: 1, dims: d(0, 0, -1), prefix: true, name: 'hertz' },
+  Bq: { factor: 1, dims: d(0, 0, -1), prefix: true, name: 'becquerel' }, // decays per second (same dimension as Hz)
+  D: { factor: 1, dims: d(-1), prefix: false, name: 'dioptre' }, // lens power, 1 D = 1 m⁻¹
   Pa: { factor: 1, dims: d(-1, 1, -2), prefix: true, name: 'pascal' },
   bar: { factor: 1e5, dims: d(-1, 1, -2), prefix: true, name: 'bar' }, // 1 bar = 100 kPa; mbar accepted
   atm: { factor: 101325, dims: d(-1, 1, -2), prefix: false, name: 'standard atmosphere' },

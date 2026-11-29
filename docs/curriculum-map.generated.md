@@ -1,4 +1,4 @@
-Written: 35 physics lessons, 18 mathematics units. Planned: 63 items.
+Written: 68 physics lessons, 18 mathematics units. Planned: 30 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -7,9 +7,9 @@ Written: 35 physics lessons, 18 mathematics units. Planned: 63 items.
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `hs-measurement` | Measurement, quantities and SI units | learner-ready | math-powers, math-units | math-fractions-ratios |
-| `hs-uncertainty` | Estimation, uncertainty and significant figures | planned | hs-measurement | — |
-| `hs-density` | Density | planned | hs-measurement, math-geometry | — |
-| `hs-scalars-vectors` | Scalars and vectors | planned | hs-measurement, math-vectors | — |
+| `hs-uncertainty` | Estimation, uncertainty and significant figures | learner-ready | hs-measurement | math-fractions-ratios |
+| `hs-density` | Density | learner-ready | hs-measurement, math-geometry | hs-uncertainty |
+| `hs-scalars-vectors` | Scalars and vectors | learner-ready | hs-measurement, math-vectors | math-trig |
 
 **Motion** `hs-m2`
 
@@ -17,84 +17,90 @@ Written: 35 physics lessons, 18 mathematics units. Planned: 63 items.
 |---|---|---|---|---|
 | `hs-speed-graphs` | Position, speed, velocity and position–time graphs | learner-ready | hs-measurement, math-graphs-slope, math-rearranging | math-arithmetic |
 | `hs-acceleration` | Acceleration and velocity–time graphs | learner-ready | hs-speed-graphs | math-geometry |
-| `hs-free-fall` | Free fall | planned | hs-acceleration | — |
-| `hs-projectiles` | Projectile motion (extension) (optional extension) | planned | hs-free-fall, math-vectors | — |
+| `hs-free-fall` | Free fall | learner-ready | hs-acceleration | math-quadratics |
+| `hs-projectiles` | Projectile motion (extension) | learner-ready | hs-free-fall, math-vectors | hs-scalars-vectors, math-trig |
 
 **Forces** `hs-m3`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `hs-forces` | Forces, Newton’s laws and free-body diagrams | learner-ready | hs-acceleration, math-vectors | math-trig |
-| `hs-friction` | Friction | planned | hs-forces | — |
-| `hs-equilibrium` | Equilibrium and moments | planned | hs-forces | — |
-| `hs-gravitation` | Gravitation | planned | hs-forces, math-powers | — |
-| `hs-circular-motion` | Circular motion (extension) (optional extension) | planned | hs-forces | — |
+| `hs-friction` | Friction | learner-ready | hs-forces | math-trig |
+| `hs-equilibrium` | Equilibrium and moments | learner-ready | hs-forces | math-rearranging |
+| `hs-gravitation` | Gravitation | learner-ready | hs-forces, math-powers | hs-free-fall |
+| `hs-circular-motion` | Circular motion (extension) | learner-ready | hs-forces | hs-gravitation, hs-scalars-vectors |
 
 **Work, energy, power and momentum** `hs-m4`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `hs-work-energy-power` | Work, energy and power | learner-ready | hs-forces | math-proportionality |
-| `hs-energy-conservation` | Conservation of energy | planned | hs-work-energy-power | — |
-| `hs-momentum` | Momentum and impulse | planned | hs-forces | — |
-| `hs-simple-machines` | Simple machines | planned | hs-work-energy-power, hs-equilibrium | — |
+| `hs-energy-conservation` | Conservation of energy | learner-ready | hs-work-energy-power | hs-free-fall |
+| `hs-momentum` | Momentum and impulse | learner-ready | hs-forces | hs-energy-conservation |
+| `hs-simple-machines` | Simple machines | learner-ready | hs-work-energy-power, hs-equilibrium | hs-friction |
 
 **Pressure and fluids** `hs-m5`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `hs-pressure` | Pressure | planned | hs-forces, math-geometry | — |
-| `hs-fluid-pressure` | Pressure in fluids and the atmosphere | planned | hs-pressure | — |
-| `hs-buoyancy` | Buoyancy | planned | hs-fluid-pressure, hs-density | — |
+| `hs-pressure` | Pressure | learner-ready | hs-forces, math-geometry | math-units |
+| `hs-fluid-pressure` | Pressure in fluids and the atmosphere | learner-ready | hs-pressure | hs-density |
+| `hs-buoyancy` | Buoyancy | learner-ready | hs-fluid-pressure, hs-density | hs-forces |
 
 **Thermal physics** `hs-m6`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `hs-temperature-heat` | Temperature and heat | planned | hs-work-energy-power | — |
-| `hs-heat-transfer` | Heat transfer | planned | hs-temperature-heat | — |
-| `hs-gases` | Gases | planned | hs-temperature-heat, hs-pressure | — |
-| `hs-thermodynamics-intro` | Elementary thermodynamics | planned | hs-gases, hs-energy-conservation | — |
+| `hs-temperature-heat` | Temperature and heat | learner-ready | hs-work-energy-power | hs-energy-conservation |
+| `hs-heat-transfer` | Heat transfer | learner-ready | hs-temperature-heat | — |
+| `hs-gases` | Gases | learner-ready | hs-temperature-heat, hs-pressure | hs-momentum |
+| `hs-thermodynamics-intro` | Elementary thermodynamics | learner-ready | hs-gases, hs-energy-conservation | hs-heat-transfer |
 
 **Oscillations, waves and sound** `hs-m7`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `hs-oscillations` | Oscillations | planned | hs-forces, math-sine | — |
-| `hs-waves` | Waves | planned | hs-oscillations | — |
-| `hs-sound` | Sound | planned | hs-waves | — |
+| `hs-oscillations` | Oscillations | learner-ready | hs-forces, math-sine | math-powers |
+| `hs-waves` | Waves | learner-ready | hs-oscillations | — |
+| `hs-sound` | Sound | learner-ready | hs-waves | math-exp-log |
 
 **Electricity** `hs-m8`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `hs-charge-field` | Electric charge and electric fields | planned | hs-forces | — |
+| `hs-charge-field` | Electric charge and electric fields | learner-ready | hs-forces | hs-gravitation, math-powers |
 | `hs-electrical-quantities` | Charge, current, voltage and resistance | learner-ready | hs-measurement, math-rearranging | math-proportionality, hs-work-energy-power |
-| `hs-simple-circuits` | Simple circuits | planned | hs-electrical-quantities | el-series-parallel |
-| `hs-household-energy` | Electrical energy at home | planned | hs-electrical-quantities, hs-work-energy-power | — |
+| `hs-simple-circuits` | Simple circuits | learner-ready | hs-electrical-quantities | math-fractions-ratios |
+| `hs-household-energy` | Electrical energy at home | learner-ready | hs-electrical-quantities, hs-work-energy-power | hs-simple-circuits |
 
 **Magnetism and induction** `hs-m9`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `hs-magnetism` | Magnetism | planned | hs-electrical-quantities | — |
-| `hs-induction` | Electromagnetic induction | planned | hs-magnetism | — |
+| `hs-magnetism` | Magnetism | learner-ready | hs-electrical-quantities | hs-charge-field |
+| `hs-induction` | Electromagnetic induction | learner-ready | hs-magnetism | hs-energy-conservation |
+| `hs-light-reflection` | Light and reflection | learner-ready | math-geometry | hs-waves |
+| `hs-refraction` | Refraction | learner-ready | hs-light-reflection, math-trig | hs-waves |
+| `hs-lenses` | Mirrors and lenses | learner-ready | hs-refraction | math-fractions-ratios |
+| `hs-atoms` | Atoms | learner-ready | hs-charge-field | hs-light-reflection |
+| `hs-nuclear` | Radioactivity and nuclear energy | learner-ready | hs-atoms, math-exp-log | — |
+| `hs-quantum-intro` | Introducing quantum ideas (extension) | learner-ready | hs-atoms | hs-light-reflection |
 
 **Light and optics** `hs-m10`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `hs-light-reflection` | Light and reflection | planned | math-geometry | — |
-| `hs-refraction` | Refraction | planned | hs-light-reflection, math-trig | — |
-| `hs-lenses` | Mirrors and lenses | planned | hs-refraction | — |
+| `hs-light-reflection` | Light and reflection | learner-ready | math-geometry | hs-waves |
+| `hs-refraction` | Refraction | learner-ready | hs-light-reflection, math-trig | hs-waves |
+| `hs-lenses` | Mirrors and lenses | learner-ready | hs-refraction | math-fractions-ratios |
 
 **Atomic, nuclear and modern physics** `hs-m11`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `hs-atoms` | Atoms | planned | hs-charge-field | — |
-| `hs-nuclear` | Radioactivity and nuclear energy | planned | hs-atoms, math-exp-log | — |
-| `hs-quantum-intro` | Introducing quantum ideas (extension) (optional extension) | planned | hs-atoms | — |
+| `hs-atoms` | Atoms | learner-ready | hs-charge-field | hs-light-reflection |
+| `hs-nuclear` | Radioactivity and nuclear energy | learner-ready | hs-atoms, math-exp-log | — |
+| `hs-quantum-intro` | Introducing quantum ideas (extension) | learner-ready | hs-atoms | hs-light-reflection |
 
 ### Track B: Physics for Electrician Training (Физика за електротехници)
 
@@ -312,6 +318,6 @@ Written: 35 physics lessons, 18 mathematics units. Planned: 63 items.
 
 ### Recommended routes
 
-- **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
+- **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → hs-uncertainty → math-geometry → hs-density → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → hs-free-fall → math-trig → math-vectors → hs-scalars-vectors → hs-projectiles → hs-forces → hs-friction → hs-equilibrium → math-proportionality → hs-gravitation → hs-circular-motion → hs-work-energy-power → hs-energy-conservation → hs-momentum → hs-simple-machines → hs-pressure → hs-fluid-pressure → hs-buoyancy → hs-temperature-heat → hs-heat-transfer → hs-gases → hs-thermodynamics-intro → math-sine → hs-oscillations → hs-waves → math-exp-log → hs-sound → hs-charge-field → hs-electrical-quantities → hs-simple-circuits → hs-household-energy → hs-magnetism → hs-induction
 - **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-capacitance → el-impedance → el-power-factor → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-generators-motors → el-earthing-systems → el-nameplates → el-ev-storage-res → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work

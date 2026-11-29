@@ -59,7 +59,7 @@ export const MODULES: Module[] = [
   { id: 'hs-m6', track: 'hs', title: 'Thermal physics', bgTitle: 'Топлинни явления', summary: 'Temperature and heat, heat transfer, gases and elementary thermodynamics.', nodes: ['hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro'] },
   { id: 'hs-m7', track: 'hs', title: 'Oscillations, waves and sound', bgTitle: 'Трептения, вълни и звук', summary: 'Periodic motion, wave properties and sound.', nodes: ['hs-oscillations', 'hs-waves', 'hs-sound'] },
   { id: 'hs-m8', track: 'hs', title: 'Electricity', bgTitle: 'Електричество', summary: 'Charge, fields, potential difference, current, resistance, circuits, electrical energy and power.', nodes: ['hs-charge-field', 'hs-electrical-quantities', 'hs-simple-circuits', 'hs-household-energy'] },
-  { id: 'hs-m9', track: 'hs', title: 'Magnetism and induction', bgTitle: 'Магнетизъм и индукция', summary: 'Magnets and magnetic fields, forces on currents, electromagnetic induction.', nodes: ['hs-magnetism', 'hs-induction'] },
+  { id: 'hs-m9', track: 'hs', title: 'Magnetism and induction', bgTitle: 'Магнетизъм и индукция', summary: 'Magnets and magnetic fields, forces on currents, electromagnetic induction.', nodes: ['hs-magnetism', 'hs-induction', 'hs-light-reflection', 'hs-refraction', 'hs-lenses', 'hs-atoms', 'hs-nuclear', 'hs-quantum-intro'] },
   { id: 'hs-m10', track: 'hs', title: 'Light and optics', bgTitle: 'Светлина и оптика', summary: 'Reflection, refraction, mirrors and lenses.', nodes: ['hs-light-reflection', 'hs-refraction', 'hs-lenses'] },
   { id: 'hs-m11', track: 'hs', title: 'Atomic, nuclear and modern physics', bgTitle: 'Атомна, ядрена и съвременна физика', summary: 'Atoms, radioactivity and an introduction to quantum ideas.', nodes: ['hs-atoms', 'hs-nuclear', 'hs-quantum-intro'] },
   // ---------------- Track B
@@ -98,12 +98,6 @@ const P = (id: string, track: PlannedNode['track'], module: string, title: strin
 
 export const PLANNED: PlannedNode[] = [
   // Track A
-  P('hs-light-reflection', 'hs', 'hs-m10', 'Light and reflection', 'Rays, the law of reflection, plane mirrors.', ['math-geometry']),
-  P('hs-refraction', 'hs', 'hs-m10', 'Refraction', 'Bending of light, refractive index, total internal reflection.', ['hs-light-reflection', 'math-trig']),
-  P('hs-lenses', 'hs', 'hs-m10', 'Mirrors and lenses', 'Ray diagrams, focal length, the eye and cameras.', ['hs-refraction']),
-  P('hs-atoms', 'hs', 'hs-m11', 'Atoms', 'Atomic structure, isotopes, spectra.', ['hs-charge-field']),
-  P('hs-nuclear', 'hs', 'hs-m11', 'Radioactivity and nuclear energy', 'Decay, half-life, fission and fusion — conceptual, no practical activities.', ['hs-atoms', 'math-exp-log']),
-  P('hs-quantum-intro', 'hs', 'hs-m11', 'Introducing quantum ideas (extension)', 'Photons and the photoelectric effect, qualitatively.', ['hs-atoms'], [], { optional: true }),
   // Track B
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
   // Track C

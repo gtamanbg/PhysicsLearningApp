@@ -49,6 +49,19 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `bipm-si` — Sections 2 (base units, 2019 definitions) and 3 (prefixes). *Used for:* Base-unit list and prefix values.
 - `osx-physics` — Chapter 1 “What is Physics?”, section on the language of physics (units, significant figures). *Used for:* School-level framing.
 
+### Estimation, uncertainty and significant figures (`hs-uncertainty`)
+- `osx-cp2e` — Chapter 1 “Introduction: The Nature of Science and Physics”, sections 1.3 “Accuracy, Precision, and Significant Figures” and 1.4 “Approximation”. *Used for:* Accuracy, precision, uncertainty, percentage uncertainty, significant figures and approximation.
+- `osx-physics` — Chapter 1 “What is Physics?”, section 1.3 “The Language of Physics: Physical Quantities and Units” (accuracy, precision and significant figures). *Used for:* School-level framing.
+- `bipm-si` — SI Brochure, chapter 5 on writing values of quantities. *Used for:* Conventions for writing a value with its unit.
+
+### Density (`hs-density`)
+- `osx-cp2e` — Chapter 11 “Fluid Statics”, section 11.2 “Density” (including the table of densities). *Used for:* Definition, units and typical density values.
+- `osx-physics` — Chapter 1 “What is Physics?”, section 1.3 “The Language of Physics: Physical Quantities and Units”. *Used for:* School-level framing of derived quantities.
+
+### Scalars and vectors (`hs-scalars-vectors`)
+- `osx-cp2e` — Chapter 2 “Kinematics”, section 2.2 “Vectors, Scalars, and Coordinate Systems”; Chapter 3 “Two-Dimensional Kinematics”, sections 3.2 “Vector Addition and Subtraction: Graphical Methods” and 3.3 “Vector Addition and Subtraction: Analytical Methods”. *Used for:* Scalars and vectors; head-to-tail and component addition.
+- `osx-physics` — Chapter 5 “Motion in Two Dimensions”, sections 5.1 “Vector Addition and Subtraction: Graphical Methods” and 5.2 “Vector Addition and Subtraction: Analytical Methods”. *Used for:* School-level framing and examples.
+
 ### Position, speed, velocity and position–time graphs (`hs-speed-graphs`)
 - `osx-cp2e` — Chapter 2 “Kinematics”, sections 2.1 “Displacement”, 2.3 “Time, Velocity, and Speed” and 2.8 “Graphical Analysis of One-Dimensional Motion”. *Used for:* Definitions of displacement, speed, velocity; reading x–t graphs.
 - `osx-physics` — Chapter 2 “Motion in One Dimension”, sections on displacement, speed and velocity, and position vs. time graphs. *Used for:* School-level framing.
@@ -57,17 +70,132 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `osx-cp2e` — Chapter 2 “Kinematics”, sections 2.4 “Acceleration”, 2.5 “Motion Equations for Constant Acceleration in One Dimension” and 2.8 “Graphical Analysis of One-Dimensional Motion”. *Used for:* Definition of acceleration, constant-acceleration equations, v–t graph interpretation.
 - `osx-physics` — Chapter 3 “Acceleration”, sections on acceleration and representing acceleration with equations and graphs. *Used for:* School-level framing.
 
+### Free fall (`hs-free-fall`)
+- `osx-cp2e` — Chapter 2 “Kinematics”, section 2.7 “Falling Objects”; Chapter 5 “Further Applications of Newton’s Laws”, section 5.2 “Drag Forces”. *Used for:* Free-fall equations, sign convention, symmetry; drag and terminal velocity.
+- `osx-physics` — Chapter 3 “Acceleration”, sections 3.1 “Acceleration” and 3.2 “Representing Acceleration with Equations and Graphs”. *Used for:* School-level framing.
+
+### Projectile motion (extension) (`hs-projectiles`)
+- `osx-cp2e` — Chapter 3 “Two-Dimensional Kinematics”, sections 3.1 “Kinematics in Two Dimensions: An Introduction” and 3.4 “Projectile Motion”. *Used for:* Independence of components, projectile equations, range formula.
+- `osx-physics` — Chapter 5 “Motion in Two Dimensions”, section 5.3 “Projectile Motion”. *Used for:* School-level framing and examples.
+
 ### Forces, Newton’s laws and free-body diagrams (`hs-forces`)
 - `osx-cp2e` — Chapter 4 “Dynamics: Force and Newton’s Laws of Motion”, sections 4.2–4.4 (Newton’s three laws), 4.5 “Normal, Tension, and Other Examples of Forces”, 4.6 “Problem-Solving Strategies”; Chapter 5, section 5.1 “Friction”. *Used for:* Laws of motion, free-body diagram method, friction model.
 - `osx-physics` — Chapter 4 “Forces and Newton’s Laws of Motion”. *Used for:* School-level framing.
+
+### Friction (`hs-friction`)
+- `osx-cp2e` — Chapter 5 “Further Applications of Newton’s Laws: Friction, Drag, and Elasticity”, section 5.1 “Friction” (including the table of coefficients). *Used for:* Static and kinetic friction model, coefficients, slope and braking examples.
+- `osx-physics` — Chapter 5 “Motion in Two Dimensions”, section 5.4 “Inclined Planes”. *Used for:* Friction on slopes; school-level framing.
+
+### Equilibrium and moments (`hs-equilibrium`)
+- `osx-cp2e` — Chapter 9 “Statics and Torque”, sections 9.1 “The First Condition for Equilibrium”, 9.2 “The Second Condition for Equilibrium”, 9.3 “Stability” and 9.4 “Applications of Statics, Including Problem-Solving Strategies”. *Used for:* Torque (moment), conditions for equilibrium, stability, support-force problems.
+
+### Gravitation (`hs-gravitation`)
+- `osx-cp2e` — Chapter 6 “Uniform Circular Motion and Gravitation”, sections 6.5 “Newton’s Universal Law of Gravitation” and 6.6 “Satellites and Kepler’s Laws: An Argument for Simplicity”. *Used for:* Law of gravitation, field strength, weightlessness, the Moon test.
+- `osx-physics` — Chapter 7 “Newton’s Law of Gravitation”. *Used for:* School-level framing.
+
+### Circular motion (extension) (`hs-circular-motion`)
+- `osx-cp2e` — Chapter 6 “Uniform Circular Motion and Gravitation”, sections 6.1 “Rotation Angle and Angular Velocity”, 6.2 “Centripetal Acceleration”, 6.3 “Centripetal Force” and 6.4 “Fictitious Forces and Non-inertial Frames: The Coriolis Force”. *Used for:* Centripetal acceleration and force, fictitious forces.
+- `osx-physics` — Chapter 6 “Circular and Rotational Motion”. *Used for:* School-level framing.
 
 ### Work, energy and power (`hs-work-energy-power`)
 - `osx-cp2e` — Chapter 7 “Work, Energy, and Energy Resources”, sections 7.1 “Work: The Scientific Definition”, 7.2 “Kinetic Energy and the Work-Energy Theorem”, 7.3 “Gravitational Potential Energy”, 7.6 “Conservation of Energy”, 7.7 “Power”. *Used for:* Definitions of work, energy, power; efficiency; kWh.
 - `osx-physics` — Chapter 9 “Work, Energy, and Simple Machines”. *Used for:* School-level framing.
 
+### Conservation of energy (`hs-energy-conservation`)
+- `osx-cp2e` — Chapter 7 “Work, Energy, and Energy Resources”, sections 7.3 “Gravitational Potential Energy”, 7.5 “Nonconservative Forces” and 7.6 “Conservation of Energy”. *Used for:* Conservation of mechanical energy, dissipation, efficiency.
+- `osx-physics` — Chapter 9 “Work, Energy, and Simple Machines”, section 9.2 “Mechanical Energy and Conservation of Energy”. *Used for:* School-level framing and examples.
+
+### Momentum and impulse (`hs-momentum`)
+- `osx-cp2e` — Chapter 8 “Linear Momentum and Collisions”, sections 8.1 “Linear Momentum and Force”, 8.2 “Impulse”, 8.3 “Conservation of Momentum”, 8.4 “Elastic Collisions in One Dimension” and 8.5 “Inelastic Collisions in One Dimension”. *Used for:* Momentum, impulse, conservation, elastic and inelastic collisions.
+- `osx-physics` — Chapter 8 “Momentum”. *Used for:* School-level framing, safety examples.
+
+### Simple machines (`hs-simple-machines`)
+- `osx-cp2e` — Chapter 9 “Statics and Torque”, section 9.5 “Simple Machines”. *Used for:* Levers, pulleys, inclined planes, mechanical advantage and efficiency.
+- `osx-physics` — Chapter 9 “Work, Energy, and Simple Machines”, section 9.3 “Simple Machines”. *Used for:* School-level framing and examples.
+
+### Pressure (`hs-pressure`)
+- `osx-cp2e` — Chapter 11 “Fluid Statics”, sections 11.1 “What Is a Fluid?” and 11.3 “Pressure”. *Used for:* Definition of pressure, units, everyday examples.
+
+### Pressure in fluids and the atmosphere (`hs-fluid-pressure`)
+- `osx-cp2e` — Chapter 11 “Fluid Statics”, sections 11.4 “Variation of Pressure with Depth in a Fluid”, 11.5 “Pascal’s Principle” and 11.6 “Gauge Pressure, Absolute Pressure, and Pressure Measurement”. *Used for:* Hydrostatic pressure, Pascal’s principle, hydraulics, gauge and absolute pressure, barometers.
+
+### Buoyancy (`hs-buoyancy`)
+- `osx-cp2e` — Chapter 11 “Fluid Statics”, section 11.7 “Archimedes’ Principle”. *Used for:* Derivation of the buoyant force, floating, fraction submerged, density measurement.
+
+### Temperature and heat (`hs-temperature-heat`)
+- `osx-cp2e` — Chapter 13 “Temperature, Kinetic Theory, and the Gas Laws”, section 13.1 “Temperature”; Chapter 14 “Heat and Heat Transfer Methods”, sections 14.1 “Heat”, 14.2 “Temperature Change and Heat Capacity” and 14.3 “Phase Change and Latent Heat”. *Used for:* Temperature scales, heat, specific heat capacity table, latent heat values.
+- `osx-physics` — Chapter 11 “Thermal Energy, Heat, and Work”, sections 11.1 “Temperature and Thermal Energy”, 11.2 “Heat, Specific Heat, and Heat Transfer” and 11.3 “Phase Change and Latent Heat”. *Used for:* School-level framing.
+
+### Heat transfer (`hs-heat-transfer`)
+- `osx-cp2e` — Chapter 14 “Heat and Heat Transfer Methods”, sections 14.4 “Heat Transfer Methods”, 14.5 “Conduction”, 14.6 “Convection” and 14.7 “Radiation”. *Used for:* Three modes of heat transfer, conduction equation, conductivities, radiation.
+- `osx-physics` — Chapter 11 “Thermal Energy, Heat, and Work”, section 11.2 “Heat, Specific Heat, and Heat Transfer”. *Used for:* School-level framing.
+
+### Gases (`hs-gases`)
+- `osx-cp2e` — Chapter 13 “Temperature, Kinetic Theory, and the Gas Laws”, sections 13.3 “The Ideal Gas Law” and 13.4 “Kinetic Theory: Atomic and Molecular Explanation of Pressure and Temperature”. *Used for:* Gas laws, ideal-gas equation, mole, kinetic interpretation.
+
+### Elementary thermodynamics (`hs-thermodynamics-intro`)
+- `osx-cp2e` — Chapter 15 “Thermodynamics”, sections 15.1 “The First Law of Thermodynamics”, 15.3 “Introduction to the Second Law of Thermodynamics: Heat Engines and Their Efficiency”, 15.4 “Carnot’s Perfect Heat Engine: The Second Law of Thermodynamics Restated” and 15.5 “Applications of Thermodynamics: Heat Pumps and Refrigerators”. *Used for:* First law and sign convention, heat engines, Carnot efficiency, COP of heat pumps and refrigerators.
+- `osx-physics` — Chapter 12 “Thermodynamics”. *Used for:* School-level framing.
+
+### Oscillations (`hs-oscillations`)
+- `osx-cp2e` — Chapter 16 “Oscillatory Motion and Waves”, sections 16.1 “Hooke’s Law: Stress and Strain Revisited”, 16.2 “Period and Frequency in Oscillations”, 16.3 “Simple Harmonic Motion: A Special Periodic Motion”, 16.4 “The Simple Pendulum”, 16.7 “Damped Harmonic Motion” and 16.8 “Forced Oscillations and Resonance”. *Used for:* Period and frequency, SHM, pendulum and spring periods, damping, resonance.
+- `osx-physics` — Chapter 5 “Motion in Two Dimensions”, section 5.5 “Simple Harmonic Motion”. *Used for:* School-level framing.
+
+### Waves (`hs-waves`)
+- `osx-cp2e` — Chapter 16 “Oscillatory Motion and Waves”, sections 16.9 “Waves”, 16.10 “Superposition and Interference” and 16.11 “Energy in Waves: Intensity”. *Used for:* Wave types, v = fλ, superposition, energy transport.
+- `osx-physics` — Chapter 13 “Waves and Their Properties”, sections 13.1 “Types of Waves”, 13.2 “Wave Properties: Speed, Amplitude, Frequency, and Period” and 13.3 “Wave Interaction: Superposition and Interference”. *Used for:* School-level framing and examples.
+
+### Sound (`hs-sound`)
+- `osx-cp2e` — Chapter 17 “Physics of Hearing”, sections 17.1 “Sound”, 17.2 “Speed of Sound, Frequency, and Wavelength”, 17.3 “Sound Intensity and Sound Level” and 17.7 “Ultrasound”. *Used for:* Nature and speed of sound, decibels, hearing range, ultrasound.
+- `osx-physics` — Chapter 14 “Sound”, sections 14.1 “Speed of Sound, Frequency, and Wavelength”, 14.2 “Sound Intensity and Sound Level” and 14.4 “Sound Interference and Resonance”. *Used for:* School-level framing.
+
+### Electric charge and electric fields (`hs-charge-field`)
+- `osx-cp2e` — Chapter 18 “Electric Charge and Electric Field”, sections 18.1 “Static Electricity and Charge: Conservation of Charge”, 18.2 “Conductors and Insulators”, 18.3 “Coulomb’s Law”, 18.4 “Electric Field: Concept of a Field Revisited” and 18.5 “Electric Field Lines: Multiple Charges”. *Used for:* Charge, charging by friction and induction, Coulomb’s law, field and field lines.
+- `osx-physics` — Chapter 18 “Static Electricity”. *Used for:* School-level framing.
+
 ### Charge, current, voltage and resistance (`hs-electrical-quantities`)
 - `osx-cp2e` — Chapter 19, section 19.1 “Electric Potential Energy: Potential Difference”; Chapter 20, sections 20.1 “Current”, 20.2 “Ohm’s Law: Resistance and Simple Circuits”, 20.4 “Electric Power and Energy”. *Used for:* Definitions of current, potential difference, resistance and electric power.
 - `osx-physics` — Chapter 19 “Electrical Circuits”, sections on current, resistance and power. *Used for:* School-level framing.
+
+### Simple circuits (`hs-simple-circuits`)
+- `osx-cp2e` — Chapter 21 “Circuits and DC Instruments”, sections 21.1 “Resistors in Series and Parallel” and 21.4 “DC Voltmeters and Ammeters”. *Used for:* Series and parallel rules, meter placement.
+- `osx-physics` — Chapter 19 “Electrical Circuits”, sections 19.2 “Series Circuits” and 19.3 “Parallel Circuits”. *Used for:* School-level framing.
+
+### Electrical energy at home (`hs-household-energy`)
+- `osx-cp2e` — Chapter 20 “Electric Current, Resistance, and Ohm’s Law”, sections 20.4 “Electric Power and Energy” and 20.6 “Electric Hazards and the Human Body”. *Used for:* Electrical power and energy, kWh, costs; hazards.
+- `osx-physics` — Chapter 19 “Electrical Circuits”, section 19.4 “Electric Power”. *Used for:* School-level framing.
+
+### Magnetism (`hs-magnetism`)
+- `osx-cp2e` — Chapter 22 “Magnetism”, sections 22.1 “Magnets”, 22.2 “Ferromagnets and Electromagnets”, 22.3 “Magnetic Fields and Magnetic Field Lines”, 22.7 “Magnetic Force on a Current-Carrying Conductor” and 22.9 “Magnetic Fields Produced by Currents: Ampere’s Law”. *Used for:* Poles, materials, field lines, electromagnets, force on a conductor, field of a current.
+- `osx-physics` — Chapter 20 “Magnetism”, sections 20.1 “Magnetic Fields, Field Lines, and Force” and 20.2 “Motors, Generators, and Transformers”. *Used for:* School-level framing.
+
+### Electromagnetic induction (`hs-induction`)
+- `osx-cp2e` — Chapter 23 “Electromagnetic Induction, AC Circuits, and Electrical Technologies”, sections 23.1 “Induced Emf and Magnetic Flux”, 23.2 “Faraday’s Law of Induction: Lenz’s Law”, 23.5 “Electric Generators” and 23.7 “Transformers”. *Used for:* Induction, Faraday’s and Lenz’s laws, generators, transformers.
+- `osx-physics` — Chapter 20 “Magnetism”, sections 20.2 “Motors, Generators, and Transformers” and 20.3 “Electromagnetic Induction”. *Used for:* School-level framing.
+
+### Light and reflection (`hs-light-reflection`)
+- `osx-cp2e` — Chapter 25 “Geometric Optics”, sections 25.1 “The Ray Aspect of Light” and 25.2 “The Law of Reflection”; Chapter 24 “Electromagnetic Waves”, section 24.3 “The Electromagnetic Spectrum”. *Used for:* Ray model, law of reflection, plane mirrors, spectrum.
+- `osx-physics` — Chapter 15 “Light”, section 15.1 “The Electromagnetic Spectrum”; Chapter 16 “Mirrors and Lenses”, section 16.1 “Reflection”. *Used for:* School-level framing.
+
+### Refraction (`hs-refraction`)
+- `osx-cp2e` — Chapter 25 “Geometric Optics”, sections 25.3 “The Law of Refraction”, 25.4 “Total Internal Reflection” and 25.5 “Dispersion: The Rainbow and Prisms”. *Used for:* Refractive index, Snell’s law, critical angle, fibres, dispersion.
+- `osx-physics` — Chapter 16 “Mirrors and Lenses”, section 16.2 “Refraction”. *Used for:* School-level framing.
+
+### Mirrors and lenses (`hs-lenses`)
+- `osx-cp2e` — Chapter 25 “Geometric Optics”, sections 25.6 “Image Formation by Lenses” and 25.7 “Image Formation by Mirrors”; Chapter 26 “Vision and Optical Instruments”, sections 26.1 “Physics of the Eye” and 26.2 “Vision Correction”. *Used for:* Ray diagrams, thin-lens equation, magnification, eye and vision correction.
+- `osx-physics` — Chapter 16 “Mirrors and Lenses”, section 16.3 “Lenses”. *Used for:* School-level framing.
+
+### Atoms (`hs-atoms`)
+- `osx-cp2e` — Chapter 30 “Atomic Physics”, sections 30.1 “Discovery of the Atom” and 30.3 “Bohr’s Theory of the Hydrogen Atom”; Chapter 31 “Radioactivity and Nuclear Physics”, section 31.3 “Substructure of the Nucleus”. *Used for:* Rutherford scattering, nuclear model, Bohr levels and spectra, nuclide notation and isotopes.
+- `osx-physics` — Chapter 22 “The Atom”, section 22.1 “The Structure of the Atom”. *Used for:* School-level framing.
+
+### Radioactivity and nuclear energy (`hs-nuclear`)
+- `osx-cp2e` — Chapter 31 “Radioactivity and Nuclear Physics”, sections 31.1 “Nuclear Radioactivity”, 31.2 “Radiation Detection and Detectors”, 31.4 “Nuclear Decay and Conservation Laws” and 31.5 “Half-Life and Activity”; Chapter 32 “Medical Applications of Nuclear Physics”, sections 32.5 “Fusion” and 32.6 “Fission”. *Used for:* Radiation types, decay equations, half-life and activity, fission and fusion.
+- `osx-physics` — Chapter 22 “The Atom”, sections 22.2 “Nuclear Forces and Radioactivity”, 22.3 “Half Life and Radiometric Dating” and 22.4 “Nuclear Fission and Fusion”. *Used for:* School-level framing.
+
+### Introducing quantum ideas (extension) (`hs-quantum-intro`)
+- `osx-cp2e` — Chapter 29 “Quantum Physics”, sections 29.1 “Quantization of Energy”, 29.2 “The Photoelectric Effect”, 29.3 “Photon Energies and the Electromagnetic Spectrum” and 29.6 “The Wave Nature of Matter”. *Used for:* Photons, photoelectric equation, photon energies, wave–particle duality.
+- `osx-physics` — Chapter 21 “The Quantum Nature of Light”, sections 21.1 “Planck and Quantum Nature of Light”, 21.2 “Einstein and the Photoelectric Effect” and 21.3 “The Dual Nature of Light”. *Used for:* School-level framing.
 
 ### Ohm’s law, its limits, and electrical power (`el-ohms-law-power`)
 - `osx-cp2e` — Chapter 20, sections 20.2 “Ohm’s Law: Resistance and Simple Circuits”, 20.3 “Resistance and Resistivity” (incl. temperature variation) and 20.4 “Electric Power and Energy”. *Used for:* Ohm’s law and its limits, resistivity values, power forms.

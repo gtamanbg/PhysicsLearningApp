@@ -351,7 +351,7 @@ export const hsWaves: Lesson = {
   connections: [
     { id: 'hs-oscillations', relation: 'foundation', note: 'Each point of the medium oscillates.' },
     { id: 'hs-sound', relation: 'extension', note: 'Sound as a longitudinal wave.' },
-    { id: 'hs-refraction', relation: 'extension', note: 'Planned: refraction of light explained by a change of wave speed.' },
+    { id: 'hs-refraction', relation: 'extension', note: 'Refraction of light explained by a change of wave speed.' },
     { id: 'el-ac-rms', relation: 'parallel', note: 'Alternating voltages share period and frequency with waves.' },
   ],
   sources: [
@@ -512,7 +512,7 @@ export const hsSound: Lesson = {
   connections: [
     { id: 'hs-waves', relation: 'foundation', note: 'v = fλ and longitudinal waves.' },
     { id: 'math-exp-log', relation: 'foundation', note: 'Logarithms and the decibel.' },
-    { id: 'hs-light-reflection', relation: 'parallel', note: 'Planned: reflection of light follows the same law as an echo.' },
+    { id: 'hs-light-reflection', relation: 'parallel', note: 'Reflection of light follows the same law as an echo.' },
     { id: 'el-transformers', relation: 'parallel', note: 'Transformer hum at 100 Hz comes from the core vibrating twice per mains cycle.' },
   ],
   sources: [
@@ -691,7 +691,7 @@ export const hsChargeField: Lesson = {
     { id: 'hs-gravitation', relation: 'parallel', note: 'The same inverse-square law.' },
     { id: 'hs-electrical-quantities', relation: 'application', note: 'Moving charge is current; energy per charge is voltage.' },
     { id: 'el-capacitance', relation: 'extension', note: 'Capacitors store charge in the field between plates.' },
-    { id: 'hs-atoms', relation: 'extension', note: 'Planned: electrons and nuclei held together by electric forces.' },
+    { id: 'hs-atoms', relation: 'extension', note: 'Electrons and nuclei held together by electric forces.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 18 “Electric Charge and Electric Field”, sections 18.1 “Static Electricity and Charge: Conservation of Charge”, 18.2 “Conductors and Insulators”, 18.3 “Coulomb’s Law”, 18.4 “Electric Field: Concept of a Field Revisited” and 18.5 “Electric Field Lines: Multiple Charges”', usedFor: 'Charge, charging by friction and induction, Coulomb’s law, field and field lines.' },

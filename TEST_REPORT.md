@@ -7,9 +7,9 @@ Date: 2026-11-28. Environment: Linux container, Node 22, Chromium via the pre-in
 | Check | Command | Result |
 |---|---|---|
 | TypeScript typecheck | `npm run typecheck` | **passed** (0 errors) |
-| Content validator | `npm run validate` | **passed**: 53 written items (35 lessons, 18 maths units), 63 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
-| Unit tests (Vitest) | `npm test` | **103 / 103 passed** |
-| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **61 / 61 passed** |
+| Content validator | `npm run validate` | **passed**: 86 written items (68 lessons, 18 maths units), 30 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
+| Unit tests (Vitest) | `npm test` | **118 / 118 passed** |
+| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **70 / 70 passed** |
 | Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px. Third pass: the power/efficiency and load-estimation figures and labs screenshotted at 1280 px; both pages included in the 360 px overflow test. Fourth pass: magnetism and relay figures and labs screenshotted at 1280 px (two label overlaps fixed); both pages in the 360 px test. Fifth pass: inductance, transformer and power-system figures and labs screenshotted (two clipped labels and a colour clash fixed); all three pages in the 360 px test. Sixth pass: single- and three-phase figures and labs screenshotted (clipped labels fixed); both pages in the 360 px test. Seventh pass: machine and earthing figures and labs screenshotted (three clipped texts fixed); both pages in the 360 px test. Eighth pass: capacitance, impedance, power-factor, phasor and complex-number figures and labs screenshotted (number-format bug and a clipped label fixed); all five pages in the 360 px test. Ninth pass: rating-plate and EV/PV figures and labs screenshotted; both pages in the 360 px test. Tenth pass: the three new maths units’ figures and lab screenshotted; all three pages in the 360 px test |
 | Artifact fragment smoke test | wrapped `dist-artifact/physics-workbench.html` loaded in Chromium | **passed** (renders, 53 KaTeX formulas on the AC lesson, no errors) |
 | Hosted privacy: unauthenticated request | `curl https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2` | HTTP 200 with a 41 KB generic “Claude Artifact” shell containing **none** of the app’s content (no lesson text, no inlined fonts, no app code). Consistent with sign-in being required; see “not tested” for the remaining gap. |
@@ -54,6 +54,12 @@ Expected values are literals computed by hand, not by the code under test:
 - Content self-consistency: every numerical answer key (and 4 seeds of every parameterised item) is accepted by the grader with both a decimal point and a decimal comma.
 
 **Bugs found by these tests and fixed:** (9) A figure number formatter stripped zeros from whole numbers (2000 W shown as “2 W”, 2040 var as “204 var”); the same pattern in the energy figures would have shown 10 kW as “1 kW”. Both fixed, with a regression test. (10) Seven connection notes still called newly written lessons “planned” — caught by the validator check added in the previous round. (7) “New numbers” could redraw the same numbers on items with small parameter grids (≈ 0.7 % chance for one maths item), which made an end-to-end test fail once; the button now always produces different numbers. (8) The three-phase lab showed floating-point residue for a balanced neutral current; the model now returns exactly 0. (6) The grid model kept counting storage charging after the store was full, so it under-reported surplus; the unit test caught it and the model now tracks the state of charge. (3) In this session, writing the Kirchhoff lab test exposed an error in the lesson: it claimed that raising E₂ to 8 V (the node voltage) would stop the current through source 2, but the node voltage rises with E₂; the current is zero only at E₂ = 9 V. The worked-example check, a practice item and the lab explanation were corrected. (4) The lab displayed floating-point residue (−5.92×10⁻¹⁶ A) instead of 0 A. (5) At 375 px width the storage badge widened the page; fixed, and a 360 px check was added. Earlier: (1) the overload scenario used 22 A on a 16 A breaker — inside the 1.13–1.45 × In band where tripping is not guaranteed — while the text claimed a thermal trip; changed to 25 A. (2) The unit parser swallowed the space after an exponent (“m^2/(s^2 K)”).
+
+- High-school models: five timings 14.2–14.6 s → mean 14.40 s ± 0.20 s; 250 ± 1 g / 92 ± 2 cm³ → 2.57 %; 20 m drop → 2.019 s, 19.81 m/s; 15 m/s up → 1.529 s, 11.47 m; 20 m/s at 30° → 35.31 m (= 60°), h 5.097 m; 25 m/s at 45° → 63.71 m; table 1.25 m at 3 m/s → 1.515 m.
+- Mechanics: 40 kg crate, μs 0.5, μk 0.4, 200 N → 1.076 m/s²; slip angle μs 0.6 → 30.96°; 20 m/s, μ 0.8 → 25.48 m; 4 m plank 200 N with 600 N at 1 m → 550 N and 250 N; g(Earth) 9.820 N/kg, Earth–Moon 1.986 × 10²⁰ N, g at 400 km 8.691 N/kg, ISS 7.672 km/s and 92.4 min; 2 kg at 3 m/s sticks to 1 kg → 2 m/s, 9 J → 6 J; equal-mass elastic collision swaps velocities; pulley block MA 3.2, η 80 %.
+- Fluids and heat: diver at 20 m in sea water → 201.1 kPa gauge, 302.4 kPa absolute; Al block 0.5 L → 13.24 N, apparent 8.34 N; iceberg 89.46 % submerged; kettle 1.5 kg × 85 K → 533.7 kJ; 0.5 kg Al at 100 °C in 1 kg water at 20 °C → 27.77 °C; brick wall → 672 W; double glazing 10 m² × 21 K → 588 W; tyre 3.2 bar abs at 283 K → 3.539 bar at 313 K; Carnot 840/300 K → 64.29 %; heat-pump Carnot COP 308/273 K → 8.804.
+- Waves, charge, optics, atoms: pendulum 1 m → 2.006 s; spring 0.5 kg, 20 N/m → 0.9935 s; echo 1.2 s → 205.8 m; 10⁻⁶ W/m² → 60 dB; +2 µC and −3 µC at 10 cm → −5.394 N; 5 nC at 30 cm → 499.4 N/C; air → glass at 40° → 25.37°; glass critical angle 41.81°; f 10 cm, object 25 cm → 16.67 cm, m −0.667; object 6 cm → −15 cm, m +2.5; 80 MBq after 3 half-lives → 10 MBq; 500 nm photon → 2.481 eV; 400 nm on sodium → 0.802 eV; H lines 3→2 656.7 nm, 4→2 486.6 nm.
+- Units added for these lessons: bar, mbar, atm (pressure), eV (and keV, MeV), Bq, D (dioptre); “2.5 bar” = 250 kPa, “1013 mbar” = 101.3 kPa, “1 atm” = 101 325 Pa are graded correct.
 
 ## End-to-end tests
 
@@ -101,13 +107,22 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] Three-phase lab: balanced → 0 A neutral; 10/10/4 → 6 A; broken neutral over-voltages the light phase
 - [x] Motor lab: 4-pole on 50 Hz → 1500 rpm field, 1440 rpm rotor; 2-pole → 3000 rpm
 - [x] Earthing lab: TN-S fault trips at once; TT does not without an RCD and does with one
-- [x] RC lab: 470 µF, 10 kΩ, 400 V → τ 4.7 s, 37.6 J, 9.77 s to fall to 50 V
+- [x] RC lab: 470 µF, 10 kΩ, 400 V → τ 4.7 s, 80 J… and 9.77 s to fall to 50 V
 - [x] Impedance lab: 10 Ω + 0.1 H on 230 V → 6.976 A lagging 72.3°; voltages sum to 288.9 V
 - [x] Power-factor lab: 83 µF corrects 2 kW at 0.70 to about 0.95 and the current falls
 - [x] Phasor lab: complex Z and I in rectangular and polar form; parallel R ∥ C
 - [x] Rating lab: 630 kVA, u_k 6 % → about 15 kA; a 6 kA breaker is insufficient, 25 kA is enough; IP decoder
 - [x] EV/PV lab: 36 kWh at 11 kW → 3 h 38 min, 15.9 A per phase; a battery raises PV self-consumption
 - [x] Euler lab: smaller steps reduce the error
+- [x] Free-fall lab: 20 m drop takes 2.02 s; a 10 m/s upward throw returns after 2.04 s
+- [x] Projectile lab: 45° gives 40.8 m at 20 m/s; 30° and 60° land together at 35.3 m
+- [x] Friction lab: a 40 N push leaves the block at rest; 80 N makes it slide at 3.59 m/s²
+- [x] Moment lab: 30 kg at 2 m balances 40 kg at 1.5 m
+- [x] Collision lab: momentum conserved; sticking loses kinetic energy, an elastic bounce keeps it
+- [x] Ramp energy lab: speed independent of mass; dissipation lowers it
+- [x] Thermal and fluid labs: depth pressure, floating, mixing, U-value loss, ideal gas, Carnot limits
+- [x] Wave and charge labs: pendulum period, v = fλ, sound in water, Coulomb force; induction lesson opens the coil experiment
+- [x] Optics and atomic labs: refraction and TIR, lens images, half-life, photoelectric threshold
 - [x] progress, notes and bookmarks survive a reload
 - [x] export produces a versioned JSON file
 - [x] invalid import is rejected without changing progress

@@ -742,3 +742,31 @@ describe('high-school waves and electrostatics models', () => {
     expect(m.uniformField(12, 0.004)).toBeCloseTo(3000, 9);
   });
 });
+
+describe('high-school optics and atomic models', () => {
+  it('Snell, critical angle and thin lens against hand-calculated values', async () => {
+    const m = await import('../../src/models/hs5');
+    expect(m.snell(1, 40, 1.5)).toBeCloseTo(25.374, 2);
+    expect(m.snell(1.5, 50, 1)).toBeNull();
+    expect(m.criticalAngle(1.5, 1)).toBeCloseTo(41.810, 2);
+    expect(m.criticalAngle(1, 1.5)).toBeNull();
+    const cam = m.thinLens(10, 25);
+    expect(cam.di).toBeCloseTo(16.6667, 3);
+    expect(cam.m).toBeCloseTo(-0.66667, 4);
+    expect(cam.real).toBe(true);
+    const mag = m.thinLens(10, 6);
+    expect(mag.di).toBeCloseTo(-15, 9);
+    expect(mag.m).toBeCloseTo(2.5, 9);
+    expect(mag.upright).toBe(true);
+  });
+  it('decay, photons and hydrogen lines', async () => {
+    const m = await import('../../src/models/hs5');
+    expect(m.remaining(80, 8, 24)).toBeCloseTo(10, 9);
+    expect(m.photon(500e-9).eV).toBeCloseTo(2.4813, 3);
+    expect(m.photoKE(400e-9, 2.3)).toBeCloseTo(0.8022, 3);
+    expect(m.photoKE(700e-9, 4.3)).toBeNull();
+    expect(m.hydrogenLevel(2)).toBeCloseTo(-3.4, 12);
+    expect(m.hydrogenLine(3, 2) * 1e9).toBeCloseTo(656.7, 0);
+    expect(m.hydrogenLine(4, 2) * 1e9).toBeCloseTo(486.6, 0);
+  });
+});
