@@ -19,6 +19,7 @@ All explanations, worked examples, exercises, figures and simulations in the app
 | `osx-cp2e` | College Physics 2e | Paul Peter Urone, Roger Hinrichs (senior contributing authors); OpenStax, Rice University | 2nd edition (2022) | https://openstax.org/details/books/college-physics-2e | 2026-11-28 | CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike), per OpenStax’s catalogue; individual figures may carry other credits | Verified 2026-11-28: licence from the OpenStax catalogue API; every cited chapter/section number and title matched the book’s current table of contents. |
 | `osx-up1` | University Physics Volume 1 | Samuel J. Ling, Jeff Sanny, William Moebs (senior contributing authors); OpenStax | 2016 | https://openstax.org/details/books/university-physics-volume-1 | 2026-11-28 | CC BY-NC-SA 4.0, per OpenStax’s catalogue | Verified 2026-11-28: licence from the OpenStax catalogue API; every cited chapter/section number and title matched the book’s current table of contents. |
 | `osx-up2` | University Physics Volume 2 | Samuel J. Ling, Jeff Sanny, William Moebs (senior contributing authors); OpenStax | 2016 | https://openstax.org/details/books/university-physics-volume-2 | 2026-11-28 | CC BY-NC-SA 4.0, per OpenStax’s catalogue | Verified 2026-11-28: licence from the OpenStax catalogue API; every cited chapter/section number and title matched the book’s current table of contents. |
+| `osx-up3` | University Physics Volume 3 | Samuel J. Ling, Jeff Sanny, William Moebs (senior contributing authors); OpenStax | 2016 | https://openstax.org/details/books/university-physics-volume-3 | 2026-11-29 | CC BY-NC-SA 4.0, per OpenStax’s catalogue | Verified 2026-11-29: licence from the OpenStax catalogue data; table of contents fetched from the OpenStax archive, and every cited chapter/section number and title matched it. |
 | `osx-physics` | Physics (high-school level) | OpenStax (authors as listed on the book page) | 2020 | https://openstax.org/details/books/physics | 2026-11-28 | CC BY 4.0 (Creative Commons Attribution), per OpenStax’s catalogue | Verified 2026-11-28: licence from the OpenStax catalogue API; every cited chapter/section number and title matched the book’s current table of contents. |
 | `osx-prealg2e` | Prealgebra 2e | Lynn Marecek, MaryAnne Anthony-Smith, Andrea Honeycutt Mathis; OpenStax | 2nd edition (2020) | https://openstax.org/details/books/prealgebra-2e | 2026-11-28 | CC BY-NC-SA 4.0, per OpenStax’s catalogue | Verified 2026-11-28: licence from the OpenStax catalogue API; every cited chapter/section number and title matched the book’s current table of contents. |
 | `osx-algtrig2e` | Algebra and Trigonometry 2e | Jay Abramson (senior contributing author); OpenStax | 2nd edition (2021) | https://openstax.org/details/books/algebra-and-trigonometry-2e | 2026-11-28 | CC BY-NC-SA 4.0, per OpenStax’s catalogue | Verified 2026-11-28: licence from the OpenStax catalogue API; every cited chapter/section number and title matched the book’s current table of contents. |
@@ -347,9 +348,104 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `osx-up1` — Chapter 3 “Motion Along a Straight Line”, sections 3.2 “Instantaneous Velocity and Speed”, 3.3 “Average and Instantaneous Acceleration” and 3.6 “Finding Velocity and Displacement from Acceleration”. *Used for:* Calculus definitions; integration of acceleration with initial conditions.
 - `osx-calc1` — Chapter 3 section 3.4 “Derivatives as Rates of Change”; Chapter 5 section 5.4 “Integration Formulas and the Net Change Theorem”. *Used for:* Rates of change; net change theorem (displacement vs distance).
 
+### Dimensional analysis and estimation (`col-dimensional-analysis`)
+- `osx-up1` — Chapter 1 “Units and Measurement”, sections 1.4 “Dimensional Analysis” and 1.5 “Estimates and Fermi Calculations”. *Used for:* Dimensions, consistency checks, Fermi estimates.
+- `bipm-si` — SI Brochure, section 2.3.3 on dimensions of quantities. *Used for:* Base dimensions and their symbols.
+
+### Vectors in two and three dimensions (`col-vectors`)
+- `osx-up1` — Chapter 2 “Vectors”, sections 2.2 “Coordinate Systems and Components of a Vector”, 2.3 “Algebra of Vectors” and 2.4 “Products of Vectors”. *Used for:* Unit-vector notation, dot and cross products, right-hand rule.
+
+### Motion in two dimensions (`col-projectiles`)
+- `osx-up1` — Chapter 4 “Motion in Two and Three Dimensions”, sections 4.1 “Displacement and Velocity Vectors”, 4.2 “Acceleration Vector” and 4.3 “Projectile Motion”. *Used for:* Vector kinematics, projectile equations, trajectory, range.
+
+### Relative motion (optional) (`col-relative-motion`)
+- `osx-up1` — Chapter 4 “Motion in Two and Three Dimensions”, section 4.5 “Relative Motion in One and Two Dimensions”. *Used for:* Frames, relative position and velocity, Galilean relativity.
+
+### Newtonian models (`col-newton-models`)
+- `osx-up1` — Chapter 5 “Newton’s Laws of Motion”, sections 5.6 “Common Forces” and 5.7 “Drawing Free-Body Diagrams”; Chapter 6 “Applications of Newton’s Laws”, section 6.1 “Solving Problems with Newton’s Laws”. *Used for:* Free-body diagrams, tension, systems of bodies, apparent weight.
+
+### Friction and drag (`col-friction-drag`)
+- `osx-up1` — Chapter 6 “Applications of Newton’s Laws”, sections 6.2 “Friction” and 6.4 “Drag Force and Terminal Speed”. *Used for:* Friction, drag models, terminal speed, differential-equation solution.
+
+### Circular motion dynamics (`col-circular-dynamics`)
+- `osx-up1` — Chapter 4 “Motion in Two and Three Dimensions”, section 4.4 “Uniform and Nonuniform Circular Motion”; Chapter 6 “Applications of Newton’s Laws”, section 6.3 “Centripetal Force”. *Used for:* Centripetal acceleration by differentiation, banked curves, vertical circles.
+
 ### Work done by a position-dependent force (`col-variable-force-work`)
 - `osx-up1` — Chapter 7 “Work and Kinetic Energy”, sections 7.1 “Work” (work done by a variable force; spring force) and 7.2 “Kinetic Energy”, 7.3 “Work-Energy Theorem”. *Used for:* Work as an integral, spring work, work–energy theorem.
 - `osx-calc1` — Chapter 6, section 6.5 “Physical Applications” (work done by a variable force; springs). *Used for:* Integral formulation of work.
+
+### Potential energy and conservation (`col-potential-energy`)
+- `osx-up1` — Chapter 8 “Potential Energy and Conservation of Energy”, sections 8.1 “Potential Energy of a System”, 8.2 “Conservative and Non-Conservative Forces”, 8.3 “Conservation of Energy” and 8.4 “Potential Energy Diagrams and Stability”. *Used for:* Conservative forces, F = −dU/dx, energy diagrams, stability.
+
+### Momentum and collisions (`col-momentum-collisions`)
+- `osx-up1` — Chapter 9 “Linear Momentum and Collisions”, sections 9.2 “Impulse and Collisions”, 9.3 “Conservation of Linear Momentum”, 9.4 “Types of Collisions”, 9.5 “Collisions in Multiple Dimensions” and 9.6 “Center of Mass”. *Used for:* Impulse integral, conservation, elastic and 2D collisions, centre of mass.
+
+### Rotational kinematics (`col-rotation`)
+- `osx-up1` — Chapter 10 “Fixed-Axis Rotation”, sections 10.1 “Rotational Variables”, 10.2 “Rotation with Constant Angular Acceleration”, 10.3 “Relating Angular and Translational Quantities” and 10.4 “Moment of Inertia and Rotational Kinetic Energy”; Chapter 11 “Angular Momentum”, section 11.1 “Rolling Motion”. *Used for:* Angular kinematics, rotational kinetic energy, rolling.
+
+### Torque and moment of inertia (`col-torque`)
+- `osx-up1` — Chapter 10 “Fixed-Axis Rotation”, sections 10.5 “Calculating Moments of Inertia”, 10.6 “Torque”, 10.7 “Newton’s Second Law for Rotation” and 10.8 “Work and Power for Rotational Motion”. *Used for:* Torque, moments of inertia, parallel-axis theorem, τ = Iα, rotational power.
+
+### Angular momentum (`col-angular-momentum`)
+- `osx-up1` — Chapter 11 “Angular Momentum”, sections 11.2 “Angular Momentum”, 11.3 “Conservation of Angular Momentum” and 11.4 “Precession of a Gyroscope”. *Used for:* Angular momentum, τ = dL/dt, conservation, rotational collisions, precession.
+
+### Gravitation and orbits (`col-gravitation`)
+- `osx-up1` — Chapter 13 “Gravitation”, sections 13.3 “Gravitational Potential Energy and Total Energy”, 13.4 “Satellite Orbits and Energy”, 13.5 “Kepler’s Laws of Planetary Motion” and 13.7 “Einstein’s Theory of Gravity”. *Used for:* Potential energy −GMm/r, escape speed, orbital energy, Kepler III, limits.
+
+### Simple harmonic motion (`col-shm`)
+- `osx-up1` — Chapter 15 “Oscillations”, sections 15.1 “Simple Harmonic Motion”, 15.2 “Energy in Simple Harmonic Motion”, 15.3 “Comparing Simple Harmonic Motion and Circular Motion”, 15.4 “Pendulums” and 15.5 “Damped Oscillations”. *Used for:* SHM equation and solution, energy, pendulum, damping.
+
+### Mechanical waves (`col-waves`)
+- `osx-up1` — Chapter 16 “Waves”, sections 16.2 “Mathematics of Waves”, 16.3 “Wave Speed on a Stretched String”, 16.4 “Energy and Power of a Wave”, 16.5 “Interference of Waves” and 16.6 “Standing Waves and Resonance”. *Used for:* Wave functions, string wave speed, power, superposition, standing waves.
+
+### First law of thermodynamics (`col-first-law`)
+- `osx-up2` — Chapter 3 “The First Law of Thermodynamics”, sections 3.2 “Work, Heat, and Internal Energy”, 3.3 “First Law of Thermodynamics”, 3.4 “Thermodynamic Processes”, 3.5 “Heat Capacities of an Ideal Gas” and 3.6 “Adiabatic Processes for an Ideal Gas”. *Used for:* Work integral, first law, processes, heat capacities, adiabatic relations.
+
+### Kinetic theory of gases (`col-kinetic-theory`)
+- `osx-up2` — Chapter 2 “The Kinetic Theory of Gases”, sections 2.1 “Molecular Model of an Ideal Gas”, 2.2 “Pressure, Temperature, and RMS Speed”, 2.3 “Heat Capacity and Equipartition of Energy” and 2.4 “Distribution of Molecular Speeds”. *Used for:* Kinetic derivation of pressure, temperature, rms speed, equipartition, Maxwell–Boltzmann distribution.
+
+### Second law and entropy (`col-second-law`)
+- `osx-up2` — Chapter 4 “The Second Law of Thermodynamics”, sections 4.1 “Reversible and Irreversible Processes”, 4.4 “Statements of the Second Law of Thermodynamics”, 4.5 “The Carnot Cycle”, 4.6 “Entropy” and 4.7 “Entropy on a Microscopic Scale”. *Used for:* Second-law statements, Carnot cycle, entropy and its statistical interpretation.
+
+### Electric fields (`col-electric-field`)
+- `osx-up2` — Chapter 5 “Electric Charges and Fields”, sections 5.3 “Coulomb’s Law”, 5.4 “Electric Field”, 5.5 “Calculating Electric Fields of Charge Distributions”, 5.6 “Electric Field Lines” and 5.7 “Electric Dipoles”. *Used for:* Vector Coulomb law, superposition, fields of line and sheet charges, field lines and dipoles.
+- `osx-up2` — Chapter 6 “Gauss’s Law”, sections 6.1 “Electric Flux”, 6.2 “Explaining Gauss’s Law”, 6.3 “Applying Gauss’s Law” and 6.4 “Conductors in Electrostatic Equilibrium”. *Used for:* Flux, Gauss’s law, symmetric charge distributions, conductors.
+
+### Electric potential (`col-potential`)
+- `osx-up2` — Chapter 7 “Electric Potential”, sections 7.1 “Electric Potential Energy”, 7.2 “Electric Potential and Potential Difference”, 7.3 “Calculations of Electric Potential”, 7.4 “Determining Field from Potential” and 7.5 “Equipotential Surfaces and Conductors”. *Used for:* Potential energy, potential of point charges, electronvolt, E from V, equipotentials.
+
+### Capacitance and dielectrics (`col-capacitance`)
+- `osx-up2` — Chapter 8 “Capacitance”, sections 8.1 “Capacitors and Capacitance”, 8.2 “Capacitors in Series and in Parallel”, 8.3 “Energy Stored in a Capacitor”, 8.4 “Capacitor with a Dielectric” and 8.5 “Molecular Model of a Dielectric”. *Used for:* Parallel-plate capacitance, combinations, energy and energy density, dielectrics.
+
+### DC and RC circuits (`col-rc-circuits`)
+- `osx-up2` — Chapter 10 “Direct-Current Circuits”, sections 10.3 “Kirchhoff’s Rules” and 10.5 “RC Circuits”. *Used for:* Loop rule, charging and discharging equations, time constant.
+
+### Magnetic forces and fields (`col-magnetic-force`)
+- `osx-up2` — Chapter 11 “Magnetic Forces and Fields”, sections 11.3 “Motion of a Charged Particle in a Magnetic Field”, 11.4 “Magnetic Force on a Current-Carrying Conductor” and 11.5 “Force and Torque on a Current Loop”. *Used for:* Lorentz force, circular orbits, force on wires, torque on coils.
+- `osx-up2` — Chapter 12 “Sources of Magnetic Fields”, sections 12.1 “The Biot-Savart Law”, 12.2 “Magnetic Field Due to a Thin Straight Wire”, 12.3 “Magnetic Force between Two Parallel Currents”, 12.4 “Magnetic Field of a Current Loop”, 12.5 “Ampère’s Law” and 12.6 “Solenoids and Toroids”. *Used for:* Fields of wires, loops and solenoids; parallel currents.
+
+### Faraday’s law and inductance (`col-faraday`)
+- `osx-up2` — Chapter 13 “Electromagnetic Induction”, sections 13.1 “Faraday’s Law”, 13.2 “Lenz’s Law”, 13.3 “Motional Emf”, 13.4 “Induced Electric Fields”, 13.5 “Eddy Currents” and 13.6 “Electric Generators and Back Emf”. *Used for:* Flux, Faraday and Lenz, motional emf, induced fields, eddy currents, generators.
+- `osx-up2` — Chapter 14 “Inductance”, sections 14.2 “Self-Inductance and Inductors”, 14.3 “Energy in a Magnetic Field” and 14.4 “RL Circuits”. *Used for:* Self-inductance of a solenoid, magnetic energy, RL circuits.
+
+### AC circuits and phasors (`col-ac-circuits`)
+- `osx-up2` — Chapter 15 “Alternating-Current Circuits”, sections 15.2 “Simple AC Circuits”, 15.3 “RLC Series Circuits with AC”, 15.4 “Power in an AC Circuit” and 15.5 “Resonance in an AC Circuit”. *Used for:* Phase relations, reactance, series RLC, power, resonance and Q.
+- `osx-up2` — Chapter 14 “Inductance”, section 14.5 “Oscillations in an LC Circuit”. *Used for:* Energy exchange between L and C behind resonance.
+
+### Geometric optics (`col-geometric-optics`)
+- `osx-up3` — Chapter 1 “The Nature of Light”, sections 1.2 “The Law of Reflection”, 1.3 “Refraction” and 1.6 “Huygens’s Principle”. *Used for:* Reflection and refraction from wavefronts.
+- `osx-up3` — Chapter 2 “Geometric Optics and Image Formation”, sections 2.2 “Spherical Mirrors”, 2.4 “Thin Lenses”, 2.7 “The Simple Magnifier” and 2.8 “Microscopes and Telescopes”. *Used for:* Mirror and lens equations, lensmaker’s equation, lens systems and instruments.
+
+### Wave optics: interference and diffraction (`col-wave-optics`)
+- `osx-up3` — Chapter 3 “Interference”, sections 3.1 “Young’s Double-Slit Interference”, 3.2 “Mathematics of Interference” and 3.4 “Interference in Thin Films”. *Used for:* Two-slit conditions, intensity, thin films.
+- `osx-up3` — Chapter 4 “Diffraction”, sections 4.1 “Single-Slit Diffraction”, 4.4 “Diffraction Gratings” and 4.5 “Circular Apertures and Resolution”. *Used for:* Single-slit minima, gratings, Rayleigh criterion.
+
+### Special relativity (optional introduction) (`col-relativity-intro`)
+- `osx-up3` — Chapter 5 “Relativity”, sections 5.1 “Invariance of Physical Laws”, 5.2 “Relativity of Simultaneity”, 5.3 “Time Dilation”, 5.4 “Length Contraction”, 5.6 “Relativistic Velocity Transformation”, 5.8 “Relativistic Momentum” and 5.9 “Relativistic Energy”. *Used for:* Postulates, simultaneity, light-clock derivation, contraction, velocity addition, momentum and energy; the muon example.
+
+### Photons and matter waves (optional introduction) (`col-quantum-intro`)
+- `osx-up3` — Chapter 6 “Photons and Matter Waves”, sections 6.1 “Blackbody Radiation”, 6.2 “Photoelectric Effect”, 6.3 “The Compton Effect”, 6.4 “Bohr’s Model of the Hydrogen Atom”, 6.5 “De Broglie’s Matter Waves” and 6.6 “Wave-Particle Duality”. *Used for:* Blackbody laws, photons, Compton scattering, Bohr model, matter waves, duality.
+- `osx-up3` — Chapter 7 “Quantum Mechanics”, section 7.2 “The Heisenberg Uncertainty Principle”. *Used for:* Statement of the uncertainty principle.
 
 ### Arithmetic and signed numbers (`math-arithmetic`)
 - `osx-prealg2e` — Chapter 3 “Integers” (introduction to integers; add, subtract, multiply and divide integers). *Used for:* Scope and sequence of signed-number skills.

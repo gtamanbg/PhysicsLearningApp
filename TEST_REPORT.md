@@ -1,15 +1,15 @@
 # Test report
 
-Date: 2026-11-28. Environment: Linux container, Node 22, Chromium via the pre-installed Playwright. Fonts from Google were blocked in tests (no network access), so system fonts were used.
+Date: 2026-11-29 (college track added; earlier rows from 2026-11-28). Environment: Linux container, Node 22, Chromium via the pre-installed Playwright. Fonts from Google were blocked in tests (no network access), so system fonts were used.
 
 ## Summary
 
 | Check | Command | Result |
 |---|---|---|
 | TypeScript typecheck | `npm run typecheck` | **passed** (0 errors) |
-| Content validator | `npm run validate` | **passed**: 86 written items (68 lessons, 18 maths units), 30 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
-| Unit tests (Vitest) | `npm test` | **118 / 118 passed** |
-| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **70 / 70 passed** |
+| Content validator | `npm run validate` | **passed**: 115 written items (97 lessons, 18 maths units), 1 planned; 0 errors, 0 warnings (also checks the ДОС 071302 syllabus mapping links) |
+| Unit tests (Vitest) | `npm test` | **139 / 139 passed** |
+| End-to-end tests (Playwright, production build) | `npm run build && npm run e2e` | **76 / 76 passed** |
 | Visual QA sweep | ad-hoc script (44 routes) | 0 KaTeX errors, 0 missing figures/interactives, 0 console errors, no horizontal overflow at 1280 px; every figure and lab inspected by screenshot. Second pass for the six lessons added later (diagrams, instruments, Kirchhoff, conductors ×2, fault finding): every figure and lab screenshotted at 1280 px; the four newest pages also checked at 375 px. Third pass: the power/efficiency and load-estimation figures and labs screenshotted at 1280 px; both pages included in the 360 px overflow test. Fourth pass: magnetism and relay figures and labs screenshotted at 1280 px (two label overlaps fixed); both pages in the 360 px test. Fifth pass: inductance, transformer and power-system figures and labs screenshotted (two clipped labels and a colour clash fixed); all three pages in the 360 px test. Sixth pass: single- and three-phase figures and labs screenshotted (clipped labels fixed); both pages in the 360 px test. Seventh pass: machine and earthing figures and labs screenshotted (three clipped texts fixed); both pages in the 360 px test. Eighth pass: capacitance, impedance, power-factor, phasor and complex-number figures and labs screenshotted (number-format bug and a clipped label fixed); all five pages in the 360 px test. Ninth pass: rating-plate and EV/PV figures and labs screenshotted; both pages in the 360 px test. Tenth pass: the three new maths units’ figures and lab screenshotted; all three pages in the 360 px test |
 | Artifact fragment smoke test | wrapped `dist-artifact/physics-workbench.html` loaded in Chromium | **passed** (renders, 53 KaTeX formulas on the AC lesson, no errors) |
 | Hosted privacy: unauthenticated request | `curl https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2` | HTTP 200 with a 41 KB generic “Claude Artifact” shell containing **none** of the app’s content (no lesson text, no inlined fonts, no app code). Consistent with sign-in being required; see “not tested” for the remaining gap. |
@@ -60,6 +60,11 @@ Expected values are literals computed by hand, not by the code under test:
 - Fluids and heat: diver at 20 m in sea water → 201.1 kPa gauge, 302.4 kPa absolute; Al block 0.5 L → 13.24 N, apparent 8.34 N; iceberg 89.46 % submerged; kettle 1.5 kg × 85 K → 533.7 kJ; 0.5 kg Al at 100 °C in 1 kg water at 20 °C → 27.77 °C; brick wall → 672 W; double glazing 10 m² × 21 K → 588 W; tyre 3.2 bar abs at 283 K → 3.539 bar at 313 K; Carnot 840/300 K → 64.29 %; heat-pump Carnot COP 308/273 K → 8.804.
 - Waves, charge, optics, atoms: pendulum 1 m → 2.006 s; spring 0.5 kg, 20 N/m → 0.9935 s; echo 1.2 s → 205.8 m; 10⁻⁶ W/m² → 60 dB; +2 µC and −3 µC at 10 cm → −5.394 N; 5 nC at 30 cm → 499.4 N/C; air → glass at 40° → 25.37°; glass critical angle 41.81°; f 10 cm, object 25 cm → 16.67 cm, m −0.667; object 6 cm → −15 cm, m +2.5; 80 MBq after 3 half-lives → 10 MBq; 500 nm photon → 2.481 eV; 400 nm on sodium → 0.802 eV; H lines 3→2 656.7 nm, 4→2 486.6 nm.
 - Units added for these lessons: bar, mbar, atm (pressure), eV (and keV, MeV), Bq, D (dioptre); “2.5 bar” = 250 kPa, “1013 mbar” = 101.3 kPa, “1 atm” = 101 325 Pa are graded correct.
+
+- College mechanics (`col1`–`col3`): see the describe blocks in `tests/unit/models.test.ts` (power laws, 3-D vectors, projectiles with drag, incline–pulley, banked curves, energy diagrams, 2-D collisions, rolling, orbits, SHM, standing waves).
+- College thermodynamics (`col4`): 1 mol at 300 K doubling isothermally → 1729 J; adiabatic → 1384 J with numerical ∫p dV agreeing; N₂ rms speed at 300 K → 516.8 m/s; Maxwell distribution normalised; 1 kg at 80 °C + 1 kg at 20 °C → +36.2 J/K; C(20, 10) = 184 756.
+- College electromagnetism (`col5`): ±2 µC 0.10 m apart → 1.438 × 10⁷ N/C and V = 0 at the midpoint, 2.397 × 10⁵ V at x = −0.05 m; −dV/dx matches Eₓ numerically; zero field 0.20 m from +4 µC towards +1 µC; line 5 nC/m at 0.1 m → 899 N/C; sheet 1 µC/m² → 56 472 N/C; electron through 1 kV → 1.8755 × 10⁷ m/s; 0.01 m², 0.1 mm → 0.8854 nF, 4.427 µJ at 100 V = ½ε₀E² × volume; RC 10 kΩ, 470 µF, 12 V → τ 4.7 s, i₀ 1.2 mA, 90 % at τ ln 10, numerically integrated heat = ½CE²; proton 10⁶ m/s in 0.5 T → r 2.0886 cm, f 7.620 MHz (period independent of speed); solenoid 1000 turns, 0.5 m, 2 A → 5.0265 mT; wires 10 A, 0.1 m → 2 × 10⁻⁴ N/m; rod 0.5 T, 0.2 m, 4 m/s, 2 Ω → 0.4 V, 0.2 A, 0.02 N, 0.08 W = I²R; series RLC 20 Ω, 0.2 H, 47 µF at 50 Hz → 62.83/67.73/20.59 Ω, 11.17 A, −13.76°; f₀ 50.33 Hz, Z = R at resonance, Q 3.162.
+- College optics and modern physics (`col6`): mirror f 10, object 30 → 15 cm; lensmaker 1.5, ±20 cm → 20 cm; two lenses (10, 15 cm, 40 cm apart, object 15 cm) → −30 cm, m = −6; fringes 600 nm, 0.2 mm, 2 m → 6 mm; 600 lines/mm at 589 nm → 20.70°, 44.98°, no third order; AR coating 600 nm, n 1.38 → 108.7 nm; Rayleigh 550 nm, 0.1 m → 6.71 µrad; γ(0.6) = 1.25, γ(0.995) = 10.01; 0.5c ⊕ 0.5c = 0.8c; proton at 0.8c → K 625.5 MeV; Wien 5800 K → 499.7 nm; σT⁴ at 1000 K → 56 700 W/m²; ∫Planck × π = σT⁴ within 1 %; Compton 180° → 4.853 pm; electron through 100 V → 0.1227 nm.
 
 ## End-to-end tests
 
@@ -123,6 +128,12 @@ Expected values are literals computed by hand, not by the code under test:
 - [x] Thermal and fluid labs: depth pressure, floating, mixing, U-value loss, ideal gas, Carnot limits
 - [x] Wave and charge labs: pendulum period, v = fλ, sound in water, Coulomb force; induction lesson opens the coil experiment
 - [x] Optics and atomic labs: refraction and TIR, lens images, half-life, photoelectric threshold
+- [x] Dot/cross lab: (3,1,0)·(1,2,0) = 5 at 45°, cross (0,0,5); perpendicular gives 0
+- [x] Dynamics labs: incline–pulley 0.43 m/s², drag terminal 43.2 m/s, banked ideal 16.2 m/s, energy turning points
+- [x] Rotation and wave labs: sphere beats hoop, skater 2.5 rev/s, circular orbit 92 min, SHM period 0.993 s, guitar string 203.5 Hz
+- [x] Thermodynamics labs: isothermal vs adiabatic work, N₂ rms speed 517 m/s, mixing entropy +36 J/K
+- [x] EM labs: dipole midpoint 1.44×10⁷ N/C, proton orbit 20.9 mm at 7.62 MHz, rod 0.08 W, RLC f₀ 50.33 Hz
+- [x] Optics and modern labs: 6 mm fringes, grating 21.1°, muon 6.57 km at γ 10.01, Sun peak 499.7 nm
 - [x] progress, notes and bookmarks survive a reload
 - [x] export produces a versioned JSON file
 - [x] invalid import is rejected without changing progress

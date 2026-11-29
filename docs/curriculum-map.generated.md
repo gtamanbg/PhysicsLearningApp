@@ -1,4 +1,4 @@
-Written: 68 physics lessons, 18 mathematics units. Planned: 30 items.
+Written: 97 physics lessons, 18 mathematics units. Planned: 1 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -174,97 +174,97 @@ Written: 68 physics lessons, 18 mathematics units. Planned: 30 items.
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-dimensional-analysis` | Dimensional analysis and estimation | planned | hs-measurement | — |
-| `col-vectors` | Vectors in two and three dimensions | planned | math-vectors | — |
+| `col-dimensional-analysis` | Dimensional analysis and estimation | learner-ready | hs-measurement | hs-uncertainty, math-powers |
+| `col-vectors` | Vectors in two and three dimensions | learner-ready | math-vectors | hs-scalars-vectors, math-trig |
 
 **Kinematics** `col-m2`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `col-calculus-motion` | Motion with calculus: velocity and acceleration as derivatives | learner-ready | hs-acceleration, math-derivatives, math-integrals | — |
-| `col-projectiles` | Motion in two dimensions | planned | col-calculus-motion, col-vectors | — |
-| `col-relative-motion` | Relative motion (optional) (optional extension) | planned | col-projectiles | — |
+| `col-projectiles` | Motion in two dimensions | learner-ready | col-calculus-motion, col-vectors | hs-projectiles |
+| `col-relative-motion` | Relative motion (optional) | learner-ready | col-projectiles | col-vectors |
 
 **Newtonian dynamics** `col-m3`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-newton-models` | Newtonian models | planned | hs-forces, col-vectors | — |
-| `col-friction-drag` | Friction and drag | planned | col-newton-models, math-diff-eq | — |
-| `col-circular-dynamics` | Circular motion dynamics | planned | col-newton-models | — |
+| `col-newton-models` | Newtonian models | learner-ready | hs-forces, col-vectors | hs-friction, math-simultaneous |
+| `col-friction-drag` | Friction and drag | learner-ready | col-newton-models, math-diff-eq | hs-friction, math-exp-log |
+| `col-circular-dynamics` | Circular motion dynamics | learner-ready | col-newton-models | hs-circular-motion, math-derivatives |
 
 **Energy and momentum** `col-m4`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `col-variable-force-work` | Work done by a position-dependent force | learner-ready | hs-work-energy-power, math-integrals | col-calculus-motion |
-| `col-potential-energy` | Potential energy and conservation | planned | col-variable-force-work, math-derivatives | — |
-| `col-momentum-collisions` | Momentum and collisions | planned | col-newton-models, math-integrals | — |
+| `col-potential-energy` | Potential energy and conservation | learner-ready | col-variable-force-work, math-derivatives | hs-energy-conservation |
+| `col-momentum-collisions` | Momentum and collisions | learner-ready | col-newton-models, math-integrals | hs-momentum |
 
 **Rotation** `col-m5`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-rotation` | Rotational kinematics | planned | col-calculus-motion, math-trig | — |
-| `col-torque` | Torque and moment of inertia | planned | col-rotation, col-newton-models | — |
-| `col-angular-momentum` | Angular momentum | planned | col-torque | — |
+| `col-rotation` | Rotational kinematics | learner-ready | col-calculus-motion, math-trig | col-circular-dynamics |
+| `col-torque` | Torque and moment of inertia | learner-ready | col-rotation, col-newton-models | hs-equilibrium, col-vectors |
+| `col-angular-momentum` | Angular momentum | learner-ready | col-torque | col-momentum-collisions |
 
 **Gravitation** `col-m6`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-gravitation` | Gravitation and orbits | planned | col-circular-dynamics, col-potential-energy | — |
+| `col-gravitation` | Gravitation and orbits | learner-ready | col-circular-dynamics, col-potential-energy | hs-gravitation, col-angular-momentum |
 
 **Oscillations and waves** `col-m7`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-shm` | Simple harmonic motion | planned | col-potential-energy, math-diff-eq, math-sine | — |
-| `col-waves` | Mechanical waves | planned | col-shm | — |
+| `col-shm` | Simple harmonic motion | learner-ready | col-potential-energy, math-diff-eq, math-sine | hs-oscillations |
+| `col-waves` | Mechanical waves | learner-ready | col-shm | hs-waves |
 
 **Thermodynamics** `col-m8`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-first-law` | First law of thermodynamics | planned | math-integrals, hs-gases | — |
-| `col-kinetic-theory` | Kinetic theory of gases | planned | col-first-law | — |
-| `col-second-law` | Second law and entropy | planned | col-first-law, math-exp-log | — |
+| `col-first-law` | First law of thermodynamics | learner-ready | math-integrals, hs-gases | hs-thermodynamics-intro |
+| `col-kinetic-theory` | Kinetic theory of gases | learner-ready | col-first-law | col-momentum-collisions |
+| `col-second-law` | Second law and entropy | learner-ready | col-first-law, math-exp-log | col-kinetic-theory, hs-thermodynamics-intro |
 
 **Electric fields and circuits** `col-m9`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-electric-field` | Electric fields | planned | hs-charge-field, col-vectors | — |
-| `col-potential` | Electric potential | planned | col-electric-field, math-integrals | — |
-| `col-capacitance` | Capacitance and dielectrics | planned | col-potential | — |
-| `col-rc-circuits` | DC and RC circuits | planned | col-capacitance, el-series-parallel, math-diff-eq, math-exp-log | — |
+| `col-electric-field` | Electric fields | learner-ready | hs-charge-field, col-vectors | col-gravitation |
+| `col-potential` | Electric potential | learner-ready | col-electric-field, math-integrals | col-potential-energy |
+| `col-capacitance` | Capacitance and dielectrics | learner-ready | col-potential | el-capacitance |
+| `col-rc-circuits` | DC and RC circuits | learner-ready | col-capacitance, el-series-parallel, math-diff-eq, math-exp-log | el-kirchhoff |
 
 **Magnetism and induction** `col-m10`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-magnetic-force` | Magnetic forces and fields | planned | col-electric-field, col-vectors | — |
-| `col-faraday` | Faraday’s law and inductance | planned | col-magnetic-force, math-derivatives | — |
+| `col-magnetic-force` | Magnetic forces and fields | learner-ready | col-electric-field, col-vectors | col-circular-dynamics, hs-magnetism |
+| `col-faraday` | Faraday’s law and inductance | learner-ready | col-magnetic-force, math-derivatives | hs-induction, el-inductance |
 
 **AC behaviour** `col-m11`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-ac-circuits` | AC circuits and phasors | planned | col-faraday, el-ac-rms, math-complex | — |
+| `col-ac-circuits` | AC circuits and phasors | learner-ready | col-faraday, el-ac-rms, math-complex | el-impedance, el-phasors |
 
 **Optics** `col-m12`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-geometric-optics` | Geometric optics | planned | hs-lenses | — |
-| `col-wave-optics` | Wave optics | planned | col-geometric-optics, col-waves | — |
+| `col-geometric-optics` | Geometric optics | learner-ready | hs-lenses | hs-refraction, hs-light-reflection |
+| `col-wave-optics` | Wave optics: interference and diffraction | learner-ready | col-geometric-optics, col-waves | hs-waves |
 
 **Modern physics (optional extension)** `col-m13` (optional)
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `col-relativity-intro` | Special relativity (optional introduction) (optional extension) | planned | col-momentum-collisions | — |
-| `col-quantum-intro` | Quantum physics (optional introduction) (optional extension) | planned | col-wave-optics | — |
+| `col-relativity-intro` | Special relativity (optional introduction) | learner-ready | col-momentum-collisions | col-relative-motion, col-waves |
+| `col-quantum-intro` | Photons and matter waves (optional introduction) | learner-ready | col-wave-optics | hs-quantum-intro, col-relativity-intro |
 
 ### Track M: Mathematics Workshop (Математическа работилница)
 
@@ -320,4 +320,4 @@ Written: 68 physics lessons, 18 mathematics units. Planned: 30 items.
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → hs-uncertainty → math-geometry → hs-density → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → hs-free-fall → math-trig → math-vectors → hs-scalars-vectors → hs-projectiles → hs-forces → hs-friction → hs-equilibrium → math-proportionality → hs-gravitation → hs-circular-motion → hs-work-energy-power → hs-energy-conservation → hs-momentum → hs-simple-machines → hs-pressure → hs-fluid-pressure → hs-buoyancy → hs-temperature-heat → hs-heat-transfer → hs-gases → hs-thermodynamics-intro → math-sine → hs-oscillations → hs-waves → math-exp-log → hs-sound → hs-charge-field → hs-electrical-quantities → hs-simple-circuits → hs-household-energy → hs-magnetism → hs-induction
 - **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-capacitance → el-impedance → el-power-factor → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-generators-motors → el-earthing-systems → el-nameplates → el-ev-storage-res → el-fault-finding
-- **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work
+- **Calculus-based college path** (`route-college`): hs-measurement → col-dimensional-analysis → math-graphs-slope → math-rearranging → math-trig → math-vectors → col-vectors → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → col-projectiles → col-relative-motion → hs-forces → col-newton-models → math-exp-log → math-diff-eq → col-friction-drag → col-circular-dynamics → hs-work-energy-power → col-variable-force-work → col-potential-energy → col-momentum-collisions → col-rotation → col-torque → col-angular-momentum → col-gravitation → math-sine → col-shm → col-waves → hs-gases → col-first-law → col-kinetic-theory → col-second-law → hs-charge-field → col-electric-field → col-potential → col-capacitance → el-series-parallel → col-rc-circuits → col-magnetic-force → col-faraday → el-ac-rms → math-complex → col-ac-circuits → hs-lenses → col-geometric-optics → col-wave-optics → col-relativity-intro → col-quantum-intro
