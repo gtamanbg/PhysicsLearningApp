@@ -279,7 +279,7 @@ export const hsMeasurement: Lesson = {
     { id: 'math-units', relation: 'foundation', note: 'The mathematics of conversion factors, in more depth and with more practice.' },
     { id: 'math-powers', relation: 'foundation', note: 'Powers of ten and scientific notation behind every prefix.' },
     { id: 'el-ohms-law-power', relation: 'application', note: 'mA, kΩ and kW in Ohm’s-law and power calculations.' },
-    { id: 'el-conductor-resistance', relation: 'application', note: 'Planned: mm² → m² in conductor-resistance estimates.' },
+    { id: 'el-conductor-resistance', relation: 'application', note: 'mm² → m² in conductor-resistance estimates.' },
     { id: 'col-dimensional-analysis', relation: 'extension', note: 'Planned: dimensional analysis as a tool for guessing relationships.' },
     { id: 'hs-uncertainty', relation: 'extension', note: 'Planned: a full treatment of uncertainty and estimation.' },
   ],

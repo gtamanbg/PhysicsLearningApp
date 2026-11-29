@@ -10,6 +10,7 @@ import { HeatingCurve, LoadProfileChart, Sankey } from './energy';
 import { LatchingCircuit, RelayAnatomy, WireField } from './magnetism';
 import { InductorSwitch, PowerSystemChain, TransformerDiagram } from './transformers';
 import { PhasorDiagram, SinglePhaseSupply, ThreePhaseWaves } from './supply';
+import { EarthingDiagram, MotorNameplate, RotatingFieldFig } from './machines';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -67,6 +68,9 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'single-phase-supply': SinglePhaseSupply,
   'three-phase-waves': ThreePhaseWaves,
   'phasor-diagram': PhasorDiagram,
+  'rotating-field': RotatingFieldFig,
+  'motor-nameplate': MotorNameplate,
+  'earthing-diagram': EarthingDiagram,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

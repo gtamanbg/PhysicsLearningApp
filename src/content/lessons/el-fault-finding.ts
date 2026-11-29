@@ -169,7 +169,7 @@ export const elFaultFinding: Lesson = {
     { id: 'el-protection', relation: 'foundation', note: 'What makes protective devices operate.' },
     { id: 'el-instruments', relation: 'application', note: 'Voltmeter loading and measurement categories.' },
     { id: 'el-conductor-resistance', relation: 'application', note: 'Resistance and heating of conductors and joints.' },
-    { id: 'el-earthing-systems', relation: 'extension', note: 'Planned: fault paths in TN and TT systems.' },
+    { id: 'el-earthing-systems', relation: 'extension', note: 'fault paths in TN and TT systems.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 21, sections 21.1 “Resistors in Series and Parallel” and 21.4 “DC Voltmeters and Ammeters”', usedFor: 'Series–parallel behaviour and voltmeter use underlying the fault rules.' },

@@ -153,7 +153,7 @@ export const elLoadEstimation: Lesson = {
     { id: 'el-protection', relation: 'application', note: 'Overload and how protective devices respond to it.' },
     { id: 'el-conductor-resistance', relation: 'application', note: 'Load current sets voltage drop and cable heating.' },
     { id: 'el-power-factor', relation: 'extension', note: 'Planned: why motor and electronic loads draw more than P/V.' },
-    { id: 'el-three-phase', relation: 'extension', note: 'Planned: sharing loads between phases.' },
+    { id: 'el-three-phase', relation: 'extension', note: 'sharing loads between phases.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 20, section 20.4 “Electric Power and Energy”; Chapter 21, section 21.1 “Resistors in Series and Parallel”', usedFor: 'Electrical energy in kWh; parallel loads.' },

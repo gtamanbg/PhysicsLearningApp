@@ -409,3 +409,50 @@ describe('single- and three-phase supply (hand-calculated fixtures)', () => {
     expect(m.socketReadings('open-pe').LPE).toBeNull();
   });
 });
+
+describe('machines and earthing systems (hand-calculated fixtures)', () => {
+  it('generator, motor speed, back-emf, rating-plate arithmetic', async () => {
+    const m = await import('../../src/models/machines');
+    expect(m.generatorPeakEmf(100, 0.5, 0.04, 3000)).toBeCloseTo(628.3185, 3); // 2 × 100π
+    expect(m.generatorFrequency(20, 150)).toBeCloseTo(50, 12);
+    expect(m.generatorFrequency(1, 3000)).toBeCloseTo(50, 12);
+    expect([1, 2, 3, 4].map((p) => m.synchronousSpeed(50, p))).toEqual([3000, 1500, 1000, 750]);
+    expect(m.slip(1500, 1440)).toBeCloseTo(0.04, 12);
+    expect(m.rotorSpeed(1500, 0.04)).toBeCloseTo(1440, 9);
+    expect(m.dcMotorCurrent(230, 210, 2)).toBeCloseTo(10, 12);
+    expect(m.dcMotorCurrent(230, 0, 2)).toBeCloseTo(115, 12);
+    expect(m.motorLineCurrent(4000, 400, 0.82, 0.86)).toBeCloseTo(8.1869, 3);
+    expect(m.shaftTorque(4000, 1440)).toBeCloseTo(26.526, 2); // 4000 / (2π × 24)
+  });
+  it('three windings give a constant-size rotating field; swapping two phases reverses it', async () => {
+    const m = await import('../../src/models/machines');
+    for (const th of [0, 30, 77, 180, 290]) {
+      const f = m.rotatingField(th);
+      expect(f.magnitude).toBeCloseTo(1.5, 9);
+      const angDiff = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180); // smallest angle between, 0…180
+      expect(angDiff(f.angleDeg, th)).toBeCloseTo(0, 6);
+      const r = m.rotatingField(th, true);
+      expect(r.magnitude).toBeCloseTo(1.5, 9);
+      expect(angDiff(r.angleDeg, -th)).toBeCloseTo(0, 6);
+    }
+  });
+  it('earthing systems: TN vs TT fault, broken PEN', async () => {
+    const e = await import('../../src/models/earthing');
+    const tn = e.earthingFault('TN-S', 'line-case');
+    expect(tn.Zs).toBeCloseTo(0.8, 12);
+    expect(tn.If).toBeCloseTo(287.5, 9);
+    expect(tn.touch).toBeCloseTo(100.625, 9);
+    expect(tn.mcb).toBe('magnetic-fast');
+    const tt = e.earthingFault('TT', 'line-case', { RA: 50 });
+    expect(tt.Zs).toBeCloseTo(52.45, 9);
+    expect(tt.If).toBeCloseTo(4.38513, 4);
+    expect(tt.touch).toBeCloseTo(219.256, 2);
+    expect(tt.mcb).toBe('no-trip');
+    expect(tt.rcd).toBe('not-installed');
+    expect(e.earthingFault('TT', 'line-case', { RA: 50, rcd: true }).rcd).toBe('trip');
+    expect(e.earthingFault('TN-C', 'line-case', { rcd: true }).rcd).toBe('not-possible');
+    expect(e.earthingFault('TN-C', 'neutral-break').touch).toBe(230);
+    expect(e.earthingFault('TN-S', 'neutral-break').touch).toBe(0);
+    expect(e.earthingFault('TN-C-S', 'neutral-break').danger).toBe('high');
+  });
+});

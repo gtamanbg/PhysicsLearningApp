@@ -165,7 +165,7 @@ export const elTransformers: Lesson = {
     { id: 'el-ac-rms', relation: 'foundation', note: 'RMS voltages and currents.' },
     { id: 'el-energy-system', relation: 'application', note: 'Voltage levels of the power system.' },
     { id: 'el-instruments', relation: 'application', note: 'AC clamp meters are current transformers.' },
-    { id: 'el-three-phase', relation: 'extension', note: 'Planned: three-phase transformers and 230/400 V.' },
+    { id: 'el-three-phase', relation: 'extension', note: 'three-phase transformers and 230/400 V.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 23, sections 23.4 “Eddy Currents and Magnetic Damping” and 23.7 “Transformers”', usedFor: 'Turns ratio, current ratio, power conservation, transmission at high voltage, eddy currents in cores.' },

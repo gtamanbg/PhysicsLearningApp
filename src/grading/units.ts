@@ -59,6 +59,8 @@ const BASE: Record<string, UnitDef> = {
   deg: { factor: Math.PI / 180, dims: d(), prefix: false, name: 'degree' },
   '°': { factor: Math.PI / 180, dims: d(), prefix: false, name: 'degree' },
   '%': { factor: 0.01, dims: d(), prefix: false, name: 'percent' },
+  // rotational speed as revolutions (cycles) per minute: 1 rpm = 1/60 s⁻¹ (compare with Hz, not with rad/s)
+  rpm: { factor: 1 / 60, dims: d(0, 0, -1), prefix: false, name: 'revolutions per minute' },
   // Bulgarian (Cyrillic) symbols
   'м': { factor: 1, dims: d(1), prefix: true, name: 'metre' },
   'г': { factor: 1e-3, dims: d(0, 1), prefix: true, name: 'gram' },
@@ -76,6 +78,7 @@ const BASE: Record<string, UnitDef> = {
   'Хц': { factor: 1, dims: d(0, 0, -1), prefix: true, name: 'hertz' },
   'Па': { factor: 1, dims: d(-1, 1, -2), prefix: true, name: 'pascal' },
   'л': { factor: 1e-3, dims: d(3), prefix: true, name: 'litre' },
+  'об': { factor: 1, dims: d(), prefix: false, name: 'revolution' }, // об/мин = rpm
 };
 
 const PREFIX: Record<string, number> = {

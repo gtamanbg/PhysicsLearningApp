@@ -159,7 +159,7 @@ export const elInstruments: Lesson = {
     { id: 'el-series-parallel', relation: 'foundation', note: 'Meters as series and parallel resistances.' },
     { id: 'el-protection', relation: 'application', note: 'The residual-current principle behind RCDs and leakage clamps.' },
     { id: 'el-fault-finding', relation: 'application', note: 'Using (simulated) readings to locate faults.' },
-    { id: 'el-magnetism-induction', relation: 'extension', note: 'Planned: the magnetic field around a current, which the clamp meter senses.' },
+    { id: 'el-magnetism-induction', relation: 'extension', note: 'the magnetic field around a current, which the clamp meter senses.' },
     { id: 'hs-measurement', relation: 'foundation', note: 'Uncertainty and significant figures.' },
   ],
   sources: [

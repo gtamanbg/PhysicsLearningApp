@@ -1,4 +1,4 @@
-Written: 27 physics lessons, 14 mathematics units. Planned: 75 items.
+Written: 29 physics lessons, 14 mathematics units. Planned: 73 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -142,14 +142,14 @@ Written: 27 physics lessons, 14 mathematics units. Planned: 75 items.
 | `el-single-phase` | Single-phase supply: line, neutral and protective conductor | learner-ready | el-ac-rms | el-protection, el-energy-system, el-conductor-resistance |
 | `el-three-phase` | Three-phase supply: 230/400 V, star and delta, and the neutral | learner-ready | el-single-phase, math-sine | math-vectors, math-trig, el-transformers, el-load-estimation |
 | `el-transformers` | Transformers: changing AC voltage | learner-ready | el-magnetism-induction, el-ac-rms | el-inductance, el-power-efficiency |
-| `el-generators-motors` | Generators and motors (conceptual) | planned | el-magnetism-induction, el-three-phase | — |
+| `el-generators-motors` | Generators and motors | learner-ready | el-magnetism-induction, el-three-phase | el-inductance, el-power-efficiency, el-automation-basics, el-load-estimation |
 
 **Protection principles and fault scenarios** `el-m6`
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `el-protection` | Protective principles: earthing, bonding, overcurrent and residual-current protection | learner-ready | el-series-parallel, el-ac-rms | — |
-| `el-earthing-systems` | Earthing systems (conceptual) | planned | el-protection | — |
+| `el-earthing-systems` | Earthing systems: TN-S, TN-C, TN-C-S, TT and IT | learner-ready | el-protection, el-single-phase | el-three-phase, el-fault-finding, el-energy-system |
 | `el-nameplates` | Device nameplates and ratings | planned | el-ohms-law-power, el-ac-rms | — |
 | `el-fault-finding` | Fault finding by reasoning: simulated scenarios | learner-ready | el-protection, el-series-parallel | el-instruments, el-circuit-diagrams, el-kirchhoff |
 | `el-regulations-bg` | Bulgarian rules and your course syllabus | planned | el-protection | — |
@@ -313,5 +313,5 @@ Written: 27 physics lessons, 14 mathematics units. Planned: 75 items.
 ### Recommended routes
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
-- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-fault-finding
+- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-generators-motors → el-earthing-systems → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work

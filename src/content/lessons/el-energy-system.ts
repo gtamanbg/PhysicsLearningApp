@@ -160,8 +160,8 @@ export const elEnergySystem: Lesson = {
     { id: 'hs-work-energy-power', relation: 'foundation', note: 'Energy conservation and efficiency.' },
     { id: 'el-transformers', relation: 'foundation', note: 'Voltage levels and transmission losses.' },
     { id: 'el-load-estimation', relation: 'parallel', note: 'Load profiles: the demand side of the balance.' },
-    { id: 'el-three-phase', relation: 'extension', note: 'Planned: three-phase supply and 230/400 V.' },
-    { id: 'el-generators-motors', relation: 'extension', note: 'Planned: how generators work.' },
+    { id: 'el-three-phase', relation: 'extension', note: 'three-phase supply and 230/400 V.' },
+    { id: 'el-generators-motors', relation: 'extension', note: 'how generators work.' },
     { id: 'el-ev-storage-res', relation: 'extension', note: 'Planned: EV charging, batteries and PV at installation level.' },
   ],
   sources: [

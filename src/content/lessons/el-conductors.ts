@@ -314,9 +314,9 @@ export const elConductorResistance: Lesson = {
   },
   connections: [
     { id: 'el-conductors-insulators', relation: 'foundation', note: 'Resistivity and the temperature model.' },
-    { id: 'el-load-estimation', relation: 'extension', note: 'Planned: adding load currents (illustrative).' },
+    { id: 'el-load-estimation', relation: 'extension', note: 'adding load currents (illustrative).' },
     { id: 'el-protection', relation: 'application', note: 'Why fault-loop impedance and protective devices also constrain conductor choice.' },
-    { id: 'el-power-efficiency', relation: 'extension', note: 'Planned: losses and efficiency.' },
+    { id: 'el-power-efficiency', relation: 'extension', note: 'losses and efficiency.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 20, section 20.3 “Resistance and Resistivity”', usedFor: 'R = ρL/A, resistivity values, temperature coefficient.' },

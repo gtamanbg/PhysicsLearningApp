@@ -295,7 +295,7 @@ export const elOhmsLaw: Lesson = {
   connections: [
     { id: 'hs-electrical-quantities', relation: 'foundation', note: 'The definitions of I, V, R and P.' },
     { id: 'el-series-parallel', relation: 'extension', note: 'Combining resistors; simulated measurements.' },
-    { id: 'el-conductor-resistance', relation: 'extension', note: 'Planned: conductor resistance and illustrative voltage drop in more depth.' },
+    { id: 'el-conductor-resistance', relation: 'extension', note: 'conductor resistance and illustrative voltage drop in more depth.' },
     { id: 'col-rc-circuits', relation: 'extension', note: 'Planned college treatment of circuits with Kirchhoff’s laws and capacitors.' },
   ],
   sources: [

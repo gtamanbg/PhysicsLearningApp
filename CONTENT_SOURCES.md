@@ -149,12 +149,24 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `en-60445` — Identification of L1, L2, L3, N and PE (named only). *Used for:* Conductor designations and colours.
 - `bg-dos-071302` — Section 3.2, ЕРУ 4 (РУ 4.2). *Used for:* Scope: structure and components of the power system (three-phase).
 
+### Generators and motors (`el-generators-motors`)
+- `osx-cp2e` — Chapter 22, section 22.8 “Torque on a Current Loop: Motors and Meters”; Chapter 23, sections 23.5 “Electric Generators” and 23.6 “Back Emf”. *Used for:* Motor effect and torque, rotating-coil generator emf, back-emf.
+- `osx-up2` — Chapter 13, section 13.6 “Electric Generators and Back Emf”. *Used for:* Generator emf and back-emf.
+- `osx-physics` — Chapter 20, section 20.2 “Motors, Generators, and Transformers”. *Used for:* School-level framing.
+- `bg-dos-071302` — Section 3.2, ЕРУ 4 (РУ 4.3). *Used for:* Scope: electricity sources (generators).
+
 ### Protective principles: earthing, bonding, overcurrent and residual-current protection (`el-protection`)
 - `osx-cp2e` — Chapter 20, section 20.6 “Electric Hazards and the Human Body”; Chapter 23, section 23.8 “Electrical Safety: Systems and Devices”. *Used for:* Thermal and shock hazards; grounding, GFI/RCD principle; order-of-magnitude body-current effects.
 - `iec-60364` — Part 4-41 (protection against electric shock) — concepts only. *Used for:* Terminology: basic, fault and additional protection; automatic disconnection of supply.
 - `iec-60898-1` — Type B time–current characteristic — commonly published summary only. *Used for:* Illustrative MCB trip thresholds.
 - `iec-61008-1` — Operating characteristics of general-type RCCBs — commonly published summary only. *Used for:* Illustrative RCD operating thresholds.
 - `iec-60479-1` — Effects of current on human beings — cited as the reference, not quoted. *Used for:* Pointer for body-current effects.
+
+### Earthing systems: TN-S, TN-C, TN-C-S, TT and IT (`el-earthing-systems`)
+- `osx-cp2e` — Chapter 23, section 23.8 “Electrical Safety: Systems and Devices”. *Used for:* Earthing of exposed metal, three-wire systems, ground-fault interrupters (RCDs).
+- `iec-60364` — Types of system earthing (letter code TN-S, TN-C, TN-C-S, TT, IT), named only; Part 4-41 concepts. *Used for:* The letter code and the general concepts. No requirements, values or tables are quoted.
+- `iec-61008-1` — RCD operating characteristics (named only). *Used for:* The 30 mA rated residual operating current used as an example.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.4) and ЕРУ 4 (РУ 4.2). *Used for:* Scope: hazards and safety measures; components of the power system.
 
 ### Fault finding by reasoning: simulated scenarios (`el-fault-finding`)
 - `osx-cp2e` — Chapter 21, sections 21.1 “Resistors in Series and Parallel” and 21.4 “DC Voltmeters and Ammeters”. *Used for:* Series–parallel behaviour and voltmeter use underlying the fault rules.

@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(41\)/.test(txt) && /Planned \(75\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(43\)/.test(txt) && /Planned \(73\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -452,6 +452,34 @@ await test('Three-phase lab: balanced → 0 A neutral; 10/10/4 → 6 A; broken n
   assert(await lab.locator('.feedback[data-status="incorrect"]').isVisible(), 'no overvoltage warning for the lightly loaded phase');
   assert(/L3/.test(await lab.locator('.feedback').innerText()), 'warning should name L3');
 });
+await test('Motor lab: 4-pole on 50 Hz → 1500 rpm field, 1440 rpm rotor; 2-pole → 3000 rpm', async () => {
+  await go(page, 'el-generators-motors');
+  const lab = page.locator('section.lab').first();
+  let txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/1[\s,.]?500 rpm/.test(txt) && /1[\s,.]?440 rpm/.test(txt) && /4 %/.test(txt), `unexpected readout: ${txt}`);
+  await lab.locator('#ml-pairs').selectOption('1');
+  await page.waitForTimeout(100);
+  txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/3[\s,.]?000 rpm/.test(txt), `2-pole synchronous speed wrong: ${txt}`);
+});
+await test('Earthing lab: TN-S fault trips at once; TT does not without an RCD and does with one', async () => {
+  await go(page, 'el-earthing-systems');
+  const lab = page.locator('section.lab').first();
+  const read = async () => (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  let txt = await read();
+  assert(/288 A|287\.5 A/.test(txt) && /trips at once/.test(txt), `TN-S result wrong: ${txt}`);
+  await lab.locator('#el-sys').selectOption('TT');
+  await page.waitForTimeout(100);
+  txt = await read();
+  assert(/4\.39 A/.test(txt) && /219 V/.test(txt) && /does not trip/.test(txt), `TT result wrong: ${txt}`);
+  await lab.locator('#el-rcd').check();
+  await page.waitForTimeout(100);
+  assert(/trips \(30 mA\)/.test(await read()), 'RCD should trip in TT');
+  await lab.locator('#el-sys').selectOption('TN-C');
+  await lab.locator('#el-fault').selectOption('neutral-break');
+  await page.waitForTimeout(100);
+  assert(/230 V/.test(await read()), 'broken PEN should put 230 V on metal');
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -557,7 +585,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

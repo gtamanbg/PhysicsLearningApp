@@ -6,7 +6,7 @@
  * ids, and parameterised exercises that generate invalid values.
  */
 import { readFileSync } from 'node:fs';
-import { NODES, NODE_MAP, MODULES, TRACKS, ROUTES, GLOSSARY_MAP, FORMULAS, SOURCE_MAP } from '../src/content/index';
+import { NODES, NODE_MAP, MODULES, TRACKS, ROUTES, GLOSSARY_MAP, FORMULAS, SOURCE_MAP, isDelivered } from '../src/content/index';
 import type { Block, Exercise, Lesson, MathUnit, NumericAnswerSpec } from '../src/content/types';
 import { parseUnit, sameDims } from '../src/grading/units';
 import { texError } from '../src/lib/texcheck';
@@ -213,7 +213,11 @@ for (const n of NODES) {
     L.practice.forEach((e) => { if (exIds.has(e.id)) err(w, `duplicate exercise id ${e.id}`); exIds.add(e.id); checkExercise(w, e, { needHints: true, needExplain: true }); });
     if (!L.review.points.length) err(w, 'no review points'); L.review.points.forEach((x) => checkText(w, x));
     if (!L.connections.length) err(w, 'no connections to other tracks');
-    L.connections.forEach((cn) => { if (!NODE_MAP.has(cn.id)) err(w, `connection to unknown node ${cn.id}`); checkText(w, cn.note); });
+    L.connections.forEach((cn) => {
+      if (!NODE_MAP.has(cn.id)) err(w, `connection to unknown node ${cn.id}`);
+      else if (/^Planned\b/i.test(cn.note) && isDelivered(NODE_MAP.get(cn.id))) err(w, `connection note calls ${cn.id} “planned”, but it is written`);
+      checkText(w, cn.note);
+    });
     if (!L.sources.length) err(w, 'no sources');
     L.sources.forEach((s) => { if (!SOURCE_MAP.has(s.source)) err(w, `unknown source ${s.source}`); if (!s.locator) err(w, 'source without locator'); });
     L.glossary.forEach((g) => { if (!GLOSSARY_MAP.has(g)) err(w, `unknown glossary term ${g}`); });

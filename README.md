@@ -5,7 +5,7 @@ A private, interactive learning site for one adult learner: three connected phys
 - **Hosted (private):** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 — a claude.ai Artifact that only its owner can open (requires signing in to claude.ai). Nobody else can open it unless the owner shares it from the page’s Share menu.
 - **Local:** see below. Works offline except for the optional Google Fonts (system fonts are used instead).
 
-Current release: 27 learner-ready physics lessons (6 high-school, 19 electrician, 2 college), 14 maths units, 26 interactive simulators, the full curriculum map (75 further items planned and clearly marked), the national electrician standard (ДОС 071302) mapped as a general syllabus, a bilingual EN/BG glossary of 228 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
+Current release: 29 learner-ready physics lessons (6 high-school, 21 electrician, 2 college), 14 maths units, 28 interactive simulators, the full curriculum map (73 further items planned and clearly marked), the national electrician standard (ДОС 071302) mapped as a general syllabus, a bilingual EN/BG glossary of 244 terms, a formula reference with validity conditions, spaced review, a starting diagnostic, notes, bookmarks, a difficulties notebook, syllabus mapping for your electrician course, and versioned export/import.
 
 ## Run locally
 
@@ -55,13 +55,13 @@ This writes `dist-artifact/physics-workbench.html` (a single 1.2 MB page with al
 
 - Decimal comma or point: `2,5 A` = `2.5 A`. A comma is always a decimal separator (`1,234` means 1.234), and the app shows how it read your number. Mixing `.` and `,` in one number is rejected as ambiguous. Thousands may be grouped with spaces in threes: `7 200 000 J`.
 - Scientific notation: `3e8`, `3×10^8`, `1,6e-19`.
-- Units: SI symbols, case-sensitive, with prefixes (`mA`, `kΩ`/`kohm`, `kWh`, `km/h`, `m/s^2` or `m/s²`, `mm2`), and Bulgarian Cyrillic symbols (`м/с`, `кВт·ч`, `Ом`, `мА`). Equivalent units are accepted (7,2 MJ for 2 kWh).
+- Units: SI symbols, case-sensitive, with prefixes (`mA`, `kΩ`/`kohm`, `kWh`, `km/h`, `m/s^2` or `m/s²`, `mm2`), and Bulgarian Cyrillic symbols (`м/с`, `кВт·ч`, `Ом`, `мА`). Equivalent units are accepted (7,2 MJ for 2 kWh). Speeds may be given in `rpm`, `min^-1` or `об/мин`.
 
 ## Project layout
 
 ```
 src/content/      curriculum data (typed): lessons/, math/, curriculum.ts (map, routes), glossary, formulas, sources, diagnostic
-src/models/       pure physics/maths models (kinematics, forces, circuits solver, two-source network, instruments, conductors, fault board, energy chains and load profiles, magnetic fields and induction, start/stop control logic, RL circuits, transformers and transmission, a one-day grid balance, single- and three-phase supply with phasors and broken-neutral voltages, AC, protection scenarios)
+src/models/       pure physics/maths models (kinematics, forces, circuits solver, two-source network, instruments, conductors, fault board, energy chains and load profiles, magnetic fields and induction, start/stop control logic, RL circuits, transformers and transmission, a one-day grid balance, single- and three-phase supply with phasors and broken-neutral voltages, rotating fields and motors, earthing-system fault loops, AC, protection scenarios)
 src/grading/      number + unit parsing, dimensional analysis, numeric/multi-step/MCQ grading, cautious diagnosis
 src/progress/     data model, mastery rules, spaced review
 src/storage/      persistence (localStorage + claude.ai per-user db), validation, export/import, merge

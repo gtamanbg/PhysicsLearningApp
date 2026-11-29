@@ -149,7 +149,7 @@ export const elSinglePhase: Lesson = {
     { id: 'el-protection', relation: 'application', note: 'Why PE and protective devices are needed.' },
     { id: 'el-fault-finding', relation: 'application', note: 'Reasoning from readings to faults.' },
     { id: 'el-three-phase', relation: 'extension', note: 'Three phases together: 230/400 V.' },
-    { id: 'el-earthing-systems', relation: 'extension', note: 'Planned: TN and TT arrangements of N and PE.' },
+    { id: 'el-earthing-systems', relation: 'extension', note: 'TN and TT arrangements of N and PE.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 20, section 20.5 “Alternating Current versus Direct Current”; Chapter 23, section 23.8 “Electrical Safety: Systems and Devices”', usedFor: 'AC supply, three-wire systems, the roles of live, neutral and earth conductors.' },
@@ -328,7 +328,7 @@ export const elThreePhase: Lesson = {
     { id: 'math-vectors', relation: 'foundation', note: 'Adding phasors like vectors.' },
     { id: 'el-energy-system', relation: 'application', note: 'Three-phase from generator to consumer.' },
     { id: 'el-automation-basics', relation: 'application', note: 'Reversing contactors swap two phases.' },
-    { id: 'el-generators-motors', relation: 'extension', note: 'Planned: rotating fields and induction motors.' },
+    { id: 'el-generators-motors', relation: 'extension', note: 'rotating fields and induction motors.' },
     { id: 'el-power-factor', relation: 'extension', note: 'Planned: cos φ in single- and three-phase power.' },
   ],
   sources: [

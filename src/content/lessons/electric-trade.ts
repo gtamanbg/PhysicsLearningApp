@@ -145,7 +145,7 @@ export const elSeriesParallel: Lesson = {
   },
   connections: [
     { id: 'el-protection', relation: 'application', note: 'Overload and short-circuit faults, and the devices that respond to them.' },
-    { id: 'el-kirchhoff', relation: 'extension', note: 'Planned: networks that need simultaneous equations.' },
+    { id: 'el-kirchhoff', relation: 'extension', note: 'networks that need simultaneous equations.' },
     { id: 'hs-simple-circuits', relation: 'parallel', note: 'Planned school-level version of series and parallel circuits.' },
     { id: 'col-rc-circuits', relation: 'extension', note: 'Planned college treatment with capacitors.' },
   ],
@@ -289,7 +289,7 @@ export const elAcRms: Lesson = {
   connections: [
     { id: 'math-sine', relation: 'foundation', note: 'Amplitude, period, frequency and phase.' },
     { id: 'el-power-factor', relation: 'extension', note: 'Planned: real, reactive and apparent power.' },
-    { id: 'el-three-phase', relation: 'extension', note: 'Planned: three phase-shifted voltages, 230/400 V.' },
+    { id: 'el-three-phase', relation: 'extension', note: 'three phase-shifted voltages, 230/400 V.' },
     { id: 'col-ac-circuits', relation: 'extension', note: 'Planned college treatment with phasors.' },
   ],
   sources: [
@@ -413,7 +413,7 @@ export const elProtection: Lesson = {
       blocks: [
         { t: 'p', text: r`{g:insulation|Insulation} is the first line of defence: a material with extremely high resistivity between live conductors and anything touchable. It ages, cracks, absorbs moisture and is damaged mechanically. A small leakage current through degraded insulation is a warning sign. Class II (double-insulated) appliances, marked with a square inside a square, rely on two layers of insulation instead of a protective conductor, so they have no PE connection.` },
         { t: 'callout', kind: 'supervised', title: 'Not taught here: practical work', body: [r`Isolation and proving dead, insulation-resistance tests, fault-loop impedance tests, RCD trip-time tests, continuity of protective conductors, and any work on distribution boards are practical procedures with specific instruments and safety rules. They must be learned and performed under qualified supervision, and only as permitted by Bulgarian regulations and your training provider. Completing this lesson is not a qualification.`] },
-        { t: 'callout', kind: 'jurisdiction', title: 'Earthing systems differ', body: [r`Buildings are supplied through different earthing systems (TN-C, TN-C-S, TN-S, TT…), and older Bulgarian buildings may differ from new ones. Which system is present changes the fault-loop path and therefore which protective devices are required. The planned lesson on earthing systems will treat this conceptually; your course will cover the rules.`] },
+        { t: 'callout', kind: 'jurisdiction', title: 'Earthing systems differ', body: [r`Buildings are supplied through different earthing systems (TN-C, TN-C-S, TN-S, TT…), and older Bulgarian buildings may differ from new ones. Which system is present changes the fault-loop path and therefore which protective devices are required. The {l:el-earthing-systems|earthing-systems lesson} treats this conceptually; your course will cover the rules.`] },
       ],
     },
   ],
@@ -463,8 +463,8 @@ export const elProtection: Lesson = {
   },
   connections: [
     { id: 'el-series-parallel', relation: 'foundation', note: 'Short and open circuits in simple networks.' },
-    { id: 'el-earthing-systems', relation: 'extension', note: 'Planned: TN and TT earthing systems and their fault paths.' },
-    { id: 'el-fault-finding', relation: 'extension', note: 'Planned: more simulated fault scenarios.' },
+    { id: 'el-earthing-systems', relation: 'extension', note: 'TN and TT earthing systems and their fault paths.' },
+    { id: 'el-fault-finding', relation: 'extension', note: 'more simulated fault scenarios.' },
     { id: 'el-regulations-bg', relation: 'extension', note: 'Planned: jurisdiction-specific material, from documents you provide.' },
     { id: 'hs-electrical-quantities', relation: 'foundation', note: 'Current, voltage and resistance.' },
   ],

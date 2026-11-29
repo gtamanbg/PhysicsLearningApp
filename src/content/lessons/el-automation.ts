@@ -165,8 +165,8 @@ export const elAutomationBasics: Lesson = {
     { id: 'el-circuit-diagrams', relation: 'foundation', note: 'Reading control and power circuits drawn separately.' },
     { id: 'el-protection', relation: 'application', note: 'Overload protection and protective devices.' },
     { id: 'el-load-estimation', relation: 'application', note: 'Motor starting currents and load types.' },
-    { id: 'el-generators-motors', relation: 'extension', note: 'Planned: the motors these circuits control.' },
-    { id: 'el-three-phase', relation: 'extension', note: 'Planned: three-pole contactors and reversing.' },
+    { id: 'el-generators-motors', relation: 'extension', note: 'the motors these circuits control.' },
+    { id: 'el-three-phase', relation: 'extension', note: 'three-pole contactors and reversing.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 22, sections 22.2 “Ferromagnets and Electromagnets” and 22.11 “More Applications of Magnetism”; Chapter 23, section 23.8 “Electrical Safety: Systems and Devices”', usedFor: 'Electromagnets and their applications; safety devices context.' },
