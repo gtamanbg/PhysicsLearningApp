@@ -164,9 +164,6 @@ export const PLANNED: PlannedNode[] = [
   P('col-relativity-intro', 'col', 'col-m13', 'Special relativity (optional introduction)', 'Postulates, time dilation — beyond typical first-year scope.', ['col-momentum-collisions'], [], { optional: true }),
   P('col-quantum-intro', 'col', 'col-m13', 'Quantum physics (optional introduction)', 'Photons, wave–particle duality, energy levels.', ['col-wave-optics'], [], { optional: true }),
   // Math
-  P('math-quadratics', 'math', 'math-m5', 'Quadratic equations', 'Factorising and the quadratic formula (used for kinematics problems with two times).', ['math-rearranging', 'math-powers']),
-  P('math-exp-log', 'math', 'math-m5', 'Exponential and logarithmic functions', 'Growth, decay, half-life, time constants; logarithms as inverse functions.', ['math-powers', 'math-graphs-slope']),
-  P('math-diff-eq', 'math', 'math-m6', 'Introductory differential equations', 'dy/dt = −ky and the oscillator equation as models; checking solutions.', ['math-derivatives', 'math-exp-log']),
 ];
 
 export const ROUTES: Route[] = [

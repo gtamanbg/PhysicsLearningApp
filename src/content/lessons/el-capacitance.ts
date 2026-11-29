@@ -23,7 +23,7 @@ export const elCapacitance: Lesson = {
   math: [
     { skill: 'Powers of ten and prefixes', why: 'Capacitances in pF, nF, µF; ε₀ = 8.85 × 10⁻¹² F/m.', unit: 'math-powers' },
     { skill: 'Reciprocals', why: 'Capacitors in series combine like resistors in parallel.', unit: 'math-fractions-ratios' },
-    { skill: 'Reading exponential curves', why: 'Charging and discharging follow the same shape as the RL rise and decay.', unit: 'math-graphs-slope' },
+    { skill: 'Exponentials and logarithms', why: 'Charging and discharging are exponential; t = τ ln(V₀/V) needs a logarithm.', unit: 'math-exp-log' },
   ],
   opening: {
     question: 'A washing machine has been unplugged for a minute. Its pump capacitor and the smoothing capacitor in its electronics can still hold a dangerous charge. Where is that energy stored, and how long does it take to go away?',

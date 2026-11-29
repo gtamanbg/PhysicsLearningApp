@@ -564,3 +564,42 @@ describe('ratings, batteries, EV charging and PV (hand-calculated fixtures)', ()
     expect(d.imported).toBeLessThan(d0.imported);
   });
 });
+
+describe('quadratics, exponentials and differential equations (hand-calculated fixtures)', () => {
+  it('quadratic roots and discriminant', async () => {
+    const m = await import('../../src/models/mathfn');
+    expect(m.quadraticRoots(1, -5, 6).roots).toEqual([2, 3]);
+    expect(m.quadraticRoots(2, 3, -2).roots).toEqual([-2, 0.5]);
+    expect(m.quadraticRoots(1, 2, 5)).toEqual({ D: -16, roots: [] });
+    expect(m.quadraticRoots(2, -4, 2).roots).toEqual([1]);
+    const ball = m.quadraticRoots(4.905, -20, 15).roots;
+    expect(ball[0]).toBeCloseTo(0.9907, 3);
+    expect(ball[1]).toBeCloseTo(3.0866, 3);
+    const b2 = m.quadraticRoots(4.9, -25, 20).roots;
+    expect(b2[0]).toBeCloseTo(0.99344, 4);
+    expect(b2[1]).toBeCloseTo(4.10860, 4);
+    expect(m.vertexX(3, -12)).toBe(2);
+  });
+  it('exponentials and logarithms', async () => {
+    const m = await import('../../src/models/mathfn');
+    expect(m.halfLifeFromK(0.1)).toBeCloseTo(6.9315, 4);
+    expect(m.timeToReach(400, 50, 1 / 4.7)).toBeCloseTo(9.7734, 3);
+    expect(m.expDecay(800, m.kFromHalfLife(8), 24)).toBeCloseTo(100, 9);
+    expect(m.decibels(100)).toBeCloseTo(20, 12);
+    expect(m.expDecay(8, 0.5, 2)).toBeCloseTo(2.9430, 4);
+  });
+  it('Euler’s method: worked example and convergence', async () => {
+    const m = await import('../../src/models/mathfn');
+    const p = { y0: 10, k: 0.5 };
+    const pts = m.euler('decay', 0.2, 0.4, p);
+    expect(pts.map(([, y]) => Number(y.toFixed(10)))).toEqual([10, 9, 8.1]);
+    expect(m.exact('decay', 0.4, p)).toBeCloseTo(8.1873, 4);
+    const err = (h: number) => Math.abs(m.euler('decay', h, 6, p).at(-1)![1] - m.exact('decay', 6, p));
+    expect(err(0.05)).toBeLessThan(err(0.5) / 5); // error roughly ∝ h
+    const app = m.euler('approach', 0.01, 6, { y0: 0, k: 0.5, Y: 10 }).at(-1)![1];
+    expect(app).toBeCloseTo(m.exact('approach', 6, { y0: 0, k: 0.5, Y: 10 }), 1);
+    // explicit Euler on the oscillator gains amplitude with a large step
+    const osc = m.euler('oscillator', 0.5, 10, { y0: 1, k: 2 });
+    expect(Math.max(...osc.map(([, x]) => Math.abs(x)))).toBeGreaterThan(1.5);
+  });
+});

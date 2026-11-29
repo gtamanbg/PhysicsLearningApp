@@ -13,6 +13,7 @@ import { PhasorDiagram, SinglePhaseSupply, ThreePhaseWaves } from './supply';
 import { EarthingDiagram, MotorNameplate, RotatingFieldFig } from './machines';
 import { CapacitorPlates, ComplexPlane, RightTriangle2, VIWaves } from './reactive';
 import { PvCurves, RatingLabels } from './ratings';
+import { EulerFig, ExpDecayFig, Parabola } from './math2';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -79,6 +80,9 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'vi-waves': VIWaves,
   'rating-labels': RatingLabels,
   'pv-curves': PvCurves,
+  'parabola': Parabola,
+  'exp-decay': ExpDecayFig,
+  'euler-fig': EulerFig,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

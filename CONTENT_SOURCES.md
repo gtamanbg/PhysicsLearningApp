@@ -246,6 +246,12 @@ All explanations, worked examples, exercises, figures and simulations in the app
 ### Simultaneous linear equations (`math-simultaneous`)
 - `osx-algtrig2e` — Chapter 11 “Systems of Equations and Inequalities”, section 11.1 “Systems of Linear Equations: Two Variables”. *Used for:* Substitution, elimination, inconsistent and dependent systems.
 
+### Quadratic equations (`math-quadratics`)
+- `osx-algtrig2e` — Chapter 2 “Equations and Inequalities”, section 2.5 “Quadratic Equations”. *Used for:* Factorising, quadratic formula, discriminant.
+
+### Exponential and logarithmic functions (`math-exp-log`)
+- `osx-algtrig2e` — Chapter 6 “Exponential and Logarithmic Functions”, sections 6.1 “Exponential Functions”, 6.3 “Logarithmic Functions”, 6.5 “Logarithmic Properties”, 6.6 “Exponential and Logarithmic Equations” and 6.7 “Exponential and Logarithmic Models”. *Used for:* Exponential functions, e, logarithms and their rules, half-life models.
+
 ### Coordinates, graphs, functions and slope (`math-graphs-slope`)
 - `osx-algtrig2e` — Chapter 4 “Linear Functions”, sections on linear functions and their graphs (slope, intercept). *Used for:* Slope and linear-function conventions.
 
@@ -266,6 +272,11 @@ All explanations, worked examples, exercises, figures and simulations in the app
 
 ### Integrals as accumulation (`math-integrals`)
 - `osx-calc1` — Chapter 5 “Integration”, sections 5.1 “Approximating Areas”, 5.2 “The Definite Integral”, 5.3 “The Fundamental Theorem of Calculus”. *Used for:* Riemann sums, definite integral and the fundamental theorem.
+
+### Introductory differential equations (`math-diff-eq`)
+- `osx-calc1` — Chapter 3, section 3.9 “Derivatives of Exponential and Logarithmic Functions”; Chapter 6, section 6.8 “Exponential Growth and Decay”. *Used for:* Derivative of eˣ; growth and decay models.
+- `osx-up1` — Chapter 15 “Oscillations”, section 15.1 “Simple Harmonic Motion”. *Used for:* The oscillator equation and its solution.
+- `osx-up2` — Chapter 10, section 10.5 “RC Circuits”; Chapter 14, section 14.5 “Oscillations in an LC Circuit”. *Used for:* Circuit differential equations.
 
 ### Complex numbers for AC (`math-complex`)
 - `osx-algtrig2e` — Chapter 2 “Equations and Inequalities”, section 2.4 “Complex Numbers”; Chapter 10 “Further Applications of Trigonometry”, section 10.5 “Polar Form of Complex Numbers”. *Used for:* Complex arithmetic, complex plane, polar form, products and quotients in polar form.

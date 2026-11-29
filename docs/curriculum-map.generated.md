@@ -1,4 +1,4 @@
-Written: 35 physics lessons, 15 mathematics units. Planned: 66 items.
+Written: 35 physics lessons, 18 mathematics units. Planned: 63 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -298,8 +298,8 @@ Written: 35 physics lessons, 15 mathematics units. Planned: 66 items.
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `math-simultaneous` | Simultaneous linear equations | learner-ready | math-rearranging | math-graphs-slope |
-| `math-quadratics` | Quadratic equations | planned | math-rearranging, math-powers | — |
-| `math-exp-log` | Exponential and logarithmic functions | planned | math-powers, math-graphs-slope | — |
+| `math-quadratics` | Quadratic equations | learner-ready | math-rearranging, math-powers | math-graphs-slope |
+| `math-exp-log` | Exponential and logarithmic functions | learner-ready | math-powers, math-graphs-slope | math-proportionality |
 
 **Calculus and complex numbers** `math-m6`
 
@@ -307,7 +307,7 @@ Written: 35 physics lessons, 15 mathematics units. Planned: 66 items.
 |---|---|---|---|---|
 | `math-derivatives` | Derivatives as rates of change | learner-ready | math-graphs-slope, math-rearranging, math-powers | math-sine |
 | `math-integrals` | Integrals as accumulation | learner-ready | math-graphs-slope, math-geometry | math-derivatives |
-| `math-diff-eq` | Introductory differential equations | planned | math-derivatives, math-exp-log | — |
+| `math-diff-eq` | Introductory differential equations | learner-ready | math-derivatives, math-exp-log | math-sine, math-integrals |
 | `math-complex` | Complex numbers for AC | learner-ready | math-trig, math-vectors | math-sine, math-quadratics |
 
 ### Recommended routes

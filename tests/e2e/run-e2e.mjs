@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(50\)/.test(txt) && /Planned \(66\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(53\)/.test(txt) && /Planned \(63\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -546,6 +546,16 @@ await test('EV/PV lab: 36 kWh at 11 kW → 3 h 38 min, 15.9 A per phase; a batte
   const after = await sc();
   assert(after > before + 10, `self-consumption should rise with a battery: ${before} → ${after}`);
 });
+await test('Euler lab: smaller steps reduce the error', async () => {
+  await go(page, 'math-diff-eq');
+  const lab = page.locator('section.lab').first();
+  const err = async () => Number(((await lab.locator('.readout').innerText()).replace(/\n/g, ' ').match(/ERROR\s+([\d.]+)/i) ?? [])[1]);
+  const e1 = await err();
+  await lab.locator('#eu-h').fill('1');
+  await page.waitForTimeout(100);
+  const e2 = await err();
+  assert(e1 > 0.15 && e2 < e1 / 5, `error should shrink: h=0.5 → ${e1}, h=0.05 → ${e2}`);
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -651,7 +661,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex', 'el-nameplates', 'el-ev-storage-res']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex', 'el-nameplates', 'el-ev-storage-res', 'math-quadratics', 'math-exp-log', 'math-diff-eq']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

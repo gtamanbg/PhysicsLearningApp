@@ -23,7 +23,7 @@ export const elInductance: Lesson = {
   math: [
     { skill: 'Rates of change', why: 'The induced emf depends on ΔI/Δt.', unit: 'math-graphs-slope' },
     { skill: 'Squares and scientific notation', why: 'L ∝ N²; energy ∝ I²; times in ms and µs.', unit: 'math-powers' },
-    { skill: 'Reading a curve that levels off', why: 'Current rise and decay in an RL circuit.', unit: 'math-graphs-slope' },
+    { skill: 'Exponential functions', why: 'Current rise and decay in an RL circuit follow e^(−t/τ).', unit: 'math-exp-log' },
   ],
   opening: {
     question: 'Why does a light switch that turns off a fluorescent fitting, a motor or a contactor coil sometimes spark, while switching off a kettle of the same current barely does?',

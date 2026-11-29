@@ -14,6 +14,7 @@ import { SocketTesterLab, ThreePhaseLab } from './SupplyLabs';
 import { EarthingLab, MotorLab } from './MachineLabs';
 import { ImpedanceLab, PowerFactorLab, RCLab } from './ReactiveLabs';
 import { EvPvLab, RatingLab } from './RatingLabs';
+import { EulerLab } from './EulerLab';
 
 /**
  * Interactive registry: content refers to interactives by id. The validator
@@ -54,4 +55,5 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'power-factor-lab': PowerFactorLab,
   'rating-lab': RatingLab,
   'ev-pv-lab': EvPvLab,
+  'euler-lab': EulerLab,
 };
