@@ -2,7 +2,7 @@
 
 ## 1. What exists
 
-- **Hosted, private:** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 (Version 11). Private by default; only the owner of this claude.ai account can open it after signing in. Nobody else can see it unless you share it from the page’s Share menu.
+- **Hosted, private:** https://claude.ai/artifact/G8YwGkscMEB5yrG7NSQNF2 (Version 12). Private by default; only the owner of this claude.ai account can open it after signing in. Nobody else can see it unless you share it from the page’s Share menu.
 - **Source:** this repository, branch `claude/laughing-brown-14q2z1`.
 - **Content:** 68 learner-ready physics lessons (39 Track A — complete — 27 Track B, 2 Track C), 18 maths units (Mathematics Workshop complete), 52 interactive simulators, a 116-item curriculum map (86 written, 30 planned), a general electrician syllabus mapping (ДОС 071302), a 384-term EN/BG glossary, 136 formulas with validity conditions, a 15-item diagnostic, and a source registry.
 - **Learner features:** dashboard with rule-based recommendations and their reasons, three routes, prerequisite warnings (never locks), return-to-lesson after maths detours (survives reloads), learning vs assessment modes, four-level hints with support recorded as independent / hinted / revealed, confidence ratings, readiness checks, spaced review (Leitner boxes 1–3–7–16–35–80 days) with mixed retrieval, notes, bookmarks, difficulties notebook (manual and automatic), syllabus mapping for Track B, preferences (theme, text size, reduced motion, decimal display), export/import/reset with backups, and a “Copy question & context” button in place of an AI tutor.
