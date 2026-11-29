@@ -20,10 +20,12 @@ import { elEnergySystem } from './el-energy-system';
 import { elSinglePhase, elThreePhase } from './el-supply';
 import { elGeneratorsMotors } from './el-machines';
 import { elEarthingSystems } from './el-earthing';
+import { elCapacitance } from './el-capacitance';
+import { elImpedance, elPowerFactor, elPhasors } from './el-ac-circuits';
 
 /** Delivered physics lessons, in curriculum order. */
 export const LESSONS: Lesson[] = [
   hsMeasurement, hsSpeedGraphs, hsAcceleration, hsForces, hsWorkEnergyPower, hsElectricalQuantities,
-  elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elPowerEfficiency, elLoadEstimation, elKirchhoff, elCircuitDiagrams, elInstruments, elMagnetismInduction, elInductance, elAcRms, elTransformers, elEnergySystem, elSinglePhase, elThreePhase, elGeneratorsMotors, elProtection, elEarthingSystems, elFaultFinding, elAutomationBasics,
+  elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elPowerEfficiency, elLoadEstimation, elKirchhoff, elCircuitDiagrams, elInstruments, elMagnetismInduction, elInductance, elCapacitance, elAcRms, elImpedance, elPowerFactor, elPhasors, elTransformers, elEnergySystem, elSinglePhase, elThreePhase, elGeneratorsMotors, elProtection, elEarthingSystems, elFaultFinding, elAutomationBasics,
   colCalculusMotion, colVariableForceWork,
 ];

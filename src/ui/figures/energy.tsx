@@ -4,7 +4,9 @@ import { energyChain, loadProfile, temperatureRise, type Appliance } from '../..
 
 const T = { fill: 'var(--ink)', fontSize: '12px', fontFamily: 'var(--font-ui)' } as const;
 const Tm = { fill: 'var(--muted)', fontSize: '11px', fontFamily: 'var(--font-ui)' } as const;
-const fmtW = (w: number) => (w >= 1000 ? `${(w / 1000).toFixed(w >= 10000 ? 0 : 2).replace(/\.?0+$/, '')} kW` : `${Math.round(w)} W`);
+// strip trailing zeros only after a decimal point (2.50 → 2.5, 2.00 → 2, but 20 stays 20)
+const trimZeros = (t: string) => (t.includes('.') ? t.replace(/0+$/, '').replace(/\.$/, '') : t);
+const fmtW = (w: number) => (w >= 1000 ? `${trimZeros((w / 1000).toFixed(w >= 10000 ? 0 : 2))} kW` : `${Math.round(w)} W`);
 
 /** Sankey-style energy-flow diagram: band width ∝ power; losses branch downwards at each stage. */
 export function Sankey({ Pin = 2000, stages = [{ name: 'motor', eta: 0.9 }, { name: 'gearbox', eta: 0.95 }, { name: 'pump', eta: 0.7 }], output = 'useful output' }: { Pin?: number; stages?: { name: string; eta: number }[]; output?: string }) {

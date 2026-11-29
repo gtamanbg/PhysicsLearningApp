@@ -132,10 +132,6 @@ export const PLANNED: PlannedNode[] = [
   P('hs-nuclear', 'hs', 'hs-m11', 'Radioactivity and nuclear energy', 'Decay, half-life, fission and fusion — conceptual, no practical activities.', ['hs-atoms', 'math-exp-log']),
   P('hs-quantum-intro', 'hs', 'hs-m11', 'Introducing quantum ideas (extension)', 'Photons and the photoelectric effect, qualitatively.', ['hs-atoms'], [], { optional: true }),
   // Track B
-  P('el-capacitance', 'el', 'el-m3', 'Capacitance', 'Storing charge and energy; capacitor safety (stored energy).', ['el-series-parallel'], ['math-exp-log']),
-  P('el-impedance', 'el', 'el-m4', 'Basic impedance', 'Reactance of inductors and capacitors; impedance magnitude without complex numbers.', ['el-ac-rms', 'el-inductance', 'el-capacitance']),
-  P('el-power-factor', 'el', 'el-m4', 'Power factor', 'Real, reactive and apparent power; why power factor matters.', ['el-impedance']),
-  P('el-phasors', 'el', 'el-m4', 'Phasors with complex numbers (optional)', 'Optional complex-number treatment of AC circuits.', ['el-impedance', 'math-complex'], [], { optional: true }),
   P('el-ev-storage-res', 'el', 'el-m7', 'EV charging, batteries and small renewable systems', 'Energy, power and efficiency of chargers, battery storage and photovoltaics; stored-energy hazards (ДОС 071302, РУ 4.5).', ['el-power-efficiency', 'el-capacitance']),
   P('el-nameplates', 'el', 'el-m6', 'Device nameplates and ratings', 'Reading rated voltage, current, power, IP and protection-class markings.', ['el-ohms-law-power', 'el-ac-rms']),
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
@@ -173,7 +169,6 @@ export const PLANNED: PlannedNode[] = [
   P('math-quadratics', 'math', 'math-m5', 'Quadratic equations', 'Factorising and the quadratic formula (used for kinematics problems with two times).', ['math-rearranging', 'math-powers']),
   P('math-exp-log', 'math', 'math-m5', 'Exponential and logarithmic functions', 'Growth, decay, half-life, time constants; logarithms as inverse functions.', ['math-powers', 'math-graphs-slope']),
   P('math-diff-eq', 'math', 'math-m6', 'Introductory differential equations', 'dy/dt = −ky and the oscillator equation as models; checking solutions.', ['math-derivatives', 'math-exp-log']),
-  P('math-complex', 'math', 'math-m6', 'Complex numbers', 'Complex numbers, polar form and phasors for AC (optional for trade preparation).', ['math-trig', 'math-sine', 'math-quadratics'], [], { optional: true }),
 ];
 
 export const ROUTES: Route[] = [
@@ -184,8 +179,8 @@ export const ROUTES: Route[] = [
   },
   {
     id: 'route-electrician', title: 'Electrician-preparation route',
-    summary: 'Only the foundations electrical work needs, without first finishing unrelated school topics (motion, forces): quantities and Ohm’s law, conductors, circuits, power, efficiency and loads, diagrams, instruments, Kirchhoff’s laws, AC, protection, magnetism, induction and inductance, relays and contactors, transformers, the power system, single- and three-phase supply, generators and motors, earthing systems, and simulated fault finding.',
-    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'math-proportionality', 'math-rearranging', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-conductors-insulators', 'math-geometry', 'el-conductor-resistance', 'el-series-parallel', 'el-power-efficiency', 'el-load-estimation', 'el-circuit-diagrams', 'el-instruments', 'math-simultaneous', 'el-kirchhoff', 'math-graphs-slope', 'math-trig', 'math-sine', 'el-ac-rms', 'el-protection', 'el-magnetism-induction', 'el-inductance', 'el-automation-basics', 'el-transformers', 'el-energy-system', 'el-single-phase', 'math-vectors', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-fault-finding'],
+    summary: 'Only the foundations electrical work needs, without first finishing unrelated school topics (motion, forces): quantities and Ohm’s law, conductors, circuits, power, efficiency and loads, diagrams, instruments, Kirchhoff’s laws, AC, protection, magnetism, induction and inductance, capacitance, impedance and power factor, relays and contactors, transformers, the power system, single- and three-phase supply, generators and motors, earthing systems, and simulated fault finding.',
+    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'math-proportionality', 'math-rearranging', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-conductors-insulators', 'math-geometry', 'el-conductor-resistance', 'el-series-parallel', 'el-power-efficiency', 'el-load-estimation', 'el-circuit-diagrams', 'el-instruments', 'math-simultaneous', 'el-kirchhoff', 'math-graphs-slope', 'math-trig', 'math-sine', 'el-ac-rms', 'el-protection', 'el-magnetism-induction', 'el-inductance', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-automation-basics', 'el-transformers', 'el-energy-system', 'el-single-phase', 'math-vectors', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-fault-finding'],
   },
   {
     id: 'route-college', title: 'Calculus-based college path',

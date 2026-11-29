@@ -1,4 +1,4 @@
-Written: 29 physics lessons, 14 mathematics units. Planned: 73 items.
+Written: 33 physics lessons, 15 mathematics units. Planned: 68 items.
 
 ### Track A: High-School Physics (Физика за средното училище)
 
@@ -121,7 +121,7 @@ Written: 29 physics lessons, 14 mathematics units. Planned: 73 items.
 
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
-| `el-capacitance` | Capacitance | planned | el-series-parallel | math-exp-log |
+| `el-capacitance` | Capacitance: storing charge and energy | learner-ready | el-series-parallel | el-inductance, math-exp-log, math-powers |
 | `el-magnetism-induction` | Magnetism and induction for electricians | learner-ready | el-ohms-law-power | math-powers, math-proportionality, el-instruments |
 | `el-inductance` | Inductance: coils that resist change | learner-ready | el-magnetism-induction | el-automation-basics, math-graphs-slope |
 
@@ -130,9 +130,9 @@ Written: 29 physics lessons, 14 mathematics units. Planned: 73 items.
 | id | title | status | required prerequisites | optional |
 |---|---|---|---|---|
 | `el-ac-rms` | Alternating current: frequency, amplitude, phase and RMS | learner-ready | el-ohms-law-power, math-sine | math-powers |
-| `el-impedance` | Basic impedance | planned | el-ac-rms, el-inductance, el-capacitance | — |
-| `el-power-factor` | Power factor | planned | el-impedance | — |
-| `el-phasors` | Phasors with complex numbers (optional) (optional extension) | planned | el-impedance, math-complex | — |
+| `el-impedance` | Reactance and impedance | learner-ready | el-ac-rms, el-inductance, el-capacitance | math-vectors, math-trig |
+| `el-power-factor` | Real, reactive and apparent power; power factor | learner-ready | el-impedance | el-three-phase, el-load-estimation, el-generators-motors, el-capacitance |
+| `el-phasors` | AC circuits with complex phasors (optional) | learner-ready | el-impedance, math-complex | el-power-factor, el-kirchhoff |
 
 **Supply systems and machines (conceptual)** `el-m5`
 
@@ -308,10 +308,10 @@ Written: 29 physics lessons, 14 mathematics units. Planned: 73 items.
 | `math-derivatives` | Derivatives as rates of change | learner-ready | math-graphs-slope, math-rearranging, math-powers | math-sine |
 | `math-integrals` | Integrals as accumulation | learner-ready | math-graphs-slope, math-geometry | math-derivatives |
 | `math-diff-eq` | Introductory differential equations | planned | math-derivatives, math-exp-log | — |
-| `math-complex` | Complex numbers (optional extension) | planned | math-trig, math-sine, math-quadratics | — |
+| `math-complex` | Complex numbers for AC | learner-ready | math-trig, math-vectors | math-sine, math-quadratics |
 
 ### Recommended routes
 
 - **High-school path** (`route-school`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-rearranging → math-graphs-slope → hs-speed-graphs → hs-acceleration → math-geometry → math-trig → math-vectors → hs-forces → math-proportionality → hs-work-energy-power → hs-electrical-quantities
-- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-generators-motors → el-earthing-systems → el-fault-finding
+- **Electrician-preparation route** (`route-electrician`): math-arithmetic → math-fractions-ratios → math-powers → math-units → hs-measurement → math-proportionality → math-rearranging → hs-electrical-quantities → el-ohms-law-power → el-conductors-insulators → math-geometry → el-conductor-resistance → el-series-parallel → el-power-efficiency → el-load-estimation → el-circuit-diagrams → el-instruments → math-simultaneous → el-kirchhoff → math-graphs-slope → math-trig → math-sine → el-ac-rms → el-protection → el-magnetism-induction → el-inductance → el-capacitance → el-impedance → el-power-factor → el-automation-basics → el-transformers → el-energy-system → el-single-phase → math-vectors → el-three-phase → el-generators-motors → el-earthing-systems → el-fault-finding
 - **Calculus-based college path** (`route-college`): math-graphs-slope → math-rearranging → hs-acceleration → math-derivatives → math-integrals → col-calculus-motion → hs-work-energy-power → col-variable-force-work

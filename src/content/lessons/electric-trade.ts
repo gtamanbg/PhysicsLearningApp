@@ -246,7 +246,7 @@ export const elAcRms: Lesson = {
       title: 'Phase',
       blocks: [
         { t: 'p', text: r`Two sinusoids of the same frequency may be shifted in time. The shift is their {g:phase|phase} difference, expressed as an angle: 360° corresponds to one full period. For a resistor, current and voltage are in phase. For inductors and capacitors they are shifted by 90°, which leads to reactance, impedance and power factor, planned for later lessons. A {g:three-phase|three-phase} supply provides three voltages shifted by 120° (6.67 ms at 50 Hz).` },
-        { t: 'callout', kind: 'limits', title: 'Where P = V_rms·I_rms stops being enough', body: [r`For loads such as motors, fluorescent ballasts or power electronics, current and voltage are not in phase (or the current is not sinusoidal). Then the real (average) power is less than $V_\text{rms} I_\text{rms}$, which is the “apparent power” in volt-amperes. The {g:power-factor|power factor} lesson (planned) handles this. Phasor methods with complex numbers are an optional extension, not required for trade preparation.`] },
+        { t: 'callout', kind: 'limits', title: 'Where P = V_rms·I_rms stops being enough', body: [r`For loads such as motors, fluorescent ballasts or power electronics, current and voltage are not in phase (or the current is not sinusoidal). Then the real (average) power is less than $V_\text{rms} I_\text{rms}$, which is the “apparent power” in volt-amperes. The {l:el-power-factor|power-factor lesson} handles this. Phasor methods with complex numbers are an optional extension, not required for trade preparation.`] },
       ],
     },
   ],
@@ -283,12 +283,12 @@ export const elAcRms: Lesson = {
       'RMS = √(mean of v²): the DC value with the same heating effect in a resistor.',
       'V_rms = V_p/√2 ONLY for pure sinusoids; other waveforms have other ratios.',
       'For resistive loads, Ohm’s law and P = V_rms I_rms work with RMS values. Average power = ½ × peak power.',
-      'Insulation must withstand the peak. Non-resistive loads need power factor (planned).',
+      'Insulation must withstand the peak. Non-resistive loads need power factor (see the power-factor lesson).',
     ],
   },
   connections: [
     { id: 'math-sine', relation: 'foundation', note: 'Amplitude, period, frequency and phase.' },
-    { id: 'el-power-factor', relation: 'extension', note: 'Planned: real, reactive and apparent power.' },
+    { id: 'el-power-factor', relation: 'extension', note: 'real, reactive and apparent power.' },
     { id: 'el-three-phase', relation: 'extension', note: 'three phase-shifted voltages, 230/400 V.' },
     { id: 'col-ac-circuits', relation: 'extension', note: 'Planned college treatment with phasors.' },
   ],

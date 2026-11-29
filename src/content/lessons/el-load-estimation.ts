@@ -42,7 +42,7 @@ export const elLoadEstimation: Lesson = {
           ['Motor (inductive)', 'fridges, pumps, fans, washing-machine drums, compressors', 'Current depends on the mechanical load. Starting current is several times the running current — often quoted as 5–8 × for motors started directly on line (check manufacturer data). Draws extra (reactive) current, so I > P/V.'],
           ['Electronic', 'chargers, computers, TVs, LED drivers, inverters', 'Draws current in pulses; often holds its output constant, drawing more current when the voltage falls. Can have a large charging surge at switch-on. I > P/V in general.'],
           ['Lighting', 'LED and fluorescent luminaires, older filament lamps', 'Now mostly electronic (LED drivers); small powers, but many units and long running hours.'],
-        ], caption: 'For resistive loads I = P/V is exact (on AC, with RMS values). For motors and electronics it underestimates the current; the extra part is treated with power factor in a planned lesson.' },
+        ], caption: 'For resistive loads I = P/V is exact (on AC, with RMS values). For motors and electronics it underestimates the current; the extra part is treated in the power-factor lesson.' },
         { t: 'callout', kind: 'note', title: 'Why the kind of load matters', body: [r`Protective devices must not trip on normal starting surges, yet must still disconnect real faults. That is one reason circuits feeding motors or many electronic drivers are designed differently. The choice of device characteristics is taught in your course from the relevant standards.`] },
       ],
     },
@@ -152,7 +152,7 @@ export const elLoadEstimation: Lesson = {
     { id: 'el-series-parallel', relation: 'foundation', note: 'Parallel currents add.' },
     { id: 'el-protection', relation: 'application', note: 'Overload and how protective devices respond to it.' },
     { id: 'el-conductor-resistance', relation: 'application', note: 'Load current sets voltage drop and cable heating.' },
-    { id: 'el-power-factor', relation: 'extension', note: 'Planned: why motor and electronic loads draw more than P/V.' },
+    { id: 'el-power-factor', relation: 'extension', note: 'why motor and electronic loads draw more than P/V.' },
     { id: 'el-three-phase', relation: 'extension', note: 'sharing loads between phases.' },
   ],
   sources: [

@@ -11,6 +11,7 @@ import { LatchingCircuit, RelayAnatomy, WireField } from './magnetism';
 import { InductorSwitch, PowerSystemChain, TransformerDiagram } from './transformers';
 import { PhasorDiagram, SinglePhaseSupply, ThreePhaseWaves } from './supply';
 import { EarthingDiagram, MotorNameplate, RotatingFieldFig } from './machines';
+import { CapacitorPlates, ComplexPlane, RightTriangle2, VIWaves } from './reactive';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
 
 /**
@@ -71,6 +72,10 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'rotating-field': RotatingFieldFig,
   'motor-nameplate': MotorNameplate,
   'earthing-diagram': EarthingDiagram,
+  'complex-plane': ComplexPlane,
+  'capacitor-plates': CapacitorPlates,
+  'rx-triangle': RightTriangle2,
+  'vi-waves': VIWaves,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
 };

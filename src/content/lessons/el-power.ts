@@ -102,7 +102,7 @@ export const elPowerEfficiency: Lesson = {
       title: 'Energy use and its cost',
       blocks: [
         { t: 'p', text: r`Energy bought is power × time, billed in kilowatt-hours: $E\ (\mathrm{kWh}) = P\ (\mathrm{kW}) \times t\ (\mathrm{h})$, cost $=$ kWh $\times$ price. Small loads that run all the time add up: a 5 W standby load uses $5 \times 24 \times 365 / 1000 \approx 44\ \mathrm{kWh}$ a year. Prices in this lesson are examples; use the price on your own bill.` },
-        { t: 'callout', kind: 'limits', title: 'What this lesson leaves out', body: [r`Real efficiencies change with load (a motor at a quarter load is much less efficient than at full load). In AC circuits with motors or electronics, the current also depends on the power factor, covered in a planned lesson. Tariffs with different day and night prices are a billing matter and are not modelled here.`] },
+        { t: 'callout', kind: 'limits', title: 'What this lesson leaves out', body: [r`Real efficiencies change with load (a motor at a quarter load is much less efficient than at full load). In AC circuits with motors or electronics, the current also depends on the power factor ({l:el-power-factor|power-factor lesson}). Tariffs with different day and night prices are a billing matter and are not modelled here.`] },
       ],
     },
   ],
@@ -155,7 +155,7 @@ export const elPowerEfficiency: Lesson = {
     { id: 'el-ohms-law-power', relation: 'foundation', note: 'P = VI = I²R = V²/R.' },
     { id: 'el-conductor-resistance', relation: 'application', note: 'Power lost in cables and voltage drop.' },
     { id: 'el-load-estimation', relation: 'application', note: 'Adding loads and daily load profiles.' },
-    { id: 'el-power-factor', relation: 'extension', note: 'Planned: real, reactive and apparent power.' },
+    { id: 'el-power-factor', relation: 'extension', note: 'real, reactive and apparent power.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 7, sections 7.6 “Conservation of Energy” and 7.7 “Power”; Chapter 14, section 14.2 “Temperature Change and Heat Capacity”; Chapter 20, section 20.4 “Electric Power and Energy”', usedFor: 'Efficiency, power, specific heat capacity, electrical energy and its cost in kWh.' },

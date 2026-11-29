@@ -319,7 +319,7 @@ export const colVariableForceWork: Lesson = {
     { id: 'hs-work-energy-power', relation: 'foundation', note: 'Work by a constant force; the work–energy theorem in its simple form.' },
     { id: 'col-calculus-motion', relation: 'parallel', note: 'The same accumulation idea: area under v–t gives displacement.' },
     { id: 'col-potential-energy', relation: 'extension', note: 'Planned: potential energy and F = −dU/dx.' },
-    { id: 'el-capacitance', relation: 'parallel', note: 'Planned: energy stored in a capacitor is also ½ × (constant) × (variable)², by the same integral.' },
+    { id: 'el-capacitance', relation: 'parallel', note: 'energy stored in a capacitor is also ½ × (constant) × (variable)², by the same integral.' },
   ],
   sources: [
     { source: 'osx-up1', locator: 'Chapter 7 “Work and Kinetic Energy”, sections 7.1 “Work” (work done by a variable force; spring force) and 7.2 “Kinetic Energy”, 7.3 “Work-Energy Theorem”', usedFor: 'Work as an integral, spring work, work–energy theorem.' },

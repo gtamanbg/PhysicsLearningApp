@@ -162,7 +162,7 @@ export const elGeneratorsMotors: Lesson = {
     { id: 'el-energy-system', relation: 'application', note: 'Generators in power stations.' },
     { id: 'el-automation-basics', relation: 'application', note: 'Contactors, overload relays and reversing.' },
     { id: 'el-load-estimation', relation: 'application', note: 'Motor starting currents.' },
-    { id: 'el-power-factor', relation: 'extension', note: 'Planned: why a motor’s cos φ is below 1.' },
+    { id: 'el-power-factor', relation: 'extension', note: 'why a motor’s cos φ is below 1.' },
     { id: 'el-nameplates', relation: 'extension', note: 'Planned: rating plates of other equipment.' },
   ],
   sources: [

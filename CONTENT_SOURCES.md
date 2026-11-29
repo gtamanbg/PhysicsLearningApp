@@ -121,9 +121,29 @@ All explanations, worked examples, exercises, figures and simulations in the app
 - `osx-up2` — Chapter 14 “Inductance”, sections 14.2 “Self-Inductance and Inductors”, 14.3 “Energy in a Magnetic Field”, 14.4 “RL Circuits”. *Used for:* Solenoid inductance and the exponential solutions.
 - `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1) and ЕРУ 13 (РУ 13.2). *Used for:* Scope: basic electrical laws; behaviour of coils in control devices.
 
+### Capacitance: storing charge and energy (`el-capacitance`)
+- `osx-cp2e` — Chapter 19, sections 19.5 “Capacitors and Dielectrics”, 19.6 “Capacitors in Series and Parallel”, 19.7 “Energy Stored in Capacitors”; Chapter 21, section 21.6 “DC Circuits Containing Resistors and Capacitors”. *Used for:* Capacitance, dielectrics, combinations, stored energy, RC charging and discharging.
+- `osx-up2` — Chapter 8 “Capacitance”, sections 8.1–8.4; Chapter 10, section 10.5 “RC Circuits”. *Used for:* Derivations and the exponential solutions.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1, 3.4). *Used for:* Scope: basic electrical quantities; hazards and safety.
+
 ### Alternating current: frequency, amplitude, phase and RMS (`el-ac-rms`)
 - `osx-cp2e` — Chapter 20, section 20.5 “Alternating Current versus Direct Current” (RMS values, average power). *Used for:* RMS definition and AC power for resistive loads.
 - `osx-up2` — Chapter 15 “Alternating-Current Circuits”, sections 15.1 “AC Sources” and 15.4 “Power in an AC Circuit”. *Used for:* Phase relationships; power with RMS values.
+
+### Reactance and impedance (`el-impedance`)
+- `osx-cp2e` — Chapter 23, sections 23.11 “Reactance, Inductive and Capacitive” and 23.12 “RLC Series AC Circuits”. *Used for:* Reactances, phase relations, series impedance, resonance.
+- `osx-up2` — Chapter 15 “Alternating-Current Circuits”, sections 15.2 “Simple AC Circuits”, 15.3 “RLC Series Circuits with AC” and 15.5 “Resonance in an AC Circuit”. *Used for:* Phasor treatment and resonance.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1). *Used for:* Scope: basic electrical quantities and laws (DC vs AC).
+
+### Real, reactive and apparent power; power factor (`el-power-factor`)
+- `osx-cp2e` — Chapter 23, section 23.12 “RLC Series AC Circuits” (power and power factor). *Used for:* Average power and power factor.
+- `osx-up2` — Chapter 15, section 15.4 “Power in an AC Circuit”. *Used for:* Average power, power factor.
+- `bg-dos-071302` — Section 3.2, ЕРУ 4 (РУ 4.4) and ЕРУ 12 (РУ 12.1). *Used for:* Scope: kinds of loads; calculations of loads.
+
+### AC circuits with complex phasors (optional) (`el-phasors`)
+- `osx-up2` — Chapter 15 “Alternating-Current Circuits”, sections 15.2, 15.3 and 15.4. *Used for:* Phasor representation, impedance, power in AC circuits.
+- `osx-algtrig2e` — Chapter 10, section 10.5 “Polar Form of Complex Numbers”. *Used for:* Complex arithmetic in polar form.
+- `bg-dos-071302` — Section 3.2, ЕРУ 3 (РУ 3.1). *Used for:* Scope: AC laws (optional extension beyond the standard’s level).
 
 ### Transformers: changing AC voltage (`el-transformers`)
 - `osx-cp2e` — Chapter 23, sections 23.4 “Eddy Currents and Magnetic Damping” and 23.7 “Transformers”. *Used for:* Turns ratio, current ratio, power conservation, transmission at high voltage, eddy currents in cores.
@@ -230,3 +250,6 @@ All explanations, worked examples, exercises, figures and simulations in the app
 
 ### Integrals as accumulation (`math-integrals`)
 - `osx-calc1` — Chapter 5 “Integration”, sections 5.1 “Approximating Areas”, 5.2 “The Definite Integral”, 5.3 “The Fundamental Theorem of Calculus”. *Used for:* Riemann sums, definite integral and the fundamental theorem.
+
+### Complex numbers for AC (`math-complex`)
+- `osx-algtrig2e` — Chapter 2 “Equations and Inequalities”, section 2.4 “Complex Numbers”; Chapter 10 “Further Applications of Trigonometry”, section 10.5 “Polar Form of Complex Numbers”. *Used for:* Complex arithmetic, complex plane, polar form, products and quotients in polar form.

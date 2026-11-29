@@ -102,7 +102,7 @@ export const elInductance: Lesson = {
       id: 'ac-preview',
       title: 'A first look at inductors in AC circuits',
       blocks: [
-        { t: 'p', text: r`With alternating current the current changes all the time, so a coil continually induces an opposing emf. The faster the change — the higher the frequency — the more it opposes the current. This opposition is the **inductive reactance** $X_L = 2\pi f L$, in ohms. At 50 Hz a 1.3 H coil has $X_L \approx 410\ \Omega$, far more than its winding resistance. Reactance does not dissipate energy as heat the way resistance does: the energy is stored and returned each cycle. This is why motors and other inductive loads draw “reactive” current; the planned {l:el-impedance|impedance} and {l:el-power-factor|power-factor} lessons develop it.` },
+        { t: 'p', text: r`With alternating current the current changes all the time, so a coil continually induces an opposing emf. The faster the change — the higher the frequency — the more it opposes the current. This opposition is the **inductive reactance** $X_L = 2\pi f L$, in ohms. At 50 Hz a 1.3 H coil has $X_L \approx 410\ \Omega$, far more than its winding resistance. Reactance does not dissipate energy as heat the way resistance does: the energy is stored and returned each cycle. This is why motors and other inductive loads draw “reactive” current; the {l:el-impedance|impedance} and {l:el-power-factor|power-factor} lessons develop it.` },
         { t: 'callout', kind: 'limits', title: 'What these models leave out', body: [r`Iron-cored coils are not linear: their inductance falls as the core saturates, and AC currents also cause iron losses. Real coils have capacitance between turns, which matters at high frequencies. The switching estimates are orders of magnitude, not design values.`] },
       ],
     },
@@ -152,14 +152,14 @@ export const elInductance: Lesson = {
       'Stored energy W = ½LI².',
       'RL circuit: τ = L/R; ≈ 63 % after τ, ≈ 99 % after 5τ; final current V/R, independent of L.',
       'Fast interruption → very high induced voltage, arcs; freewheel diodes, RC snubbers and varistors suppress it.',
-      'In AC a coil has reactance X_L = 2πfL (planned lessons: impedance, power factor).',
+      'In AC a coil has reactance X_L = 2πfL (see the impedance and power-factor lessons).',
     ],
   },
   connections: [
     { id: 'el-magnetism-induction', relation: 'foundation', note: 'Faraday’s and Lenz’s laws.' },
     { id: 'el-automation-basics', relation: 'application', note: 'Relay and contactor coils and their suppression.' },
     { id: 'el-transformers', relation: 'application', note: 'Mutual induction between two coils.' },
-    { id: 'el-impedance', relation: 'extension', note: 'Planned: reactance and impedance in AC circuits.' },
+    { id: 'el-impedance', relation: 'extension', note: 'reactance and impedance in AC circuits.' },
     { id: 'col-rc-circuits', relation: 'parallel', note: 'Planned: the same exponential behaviour in RC circuits.' },
   ],
   sources: [

@@ -39,6 +39,8 @@ const BASE: Record<string, UnitDef> = {
   W: { factor: 1, dims: d(2, 1, -3), prefix: true, name: 'watt' },
   Wh: { factor: 3600, dims: d(2, 1, -2), prefix: true, name: 'watt-hour' },
   VA: { factor: 1, dims: d(2, 1, -3), prefix: true, name: 'volt-ampere' },
+  var: { factor: 1, dims: d(2, 1, -3), prefix: true, name: 'volt-ampere reactive' },
+  VAr: { factor: 1, dims: d(2, 1, -3), prefix: true, name: 'volt-ampere reactive' },
   V: { factor: 1, dims: d(2, 1, -3, -1), prefix: true, name: 'volt' },
   'Ω': { factor: 1, dims: d(2, 1, -3, -2), prefix: true, name: 'ohm' },
   ohm: { factor: 1, dims: d(2, 1, -3, -2), prefix: true, name: 'ohm' },

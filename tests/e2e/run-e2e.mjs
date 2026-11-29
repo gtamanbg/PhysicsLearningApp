@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(43\)/.test(txt) && /Planned \(73\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(48\)/.test(txt) && /Planned \(68\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -480,6 +480,42 @@ await test('Earthing lab: TN-S fault trips at once; TT does not without an RCD a
   await page.waitForTimeout(100);
   assert(/230 V/.test(await read()), 'broken PEN should put 230 V on metal');
 });
+await test('RC lab: 470 µF, 10 kΩ, 400 V → τ 4.7 s, 80 J… and 9.77 s to fall to 50 V', async () => {
+  await go(page, 'el-capacitance');
+  const lab = page.locator('section.lab').first();
+  const txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/4\.7 s/.test(txt) && /37\.6 J/.test(txt) && /9\.77 s/.test(txt), `unexpected readout: ${txt}`);
+});
+await test('Impedance lab: 10 Ω + 0.1 H on 230 V → 6.976 A lagging 72.3°; voltages sum to 288.9 V', async () => {
+  await go(page, 'el-impedance');
+  const lab = page.locator('section.lab').first();
+  const txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/32\.97 Ω/.test(txt) && /6\.976 A/.test(txt) && /72\.3°/.test(txt) && /288\.9 V/.test(txt), `unexpected readout: ${txt}`);
+});
+await test('Power-factor lab: 83 µF corrects 2 kW at 0.70 to about 0.95 and the current falls', async () => {
+  await go(page, 'el-power-factor');
+  const lab = page.locator('section.lab').first();
+  let txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/12\.42 A/.test(txt) && /83\.2 µF/.test(txt), `unexpected readout: ${txt}`);
+  assert(await lab.getByText('P = 2000 W').isVisible(), 'power triangle should label P = 2000 W');
+  await lab.locator('#pf-c').fill('83');
+  await page.waitForTimeout(100);
+  txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/POWER FACTOR NOW\s+0\.9[45]\d/i.test(txt) && /CURRENT NOW\s+9\.1[56]\d? A/i.test(txt), `correction not applied: ${txt}`);
+});
+await test('Phasor lab: complex Z and I in rectangular and polar form; parallel R ∥ C', async () => {
+  await go(page, 'el-phasors');
+  const lab = page.locator('section.lab').first();
+  let txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/10 \+ j31\.4 Ω/.test(txt) && /32\.97 ∠ 72\.3° Ω/.test(txt) && /6\.976 ∠ [−-]72\.3° A/.test(txt), `unexpected readout: ${txt}`);
+  await lab.locator('#im-conn').selectOption('parallel');
+  await lab.locator('#im-r').fill('100');
+  await lab.locator('#im-l').fill('0');
+  await lab.locator('#im-c').fill('30');
+  await page.waitForTimeout(100);
+  txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/Z \(POLAR\)\s+\S+ ∠ [−-]\S+° Ω/i.test(txt), `parallel RC should be capacitive: ${txt}`);
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -585,7 +621,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

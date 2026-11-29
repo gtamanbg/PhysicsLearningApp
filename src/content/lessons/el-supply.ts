@@ -42,7 +42,7 @@ export const elSinglePhase: Lesson = {
           ['L — line (phase)', 'brown (also black or grey)', 'brings the supply voltage', 'yes, the load current'],
           ['N — neutral', 'blue', 'return path to the transformer’s star point', 'yes, the load current back'],
           ['PE — protective conductor', 'green-and-yellow', 'connects exposed metal parts to earth so a fault causes disconnection', 'no — only during a fault'],
-        ], caption: 'Older installations may use other colours. Never decide what a conductor is from its colour alone; how N and PE are arranged from the transformer to the building depends on the earthing system (planned lesson).' },
+        ], caption: 'Older installations may use other colours. Never decide what a conductor is from its colour alone; how N and PE are arranged from the transformer to the building depends on the earthing system (see the earthing-systems lesson).' },
       ],
     },
     {
@@ -329,7 +329,7 @@ export const elThreePhase: Lesson = {
     { id: 'el-energy-system', relation: 'application', note: 'Three-phase from generator to consumer.' },
     { id: 'el-automation-basics', relation: 'application', note: 'Reversing contactors swap two phases.' },
     { id: 'el-generators-motors', relation: 'extension', note: 'rotating fields and induction motors.' },
-    { id: 'el-power-factor', relation: 'extension', note: 'Planned: cos φ in single- and three-phase power.' },
+    { id: 'el-power-factor', relation: 'extension', note: 'cos φ in single- and three-phase power.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 20, section 20.5 “Alternating Current versus Direct Current”; Chapter 23, section 23.5 “Electric Generators”', usedFor: 'Sinusoidal AC and generators (OpenStax does not treat three-phase systems in depth; the three-phase relationships here are standard electrical-engineering results).' },

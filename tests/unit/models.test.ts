@@ -456,3 +456,65 @@ describe('machines and earthing systems (hand-calculated fixtures)', () => {
     expect(e.earthingFault('TN-C-S', 'neutral-break').danger).toBe('high');
   });
 });
+
+describe('capacitance, impedance, power factor and complex phasors (hand-calculated fixtures)', () => {
+  it('capacitors', async () => {
+    const m = await import('../../src/models/reactive');
+    expect(m.plateCapacitance(0.01, 1e-4, 3)).toBeCloseTo(2.6562e-9, 12);
+    expect(m.capEnergy(1e-3, 400)).toBeCloseTo(80, 9);
+    expect(m.capCharge(100e-6, 12)).toBeCloseTo(1.2e-3, 12);
+    expect(m.seriesC(4.7, 10)).toBeCloseTo(3.19728, 4);
+    expect(m.parallelC(10, 22)).toBe(32);
+    expect(m.timeToDischarge(400, 50, 1e4, 470e-6)).toBeCloseTo(9.7734, 3); // 4.7 ln 8
+    expect(m.rcDischarge(325, 1e5, 330e-6, 33)).toBeCloseTo(119.56, 1);
+    expect(m.rcCharge(10, 1e3, 1e-3, 1)).toBeCloseTo(6.3212, 3);
+  });
+  it('reactance, series impedance, resonance, parallel complex impedance', async () => {
+    const m = await import('../../src/models/reactive');
+    expect(m.XL(50, 0.2)).toBeCloseTo(62.832, 2);
+    expect(m.XC(50, 47e-6)).toBeCloseTo(67.726, 2);
+    expect(m.resonantFrequency(0.1, 1e-4)).toBeCloseTo(50.329, 2);
+    const rl = m.seriesRLC(230, 50, 10, 0.1, 0);
+    expect(rl.Z).toBeCloseTo(32.969, 2);
+    expect(rl.I).toBeCloseTo(6.976, 2);
+    expect(rl.phiDeg).toBeCloseTo(72.34, 1);
+    expect(rl.VR).toBeCloseTo(69.76, 1);
+    expect(rl.VL).toBeCloseTo(219.2, 1);
+    const rc = m.seriesRLC(230, 50, 100, 0, 10e-6);
+    expect(rc.Z).toBeCloseTo(333.65, 1);
+    expect(rc.phiDeg).toBeCloseTo(-72.56, 1);
+    const pz = m.parallelZ(m.cplx(100), m.cplx(0, -100));
+    expect(pz.re).toBeCloseTo(50, 9);
+    expect(pz.im).toBeCloseTo(-50, 9);
+    const I = m.div(m.cplx(230), m.cplx(10, m.XL(50, 0.1)));
+    expect(m.abs(I)).toBeCloseTo(6.976, 2);
+    expect(m.argDeg(I)).toBeCloseTo(-72.34, 1);
+  });
+  it('AC power and power-factor correction', async () => {
+    const m = await import('../../src/models/reactive');
+    expect(m.acPower(230, 10, (Math.acos(0.8) * 180) / Math.PI).P).toBeCloseTo(1840, 6);
+    const c = m.pfCorrection(2000, 0.7, 0.95);
+    expect(c.Q1).toBeCloseTo(2040.4, 1);
+    expect(c.Qc).toBeCloseTo(1383.0, 0);
+    expect(c.C * 1e6).toBeCloseTo(83.22, 1);
+    expect(c.I1).toBeCloseTo(12.422, 2);
+    expect(c.I2).toBeCloseTo(9.153, 2);
+    expect(m.pfCorrection(1000, 0.6, 0.95).C * 1e6).toBeCloseTo(60.45, 1);
+    expect(m.capReactivePower(c.C)).toBeCloseTo(c.Qc, 6);
+    // complex power of the coil: P = I²R, Q = I²X_L
+    const I = m.div(m.cplx(230), m.cplx(10, m.XL(50, 0.1)));
+    const S = m.complexPower(m.cplx(230), I);
+    expect(S.re).toBeCloseTo(486.7, 0);
+    expect(S.im).toBeCloseTo(1528.9, 0);
+    // capacitor correction by adding currents gives cos φ = 0.95
+    const Iload = m.polar(2000 / (230 * 0.7), -(Math.acos(0.7) * 180) / Math.PI);
+    const Ic = m.mul(m.cplx(0, 2 * Math.PI * 50 * c.C), m.cplx(230));
+    const It = m.add(Iload, Ic);
+    expect(m.abs(It)).toBeCloseTo(9.153, 2);
+    expect(Math.cos((m.argDeg(It) * Math.PI) / 180)).toBeCloseTo(0.95, 6);
+  });
+  it('figure number formatting keeps significant zeros (regression)', async () => {
+    const { _fmtForTest: f } = await import('../../src/ui/figures/reactive');
+    expect([f(2000), f(2040.4), f(10), f(100), f(2.5), f(31.4), f(0.7), f(-50)]).toEqual(['2000', '2040', '10', '100', '2.5', '31.4', '0.7', '-50']);
+  });
+});
