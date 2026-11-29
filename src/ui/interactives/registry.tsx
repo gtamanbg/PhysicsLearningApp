@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { DotCrossLab } from './VectorLab3D';
 import { ConversionExplorer } from './ConversionExplorer';
 import { EnergyMeterLab, ForceLab, MotionLab, ProportionLab, VectorLab } from './MechanicsLabs';
 import { CircuitLab, OhmLab, ProtectionLab, SineRmsLab } from './ElectricLabs';
@@ -79,4 +80,5 @@ export const INTERACTIVES: Record<string, ComponentType<any>> = {
   'photoelectric-lab': PhotoelectricLab,
   'ev-pv-lab': EvPvLab,
   'euler-lab': EulerLab,
+  'dot-cross-lab': DotCrossLab,
 };

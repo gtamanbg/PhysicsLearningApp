@@ -1,4 +1,5 @@
 import type { ComponentType } from 'preact';
+import { DotProjection, PowerLawPlot, RangeVsAngle, RelativeVelocityFig, Vector3D } from './col1';
 import { AreaScale, PowersScale, PrefixLadder, RulerReading } from './measurement';
 import { BalanceFig, FractionBars, GeometryShapes, NumberLine, ProportionGraphs, RiemannFig, RightTriangle, SecantTangent, SineAnnotated, SlopeTriangle, TwoLines, UnitCircle, VectorComponentsFig } from './math';
 import { EnergyTransfer, FbdCrate, IvCurves, KinematicsStack, ProtectionDiagram, SpringWork, VtArea, XtWalk } from './physics';
@@ -126,4 +127,9 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'euler-fig': EulerFig,
   'meter-internals': MeterInternals,
   'clamp-meter': ClampMeter,
+  'power-law-plot': PowerLawPlot,
+  'vector-3d': Vector3D,
+  'dot-projection': DotProjection,
+  'relative-velocity': RelativeVelocityFig,
+  'range-vs-angle': RangeVsAngle,
 };

@@ -280,7 +280,7 @@ export const hsMeasurement: Lesson = {
     { id: 'math-powers', relation: 'foundation', note: 'Powers of ten and scientific notation behind every prefix.' },
     { id: 'el-ohms-law-power', relation: 'application', note: 'mA, kΩ and kW in Ohm’s-law and power calculations.' },
     { id: 'el-conductor-resistance', relation: 'application', note: 'mm² → m² in conductor-resistance estimates.' },
-    { id: 'col-dimensional-analysis', relation: 'extension', note: 'Planned: dimensional analysis as a tool for guessing relationships.' },
+    { id: 'col-dimensional-analysis', relation: 'extension', note: 'Dimensional analysis as a tool for guessing relationships.' },
     { id: 'hs-uncertainty', relation: 'extension', note: 'A full treatment of uncertainty and estimation.' },
   ],
   sources: [

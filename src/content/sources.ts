@@ -9,6 +9,7 @@ import type { Source } from './types';
  * refused automated requests (HTTP 403). НАПОО documents were downloaded and
  * read. No text, figures or exercises were copied from any source.
  */
+const OSX_OK_UP3 = 'Verified 2026-11-29: licence from the OpenStax catalogue data; table of contents fetched from the OpenStax archive, and every cited chapter/section number and title matched it.';
 const OSX_OK = 'Verified 2026-11-28: licence from the OpenStax catalogue API; every cited chapter/section number and title matched the book’s current table of contents.';
 
 export const SOURCES: Source[] = [
@@ -23,6 +24,10 @@ export const SOURCES: Source[] = [
   {
     id: 'osx-up2', title: 'University Physics Volume 2', author: 'Samuel J. Ling, Jeff Sanny, William Moebs (senior contributing authors); OpenStax', edition: '2016',
     url: 'https://openstax.org/details/books/university-physics-volume-2', accessed: '2026-11-28', license: 'CC BY-NC-SA 4.0, per OpenStax’s catalogue', verification: OSX_OK,
+  },
+  {
+    id: 'osx-up3', title: 'University Physics Volume 3', author: 'Samuel J. Ling, Jeff Sanny, William Moebs (senior contributing authors); OpenStax', edition: '2016',
+    url: 'https://openstax.org/details/books/university-physics-volume-3', accessed: '2026-11-29', license: 'CC BY-NC-SA 4.0, per OpenStax’s catalogue', verification: OSX_OK_UP3,
   },
   {
     id: 'osx-physics', title: 'Physics (high-school level)', author: 'OpenStax (authors as listed on the book page)', edition: '2020',

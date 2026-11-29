@@ -770,3 +770,35 @@ describe('high-school optics and atomic models', () => {
     expect(m.hydrogenLine(4, 2) * 1e9).toBeCloseTo(486.6, 0);
   });
 });
+
+describe('college tools and kinematics', () => {
+  it('vector algebra against hand values', async () => {
+    const m = await import('../../src/models/col1');
+    expect(m.mag([3, 2, 2.5])).toBeCloseTo(4.38748, 4);
+    expect(m.dot([3, 2, 2.5], [1, -1, 2])).toBe(6);
+    expect(m.angleBetween([3, 2, 2.5], [1, -1, 2])).toBeCloseTo(56.06, 1);
+    expect(m.cross([1, 0, 0], [0, 1, 0])).toEqual([0, 0, 1]);
+    expect(m.cross([2, 1, 0], [1, 3, 0])).toEqual([0, 0, 5]);
+    expect(m.dot([10, 5, 0], [4, -2, 0])).toBe(30);
+  });
+  it('projectile from a height and the best angle', async () => {
+    const m = await import('../../src/models/col1');
+    const l = m.launch(15, 30, 20);
+    expect(l.t).toBeCloseTo(2.9237, 3);
+    expect(l.range).toBeCloseTo(37.98, 1);
+    expect(l.impactSpeed).toBeCloseTo(24.847, 2);
+    expect(m.bestAngle(15, 20)).toBeCloseTo(31.11, 1);
+    expect(m.bestAngle(15, 0)).toBeCloseTo(45, 9);
+    // the closed-form optimum really is the maximum
+    const best = m.bestAngle(15, 20);
+    expect(m.launch(15, best, 20).range).toBeGreaterThan(m.launch(15, best + 2, 20).range);
+    expect(m.launch(15, best, 20).range).toBeGreaterThan(m.launch(15, best - 2, 20).range);
+  });
+  it('power-law exponent recovers ½ for pendulum periods', async () => {
+    const m = await import('../../src/models/col1');
+    const Ls = [0.1, 0.2, 0.4, 0.8, 1.6];
+    const fit = m.powerLawExponent(Ls, Ls.map((L) => 2 * Math.PI * Math.sqrt(L / 9.81)));
+    expect(fit.k).toBeCloseTo(0.5, 9);
+    expect(m.relVel([0, 200, 0], [50, 0, 0])).toEqual([50, 200, 0]);
+  });
+});

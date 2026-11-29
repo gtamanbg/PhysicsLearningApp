@@ -101,10 +101,6 @@ export const PLANNED: PlannedNode[] = [
   // Track B
   P('el-regulations-bg', 'el', 'el-m6', 'Bulgarian rules and your course syllabus', 'A placeholder for jurisdiction-specific material, to be built only from documents you supply or that are verified. No rules are stated until then.', ['el-protection']),
   // Track C
-  P('col-dimensional-analysis', 'col', 'col-m1', 'Dimensional analysis and estimation', 'Checking and guessing relationships from units; Fermi estimates.', ['hs-measurement']),
-  P('col-vectors', 'col', 'col-m1', 'Vectors in two and three dimensions', 'Components, unit vectors, dot product.', ['math-vectors']),
-  P('col-projectiles', 'col', 'col-m2', 'Motion in two dimensions', 'Projectiles with vectors; range and limiting cases.', ['col-calculus-motion', 'col-vectors']),
-  P('col-relative-motion', 'col', 'col-m2', 'Relative motion (optional)', 'Reference frames and velocity addition.', ['col-projectiles'], [], { optional: true }),
   P('col-newton-models', 'col', 'col-m3', 'Newtonian models', 'Free-body diagrams with constraints, systems of objects, tension.', ['hs-forces', 'col-vectors']),
   P('col-friction-drag', 'col', 'col-m3', 'Friction and drag', 'Drag forces and terminal speed via a differential-equation model.', ['col-newton-models', 'math-diff-eq']),
   P('col-circular-dynamics', 'col', 'col-m3', 'Circular motion dynamics', 'Centripetal force, banked curves.', ['col-newton-models']),
@@ -147,6 +143,6 @@ export const ROUTES: Route[] = [
   {
     id: 'route-college', title: 'Calculus-based college path',
     summary: 'For revisiting mechanics with derivatives and integrals. Assumes the school motion and energy lessons (or equivalent knowledge).',
-    nodes: ['math-graphs-slope', 'math-rearranging', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'hs-work-energy-power', 'col-variable-force-work'],
+    nodes: ['hs-measurement', 'col-dimensional-analysis', 'math-graphs-slope', 'math-rearranging', 'math-vectors', 'col-vectors', 'hs-acceleration', 'math-derivatives', 'math-integrals', 'col-calculus-motion', 'col-projectiles', 'col-relative-motion', 'hs-work-energy-power', 'col-variable-force-work'],
   },
 ];
