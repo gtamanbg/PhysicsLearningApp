@@ -13,6 +13,7 @@ import { PhasorDiagram, SinglePhaseSupply, ThreePhaseWaves } from './supply';
 import { EarthingDiagram, MotorNameplate, RotatingFieldFig } from './machines';
 import { CapacitorPlates, ComplexPlane, RightTriangle2, VIWaves } from './reactive';
 import { PvCurves, RatingLabels } from './ratings';
+import { FrictionGraph, BalanceBeam, InverseSquare, CircularMotionFig, EnergyTrack, CollisionCarts, SimpleMachines } from './hs2';
 import { PrecisionAccuracy, DensityBlocks, VectorAdd, FreeFallStrobe, Trajectories } from './hs1';
 import { EulerFig, ExpDecayFig, Parabola } from './math2';
 import { ConductorColours, DiagramTypes, NodeCircuit, SymbolCard, SymbolSheet, TwoSourceCircuit } from './diagrams';
@@ -86,6 +87,13 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'vector-add': VectorAdd,
   'free-fall-strobe': FreeFallStrobe,
   'trajectories': Trajectories,
+  'friction-graph': FrictionGraph,
+  'balance-beam': BalanceBeam,
+  'inverse-square': InverseSquare,
+  'circular-motion': CircularMotionFig,
+  'energy-track': EnergyTrack,
+  'collision-carts': CollisionCarts,
+  'simple-machines': SimpleMachines,
   'parabola': Parabola,
   'exp-decay': ExpDecayFig,
   'euler-fig': EulerFig,

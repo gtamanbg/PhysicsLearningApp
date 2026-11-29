@@ -58,7 +58,7 @@ for (const t of ['hs', 'el', 'col', 'math']) {
 await test('every delivered lesson and maths unit renders without TeX errors', async () => {
   const ids = await page.evaluate(() => []);
   void ids;
-  const list = ['hs-measurement', 'hs-uncertainty', 'hs-density', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles', 'hs-speed-graphs', 'hs-acceleration', 'hs-forces', 'hs-work-energy-power', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-series-parallel', 'el-ac-rms', 'el-protection', 'col-calculus-motion', 'col-variable-force-work', 'math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'math-proportionality', 'math-rearranging', 'math-graphs-slope', 'math-geometry', 'math-trig', 'math-vectors', 'math-sine', 'math-derivatives', 'math-integrals'];
+  const list = ['hs-measurement', 'hs-uncertainty', 'hs-density', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles', 'hs-friction', 'hs-equilibrium', 'hs-gravitation', 'hs-circular-motion', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-speed-graphs', 'hs-acceleration', 'hs-forces', 'hs-work-energy-power', 'hs-electrical-quantities', 'el-ohms-law-power', 'el-series-parallel', 'el-ac-rms', 'el-protection', 'col-calculus-motion', 'col-variable-force-work', 'math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'math-proportionality', 'math-rearranging', 'math-graphs-slope', 'math-geometry', 'math-trig', 'math-vectors', 'math-sine', 'math-derivatives', 'math-integrals'];
   for (const id of list) {
     await go(page, id);
     assert((await page.locator('.katex-error').count()) === 0, `${id}: KaTeX error`);
@@ -74,7 +74,7 @@ await test('planned content is labelled and has no exercises', async () => {
 await test('curriculum map distinguishes written and planned items', async () => {
   await go(page, 'map');
   const txt = await page.locator('.mode-switch').innerText();
-  assert(/Written \(58\)/.test(txt) && /Planned \(58\)/.test(txt), `unexpected written count: ${txt}`);
+  assert(/Written \(65\)/.test(txt) && /Planned \(51\)/.test(txt), `unexpected written count: ${txt}`);
 });
 await test('search finds Bulgarian glossary terms (Cyrillic)', async () => {
   await go(page, 'search');
@@ -578,6 +578,42 @@ await test('Projectile lab: 45° gives 40.8 m at 20 m/s; 30° and 60° land toge
   const r60 = await range();
   assert(r30 === '35.3' && r60 === '35.3', `30° → ${r30}, 60° → ${r60}`);
 });
+await test('Friction lab: a 40 N push leaves the block at rest; 80 N makes it slide at 3.59 m/s²', async () => {
+  await go(page, 'hs-friction');
+  const lab = page.locator('section.lab').first();
+  let txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/FRICTION NOW\s+40 N/i.test(txt) && /at rest/.test(txt), `unexpected readout: ${txt}`);
+  await lab.locator('#fr-F').fill('80'); await page.waitForTimeout(100);
+  txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/sliding/.test(txt) && /3\.59 m\/s²/.test(txt), `unexpected readout after 80 N: ${txt}`);
+});
+await test('Moment lab: 30 kg at 2 m balances 40 kg at 1.5 m', async () => {
+  await go(page, 'hs-equilibrium');
+  const lab = page.locator('section.lab').first();
+  assert(/tips anticlockwise/.test(await lab.innerText()), 'should tip at 1 m');
+  await lab.locator('#mo-d2').fill('1.5'); await page.waitForTimeout(100);
+  const txt = (await lab.innerText()).replace(/\n/g, ' ');
+  assert(/balanced/.test(txt) && /NET MOMENT\s+0 N·m/i.test(txt), `not balanced: ${txt}`);
+});
+await test('Collision lab: momentum conserved; sticking loses kinetic energy, an elastic bounce keeps it', async () => {
+  await go(page, 'hs-momentum');
+  const lab = page.locator('section.lab').first();
+  let txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/MOMENTUM BEFORE\s+6 kg·m\/s/i.test(txt) && /MOMENTUM AFTER\s+6 kg·m\/s/i.test(txt) && /ENERGY AFTER\s+6 J/i.test(txt), `unexpected readout: ${txt}`);
+  await lab.locator('#co-kind').selectOption('elastic'); await page.waitForTimeout(100);
+  txt = (await lab.locator('.readout').innerText()).replace(/\n/g, ' ');
+  assert(/ENERGY AFTER\s+9 J/i.test(txt) && /CART 2 AFTER\s+4 m\/s/i.test(txt), `unexpected elastic readout: ${txt}`);
+});
+await test('Ramp energy lab: speed independent of mass; dissipation lowers it', async () => {
+  await go(page, 'hs-energy-conservation');
+  const lab = page.locator('section.lab').first();
+  const speed = async () => ((await lab.locator('.readout').innerText()).replace(/\n/g, ' ').match(/SPEED AT THE BOTTOM\s+([\d.]+)/i) ?? [])[1];
+  assert((await speed()) === '19.8', `speed ${await speed()}`);
+  await lab.locator('#re-m').fill('1500'); await page.waitForTimeout(100);
+  assert((await speed()) === '19.8', `speed changed with mass: ${await speed()}`);
+  await lab.locator('#re-loss').fill('50'); await page.waitForTimeout(100);
+  assert((await speed()) === '14', `speed with 50 % loss: ${await speed()}`);
+});
 console.log('Persistence, export and import');
 await test('progress, notes and bookmarks survive a reload', async () => {
   await go(page, 'hs-forces');
@@ -683,7 +719,7 @@ await test('mobile: no horizontal scrolling on key pages (390 and 360 px); menu 
     assert(over <= 1, `${id}: overflows by ${over}px`);
   }
   await mobile.page.setViewportSize({ width: 360, height: 740 });
-  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex', 'el-nameplates', 'el-ev-storage-res', 'math-quadratics', 'math-exp-log', 'math-diff-eq', 'hs-uncertainty', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles']) {
+  for (const id of ['dashboard', 'el-kirchhoff', 'el-conductor-resistance', 'el-fault-finding', 'el-power-efficiency', 'el-load-estimation', 'el-magnetism-induction', 'el-automation-basics', 'el-inductance', 'el-transformers', 'el-energy-system', 'el-single-phase', 'el-three-phase', 'el-generators-motors', 'el-earthing-systems', 'el-capacitance', 'el-impedance', 'el-power-factor', 'el-phasors', 'math-complex', 'el-nameplates', 'el-ev-storage-res', 'math-quadratics', 'math-exp-log', 'math-diff-eq', 'hs-uncertainty', 'hs-scalars-vectors', 'hs-free-fall', 'hs-projectiles', 'hs-friction', 'hs-equilibrium', 'hs-momentum', 'hs-energy-conservation', 'hs-simple-machines']) {
     await go(mobile.page, id);
     const over = await mobile.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 1, `${id} at 360 px: overflows by ${over}px`);

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { Lab, Predict, Readout, Slider, dnum } from './common';
-import { projectile, vertical, G } from '../../models/hs1';
+import { projectile, vertical } from '../../models/hs1';
 import { Plot, sample } from '../figures/Plot';
 
 /** Free fall (vertical) or projectile motion, no air resistance. */

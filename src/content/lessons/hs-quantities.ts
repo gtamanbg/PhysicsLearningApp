@@ -774,7 +774,7 @@ export const hsFreeFall: Lesson = {
     { id: 'hs-acceleration', relation: 'foundation', note: 'The constant-acceleration equations used here.' },
     { id: 'hs-projectiles', relation: 'extension', note: 'Free fall combined with steady horizontal motion.' },
     { id: 'hs-forces', relation: 'parallel', note: 'Why g is the same for every mass: weight mg and inertia m cancel.' },
-    { id: 'hs-energy-conservation', relation: 'extension', note: 'Planned: the impact speed √(2gh) again, from energy conservation.' },
+    { id: 'hs-energy-conservation', relation: 'extension', note: 'The impact speed √(2gh) again, from energy conservation.' },
     { id: 'col-calculus-motion', relation: 'enrichment', note: 'Motion with drag, where the acceleration changes with speed.' },
   ],
   sources: [
@@ -964,7 +964,7 @@ export const hsProjectiles: Lesson = {
   connections: [
     { id: 'hs-free-fall', relation: 'foundation', note: 'The vertical part of every projectile problem.' },
     { id: 'hs-scalars-vectors', relation: 'foundation', note: 'Splitting the launch velocity into components.' },
-    { id: 'hs-circular-motion', relation: 'extension', note: 'Planned: another two-dimensional motion — circular motion and orbits.' },
+    { id: 'hs-circular-motion', relation: 'extension', note: 'Another two-dimensional motion — circular motion and orbits.' },
     { id: 'math-quadratics', relation: 'enrichment', note: 'Launching from a height: the flight time solves a quadratic.' },
   ],
   sources: [

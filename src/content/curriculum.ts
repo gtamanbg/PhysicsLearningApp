@@ -98,13 +98,6 @@ const P = (id: string, track: PlannedNode['track'], module: string, title: strin
 
 export const PLANNED: PlannedNode[] = [
   // Track A
-  P('hs-friction', 'hs', 'hs-m3', 'Friction', 'Static and kinetic friction, and when the simple friction model fails.', ['hs-forces']),
-  P('hs-equilibrium', 'hs', 'hs-m3', 'Equilibrium and moments', 'Balanced forces and turning effects; levers.', ['hs-forces']),
-  P('hs-gravitation', 'hs', 'hs-m3', 'Gravitation', 'Newton’s law of gravitation; weight on other planets.', ['hs-forces', 'math-powers']),
-  P('hs-circular-motion', 'hs', 'hs-m3', 'Circular motion (extension)', 'Centripetal acceleration and force.', ['hs-forces'], [], { optional: true }),
-  P('hs-energy-conservation', 'hs', 'hs-m4', 'Conservation of energy', 'Energy stores and transfers; dissipation; efficiency.', ['hs-work-energy-power']),
-  P('hs-momentum', 'hs', 'hs-m4', 'Momentum and impulse', 'Momentum conservation in collisions; impulse and safety design.', ['hs-forces']),
-  P('hs-simple-machines', 'hs', 'hs-m4', 'Simple machines', 'Levers, pulleys and inclines; mechanical advantage and efficiency.', ['hs-work-energy-power', 'hs-equilibrium']),
   P('hs-pressure', 'hs', 'hs-m5', 'Pressure', 'Force per area; why knives cut and snowshoes work.', ['hs-forces', 'math-geometry']),
   P('hs-fluid-pressure', 'hs', 'hs-m5', 'Pressure in fluids and the atmosphere', 'Hydrostatic pressure, barometers, weather.', ['hs-pressure']),
   P('hs-buoyancy', 'hs', 'hs-m5', 'Buoyancy', 'Archimedes’ principle; floating and sinking.', ['hs-fluid-pressure', 'hs-density']),
@@ -165,7 +158,7 @@ export const ROUTES: Route[] = [
   {
     id: 'route-school', title: 'High-school path',
     summary: 'The school sequence with mathematics refreshers placed just before they are first needed.',
-    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'hs-uncertainty', 'math-geometry', 'hs-density', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'hs-free-fall', 'math-trig', 'math-vectors', 'hs-scalars-vectors', 'hs-projectiles', 'hs-forces', 'math-proportionality', 'hs-work-energy-power', 'hs-electrical-quantities'],
+    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'hs-uncertainty', 'math-geometry', 'hs-density', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'hs-free-fall', 'math-trig', 'math-vectors', 'hs-scalars-vectors', 'hs-projectiles', 'hs-forces', 'hs-friction', 'hs-equilibrium', 'math-proportionality', 'hs-gravitation', 'hs-circular-motion', 'hs-work-energy-power', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-electrical-quantities'],
   },
   {
     id: 'route-electrician', title: 'Electrician-preparation route',

@@ -638,3 +638,55 @@ describe('high-school models: uncertainty, vectors, free fall, projectiles', () 
     expect(best[1]).toBeGreaterThan(best[2]);
   });
 });
+
+describe('high-school mechanics models: friction, moments, gravitation, circular motion, energy, momentum, machines', () => {
+  it('friction: static up to the limit, then kinetic', async () => {
+    const m = await import('../../src/models/hs2');
+    const still = m.frictionBlock(40, 10, 0.6, 0.45);
+    expect(still.sliding).toBe(false);
+    expect(still.friction).toBe(40);
+    expect(still.fsMax).toBeCloseTo(58.86, 9);
+    const crate = m.frictionBlock(200, 40, 0.5, 0.4);
+    expect(crate.sliding).toBe(true);
+    expect(crate.a).toBeCloseTo(1.076, 3);
+    expect(m.slipAngle(0.6)).toBeCloseTo(30.9638, 4);
+    expect(m.brakingDistance(20, 0.8)).toBeCloseTo(25.4842, 4);
+  });
+  it('moments and beam supports', async () => {
+    const m = await import('../../src/models/hs2');
+    const seesaw = m.moments([[30, -2], [40, 1.5]]);
+    expect(seesaw.net).toBeCloseTo(0, 12);
+    const beam = m.beamSupports(4, 200, [[600, 1]]);
+    expect(beam.RB).toBeCloseTo(250, 9);
+    expect(beam.RA).toBeCloseTo(550, 9);
+  });
+  it('gravitation and orbits against hand-calculated values', async () => {
+    const m = await import('../../src/models/hs2');
+    expect(m.gSurface(5.97e24, 6.37e6)).toBeCloseTo(9.8195, 3);
+    expect(m.gravForce(5.97e24, 7.35e22, 3.84e8) / 1e20).toBeCloseTo(1.9860, 3);
+    expect(m.gAtAltitude(400e3)).toBeCloseTo(8.6911, 3);
+    const iss = m.circularOrbit(6.77e6);
+    expect(iss.v).toBeCloseTo(7671.6, 0);
+    expect(iss.T / 60).toBeCloseTo(92.4, 1);
+    expect(m.centripetalAcc(10, 20)).toBe(5);
+    expect(m.speedFromPeriod(0.25, 0.05)).toBeCloseTo(31.4159, 4);
+  });
+  it('energy, collisions and machines', async () => {
+    const m = await import('../../src/models/hs2');
+    expect(m.rampEnergy(500, 20).v).toBeCloseTo(19.8091, 4);
+    expect(m.rampEnergy(500, 20, 0.5).v).toBeCloseTo(14.0071, 4);
+    const stick = m.collide(2, 3, 1, 0, 0);
+    expect(stick.u1).toBeCloseTo(2, 12);
+    expect(stick.u2).toBeCloseTo(2, 12);
+    expect(stick.keBefore).toBeCloseTo(9, 12);
+    expect(stick.keAfter).toBeCloseTo(6, 12);
+    const el = m.collide(1, 2, 1, 0, 1); // equal masses swap velocities
+    expect(el.u1).toBeCloseTo(0, 12);
+    expect(el.u2).toBeCloseTo(2, 12);
+    expect(el.keAfter).toBeCloseTo(el.keBefore, 12);
+    expect(m.impulseForce(70, 15, 0.1)).toBeCloseTo(10500, 9);
+    const block = m.machine(800, 250, 4, 1);
+    expect(block.MA).toBeCloseTo(3.2, 12);
+    expect(block.efficiency).toBeCloseTo(0.8, 12);
+  });
+});
