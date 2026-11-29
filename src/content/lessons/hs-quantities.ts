@@ -384,8 +384,8 @@ export const hsDensity: Lesson = {
     ],
   },
   connections: [
-    { id: 'hs-buoyancy', relation: 'extension', note: 'Planned: why lower density means floating — Archimedes’ principle.' },
-    { id: 'hs-fluid-pressure', relation: 'extension', note: 'Planned: pressure in a liquid depends on its density.' },
+    { id: 'hs-buoyancy', relation: 'extension', note: 'Why lower density means floating — Archimedes’ principle.' },
+    { id: 'hs-fluid-pressure', relation: 'extension', note: 'Pressure in a liquid depends on its density.' },
     { id: 'hs-uncertainty', relation: 'parallel', note: 'A density measurement combines the uncertainties of mass and volume.' },
     { id: 'el-conductor-resistance', relation: 'application', note: 'Copper (8960 kg/m³) and aluminium (2700 kg/m³) conductors: why aluminium is used for overhead lines.' },
     { id: 'math-geometry', relation: 'foundation', note: 'Volumes of regular solids.' },

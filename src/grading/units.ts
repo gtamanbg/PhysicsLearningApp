@@ -51,6 +51,9 @@ const BASE: Record<string, UnitDef> = {
   Ah: { factor: 3600, dims: d(0, 0, 1, 1), prefix: true, name: 'ampere-hour' },
   Hz: { factor: 1, dims: d(0, 0, -1), prefix: true, name: 'hertz' },
   Pa: { factor: 1, dims: d(-1, 1, -2), prefix: true, name: 'pascal' },
+  bar: { factor: 1e5, dims: d(-1, 1, -2), prefix: true, name: 'bar' }, // 1 bar = 100 kPa; mbar accepted
+  atm: { factor: 101325, dims: d(-1, 1, -2), prefix: false, name: 'standard atmosphere' },
+  'бар': { factor: 1e5, dims: d(-1, 1, -2), prefix: false, name: 'bar' },
   L: { factor: 1e-3, dims: d(3), prefix: true, name: 'litre' },
   l: { factor: 1e-3, dims: d(3), prefix: true, name: 'litre' },
   F: { factor: 1, dims: d(-2, -1, 4, 2), prefix: true, name: 'farad' },

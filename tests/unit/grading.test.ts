@@ -155,3 +155,13 @@ describe('multi-step and multiple choice', () => {
     expect(gradeMcq({ ...ex, multi: true }, ['a', 'b']).correct).toBe(false);
   });
 });
+
+describe('pressure units', () => {
+  it('accepts bar, mbar and atm as pressures', async () => {
+    const { gradeNumeric } = await import('../../src/grading/grade');
+    expect(gradeNumeric('2.5 bar', { value: 250000, unit: 'Pa' }).status).toBe('correct');
+    expect(gradeNumeric('1013 mbar', { value: 101300, unit: 'Pa' }).status).toBe('correct');
+    expect(gradeNumeric('1 atm', { value: 101325, unit: 'Pa' }).status).toBe('correct');
+    expect(gradeNumeric('250 kPa', { value: 2.5, unit: 'bar' }).status).toBe('correct');
+  });
+});

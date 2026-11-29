@@ -865,8 +865,8 @@ export const hsEnergyConservation: Lesson = {
     { id: 'hs-work-energy-power', relation: 'foundation', note: 'Work, kinetic and potential energy, power.' },
     { id: 'hs-free-fall', relation: 'parallel', note: 'The same √(2gh), now from energy.' },
     { id: 'el-power-efficiency', relation: 'application', note: 'Efficiency and losses in electrical machines and chains.' },
-    { id: 'hs-thermodynamics-intro', relation: 'extension', note: 'Planned: why dissipated energy cannot all be recovered.' },
-    { id: 'hs-temperature-heat', relation: 'extension', note: 'Planned: thermal energy and specific heat capacity.' },
+    { id: 'hs-thermodynamics-intro', relation: 'extension', note: 'Why dissipated energy cannot all be recovered.' },
+    { id: 'hs-temperature-heat', relation: 'extension', note: 'Thermal energy and specific heat capacity.' },
   ],
   sources: [
     { source: 'osx-cp2e', locator: 'Chapter 7 “Work, Energy, and Energy Resources”, sections 7.3 “Gravitational Potential Energy”, 7.5 “Nonconservative Forces” and 7.6 “Conservation of Energy”', usedFor: 'Conservation of mechanical energy, dissipation, efficiency.' },
@@ -1038,7 +1038,7 @@ export const hsMomentum: Lesson = {
   connections: [
     { id: 'hs-forces', relation: 'foundation', note: 'Newton’s second and third laws, from which conservation of momentum follows.' },
     { id: 'hs-energy-conservation', relation: 'parallel', note: 'Energy and momentum are both conserved, but energy can change form.' },
-    { id: 'hs-gases', relation: 'extension', note: 'Planned: gas pressure from the momentum of molecules hitting the walls.' },
+    { id: 'hs-gases', relation: 'extension', note: 'Gas pressure from the momentum of molecules hitting the walls.' },
     { id: 'col-calculus-motion', relation: 'enrichment', note: 'F = dp/dt and impulse as an integral of force over time.' },
   ],
   sources: [

@@ -13,6 +13,7 @@ import { PhasorDiagram, SinglePhaseSupply, ThreePhaseWaves } from './supply';
 import { EarthingDiagram, MotorNameplate, RotatingFieldFig } from './machines';
 import { CapacitorPlates, ComplexPlane, RightTriangle2, VIWaves } from './reactive';
 import { PvCurves, RatingLabels } from './ratings';
+import { PressureFootprints, DepthPressure, HydraulicPress, BuoyancyFig, WaterHeatingCurve, HeatTransferModes, GasLawsPlot, HeatEngineFig } from './hs3';
 import { FrictionGraph, BalanceBeam, InverseSquare, CircularMotionFig, EnergyTrack, CollisionCarts, SimpleMachines } from './hs2';
 import { PrecisionAccuracy, DensityBlocks, VectorAdd, FreeFallStrobe, Trajectories } from './hs1';
 import { EulerFig, ExpDecayFig, Parabola } from './math2';
@@ -94,6 +95,14 @@ export const FIGURES: Record<string, ComponentType<any>> = {
   'energy-track': EnergyTrack,
   'collision-carts': CollisionCarts,
   'simple-machines': SimpleMachines,
+  'pressure-footprints': PressureFootprints,
+  'depth-pressure': DepthPressure,
+  'hydraulic-press': HydraulicPress,
+  'buoyancy-fig': BuoyancyFig,
+  'water-heating-curve': WaterHeatingCurve,
+  'heat-transfer-modes': HeatTransferModes,
+  'gas-laws': GasLawsPlot,
+  'heat-engine': HeatEngineFig,
   'parabola': Parabola,
   'exp-decay': ExpDecayFig,
   'euler-fig': EulerFig,

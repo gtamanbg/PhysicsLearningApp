@@ -98,13 +98,6 @@ const P = (id: string, track: PlannedNode['track'], module: string, title: strin
 
 export const PLANNED: PlannedNode[] = [
   // Track A
-  P('hs-pressure', 'hs', 'hs-m5', 'Pressure', 'Force per area; why knives cut and snowshoes work.', ['hs-forces', 'math-geometry']),
-  P('hs-fluid-pressure', 'hs', 'hs-m5', 'Pressure in fluids and the atmosphere', 'Hydrostatic pressure, barometers, weather.', ['hs-pressure']),
-  P('hs-buoyancy', 'hs', 'hs-m5', 'Buoyancy', 'Archimedes’ principle; floating and sinking.', ['hs-fluid-pressure', 'hs-density']),
-  P('hs-temperature-heat', 'hs', 'hs-m6', 'Temperature and heat', 'Temperature scales, internal energy, specific heat capacity — and why heat is not temperature.', ['hs-work-energy-power']),
-  P('hs-heat-transfer', 'hs', 'hs-m6', 'Heat transfer', 'Conduction, convection and radiation; insulating a house.', ['hs-temperature-heat']),
-  P('hs-gases', 'hs', 'hs-m6', 'Gases', 'Pressure, volume and temperature of a gas; the ideal-gas model.', ['hs-temperature-heat', 'hs-pressure']),
-  P('hs-thermodynamics-intro', 'hs', 'hs-m6', 'Elementary thermodynamics', 'Heat engines, refrigerators and heat pumps; efficiency limits.', ['hs-gases', 'hs-energy-conservation']),
   P('hs-oscillations', 'hs', 'hs-m7', 'Oscillations', 'Pendulums and springs; period, frequency and amplitude.', ['hs-forces', 'math-sine']),
   P('hs-waves', 'hs', 'hs-m7', 'Waves', 'Transverse and longitudinal waves; wavelength, frequency and speed.', ['hs-oscillations']),
   P('hs-sound', 'hs', 'hs-m7', 'Sound', 'Sound as a pressure wave; pitch, loudness, echoes.', ['hs-waves']),
@@ -158,7 +151,7 @@ export const ROUTES: Route[] = [
   {
     id: 'route-school', title: 'High-school path',
     summary: 'The school sequence with mathematics refreshers placed just before they are first needed.',
-    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'hs-uncertainty', 'math-geometry', 'hs-density', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'hs-free-fall', 'math-trig', 'math-vectors', 'hs-scalars-vectors', 'hs-projectiles', 'hs-forces', 'hs-friction', 'hs-equilibrium', 'math-proportionality', 'hs-gravitation', 'hs-circular-motion', 'hs-work-energy-power', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-electrical-quantities'],
+    nodes: ['math-arithmetic', 'math-fractions-ratios', 'math-powers', 'math-units', 'hs-measurement', 'hs-uncertainty', 'math-geometry', 'hs-density', 'math-rearranging', 'math-graphs-slope', 'hs-speed-graphs', 'hs-acceleration', 'hs-free-fall', 'math-trig', 'math-vectors', 'hs-scalars-vectors', 'hs-projectiles', 'hs-forces', 'hs-friction', 'hs-equilibrium', 'math-proportionality', 'hs-gravitation', 'hs-circular-motion', 'hs-work-energy-power', 'hs-energy-conservation', 'hs-momentum', 'hs-simple-machines', 'hs-pressure', 'hs-fluid-pressure', 'hs-buoyancy', 'hs-temperature-heat', 'hs-heat-transfer', 'hs-gases', 'hs-thermodynamics-intro', 'hs-electrical-quantities'],
   },
   {
     id: 'route-electrician', title: 'Electrician-preparation route',

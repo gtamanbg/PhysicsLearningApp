@@ -23,12 +23,13 @@ import { elEarthingSystems } from './el-earthing';
 import { elCapacitance } from './el-capacitance';
 import { elImpedance, elPowerFactor, elPhasors } from './el-ac-circuits';
 import { elNameplates, elEvStorageRes } from './el-ratings-ev';
+import { hsPressure, hsFluidPressure, hsBuoyancy, hsTemperatureHeat, hsHeatTransfer, hsGases, hsThermodynamicsIntro } from './hs-fluids-thermal';
 import { hsFriction, hsEquilibrium, hsGravitation, hsCircularMotion, hsEnergyConservation, hsMomentum, hsSimpleMachines } from './hs-forces-energy';
 import { hsUncertainty, hsDensity, hsScalarsVectors, hsFreeFall, hsProjectiles } from './hs-quantities';
 
 /** Delivered physics lessons, in curriculum order. */
 export const LESSONS: Lesson[] = [
-  hsMeasurement, hsUncertainty, hsDensity, hsScalarsVectors, hsSpeedGraphs, hsAcceleration, hsFreeFall, hsProjectiles, hsForces, hsFriction, hsEquilibrium, hsGravitation, hsCircularMotion, hsWorkEnergyPower, hsEnergyConservation, hsMomentum, hsSimpleMachines, hsElectricalQuantities,
+  hsMeasurement, hsUncertainty, hsDensity, hsScalarsVectors, hsSpeedGraphs, hsAcceleration, hsFreeFall, hsProjectiles, hsForces, hsFriction, hsEquilibrium, hsGravitation, hsCircularMotion, hsWorkEnergyPower, hsEnergyConservation, hsMomentum, hsSimpleMachines, hsPressure, hsFluidPressure, hsBuoyancy, hsTemperatureHeat, hsHeatTransfer, hsGases, hsThermodynamicsIntro, hsElectricalQuantities,
   elOhmsLaw, elConductorsInsulators, elConductorResistance, elSeriesParallel, elPowerEfficiency, elLoadEstimation, elKirchhoff, elCircuitDiagrams, elInstruments, elMagnetismInduction, elInductance, elCapacitance, elAcRms, elImpedance, elPowerFactor, elPhasors, elTransformers, elEnergySystem, elSinglePhase, elThreePhase, elGeneratorsMotors, elProtection, elEarthingSystems, elFaultFinding, elNameplates, elAutomationBasics, elEvStorageRes,
   colCalculusMotion, colVariableForceWork,
 ];

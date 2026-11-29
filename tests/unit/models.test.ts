@@ -690,3 +690,36 @@ describe('high-school mechanics models: friction, moments, gravitation, circular
     expect(block.efficiency).toBeCloseTo(0.8, 12);
   });
 });
+
+describe('high-school fluids and thermal models', () => {
+  it('pressure, hydrostatics, hydraulics and buoyancy', async () => {
+    const m = await import('../../src/models/hs3');
+    expect(m.pressure(589, 1e-4)).toBeCloseTo(5.89e6, 3);
+    const d = m.hydrostatic(1025, 20);
+    expect(d.gauge).toBeCloseTo(201105, 3);
+    expect(d.absolute).toBeCloseTo(302430, 3);
+    expect(m.hydraulicForce(100, 5, 250)).toBeCloseTo(5000, 9);
+    const al = m.buoyancy(2700, 5e-4, 1000);
+    expect(al.floats).toBe(false);
+    expect(al.weight).toBeCloseTo(13.2435, 4);
+    expect(al.apparentWeight).toBeCloseTo(8.3385, 4);
+    expect(m.buoyancy(917, 1, 1025).fracSub).toBeCloseTo(0.894634, 5);
+  });
+  it('heat, mixing, conduction and U-values', async () => {
+    const m = await import('../../src/models/hs3');
+    expect(m.heatQ(1.5, 4186, 85)).toBeCloseTo(533715, 6);
+    expect(m.latentQ(0.2, 334e3)).toBeCloseTo(66800, 6);
+    expect(m.mixTemperature(0.2, 4186, 80, 0.3, 4186, 20)).toBeCloseTo(44, 9);
+    expect(m.mixTemperature(0.5, 900, 100, 1, 4186, 20)).toBeCloseTo(27.7653, 3);
+    expect(m.conduction(0.7, 12, 20, 0.25)).toBeCloseTo(672, 9);
+    expect(m.uLoss(2.8, 10, 21)).toBeCloseTo(588, 9);
+  });
+  it('gas laws and thermodynamic limits', async () => {
+    const m = await import('../../src/models/hs3');
+    expect(m.idealGasP(1, 273.15, 0.022414)).toBeCloseTo(101325, -2);
+    expect(m.combinedP2(100, 1, 300, 0.25, 300)).toBeCloseTo(400, 9);
+    expect(m.combinedP2(3.2, 1, 283.15, 1, 313.15)).toBeCloseTo(3.5390, 3);
+    expect(m.carnotEfficiency(840, 300)).toBeCloseTo(0.642857, 5);
+    expect(m.carnotCopHeating(308.15, 273.15)).toBeCloseTo(8.8043, 3);
+  });
+});
